@@ -24,7 +24,8 @@ namespace Bem.Models.Workflows;
 ///
 /// <para>- **Multipart form** (`multipart/form-data`): attach the file directly
 /// via the `file` or `files` fields. Set `wait` in the form body to control synchronous
-/// behaviour. - **JSON** (`application/json`): base64-encode the file content and
+/// behaviour. For `files`, an optional `tags` field labels each file, aligned positionally
+/// by index. - **JSON** (`application/json`): base64-encode the file content and
 /// set it in `input.singleFile.inputContent` or `input.batchFiles.inputs[*].inputContent`.
 /// Pass `wait=true` as a query parameter to control synchronous behaviour.</para>
 ///
@@ -560,12 +561,35 @@ public sealed record class BatchFilesInput : JsonModel
         }
     }
 
+    /// <summary>
+    /// Caller-supplied label for this document (e.g. "invoice", "purchase_order"),
+    /// shown to the model to help it tell inputs apart. Currently used by Join functions.
+    /// </summary>
+    public string? Tag
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("tag");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("tag", value);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.InputContent;
         this.InputType.Validate();
         _ = this.ItemReferenceID;
+        _ = this.Tag;
     }
 
     public BatchFilesInput() { }

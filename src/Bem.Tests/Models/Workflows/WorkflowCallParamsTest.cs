@@ -28,6 +28,7 @@ public class WorkflowCallParamsTest : TestBase
                             InputContent = "inputContent",
                             InputType = Outputs::InputType.Csv,
                             ItemReferenceID = "itemReferenceID",
+                            Tag = "tag",
                         },
                     ],
                 },
@@ -55,6 +56,7 @@ public class WorkflowCallParamsTest : TestBase
                         InputContent = "inputContent",
                         InputType = Outputs::InputType.Csv,
                         ItemReferenceID = "itemReferenceID",
+                        Tag = "tag",
                     },
                 ],
             },
@@ -95,6 +97,7 @@ public class WorkflowCallParamsTest : TestBase
                             InputContent = "inputContent",
                             InputType = Outputs::InputType.Csv,
                             ItemReferenceID = "itemReferenceID",
+                            Tag = "tag",
                         },
                     ],
                 },
@@ -133,6 +136,7 @@ public class WorkflowCallParamsTest : TestBase
                             InputContent = "inputContent",
                             InputType = Outputs::InputType.Csv,
                             ItemReferenceID = "itemReferenceID",
+                            Tag = "tag",
                         },
                     ],
                 },
@@ -177,6 +181,7 @@ public class WorkflowCallParamsTest : TestBase
                             InputContent = "inputContent",
                             InputType = Outputs::InputType.Csv,
                             ItemReferenceID = "itemReferenceID",
+                            Tag = "tag",
                         },
                     ],
                 },
@@ -216,6 +221,7 @@ public class WorkflowCallParamsTest : TestBase
                             InputContent = "inputContent",
                             InputType = Outputs::InputType.Csv,
                             ItemReferenceID = "itemReferenceID",
+                            Tag = "tag",
                         },
                     ],
                 },
@@ -292,6 +298,7 @@ public class InputTest : TestBase
                         InputContent = "inputContent",
                         InputType = Outputs::InputType.Csv,
                         ItemReferenceID = "itemReferenceID",
+                        Tag = "tag",
                     },
                 ],
             },
@@ -311,6 +318,7 @@ public class InputTest : TestBase
                     InputContent = "inputContent",
                     InputType = Outputs::InputType.Csv,
                     ItemReferenceID = "itemReferenceID",
+                    Tag = "tag",
                 },
             ],
         };
@@ -338,6 +346,7 @@ public class InputTest : TestBase
                         InputContent = "inputContent",
                         InputType = Outputs::InputType.Csv,
                         ItemReferenceID = "itemReferenceID",
+                        Tag = "tag",
                     },
                 ],
             },
@@ -368,6 +377,7 @@ public class InputTest : TestBase
                         InputContent = "inputContent",
                         InputType = Outputs::InputType.Csv,
                         ItemReferenceID = "itemReferenceID",
+                        Tag = "tag",
                     },
                 ],
             },
@@ -391,6 +401,7 @@ public class InputTest : TestBase
                     InputContent = "inputContent",
                     InputType = Outputs::InputType.Csv,
                     ItemReferenceID = "itemReferenceID",
+                    Tag = "tag",
                 },
             ],
         };
@@ -418,6 +429,7 @@ public class InputTest : TestBase
                         InputContent = "inputContent",
                         InputType = Outputs::InputType.Csv,
                         ItemReferenceID = "itemReferenceID",
+                        Tag = "tag",
                     },
                 ],
             },
@@ -493,6 +505,7 @@ public class InputTest : TestBase
                         InputContent = "inputContent",
                         InputType = Outputs::InputType.Csv,
                         ItemReferenceID = "itemReferenceID",
+                        Tag = "tag",
                     },
                 ],
             },
@@ -523,6 +536,7 @@ public class BatchFilesTest : TestBase
                     InputContent = "inputContent",
                     InputType = Outputs::InputType.Csv,
                     ItemReferenceID = "itemReferenceID",
+                    Tag = "tag",
                 },
             ],
         };
@@ -534,6 +548,7 @@ public class BatchFilesTest : TestBase
                 InputContent = "inputContent",
                 InputType = Outputs::InputType.Csv,
                 ItemReferenceID = "itemReferenceID",
+                Tag = "tag",
             },
         ];
 
@@ -557,6 +572,7 @@ public class BatchFilesTest : TestBase
                     InputContent = "inputContent",
                     InputType = Outputs::InputType.Csv,
                     ItemReferenceID = "itemReferenceID",
+                    Tag = "tag",
                 },
             ],
         };
@@ -582,6 +598,7 @@ public class BatchFilesTest : TestBase
                     InputContent = "inputContent",
                     InputType = Outputs::InputType.Csv,
                     ItemReferenceID = "itemReferenceID",
+                    Tag = "tag",
                 },
             ],
         };
@@ -600,6 +617,7 @@ public class BatchFilesTest : TestBase
                 InputContent = "inputContent",
                 InputType = Outputs::InputType.Csv,
                 ItemReferenceID = "itemReferenceID",
+                Tag = "tag",
             },
         ];
 
@@ -623,6 +641,7 @@ public class BatchFilesTest : TestBase
                     InputContent = "inputContent",
                     InputType = Outputs::InputType.Csv,
                     ItemReferenceID = "itemReferenceID",
+                    Tag = "tag",
                 },
             ],
         };
@@ -684,6 +703,7 @@ public class BatchFilesTest : TestBase
                     InputContent = "inputContent",
                     InputType = Outputs::InputType.Csv,
                     ItemReferenceID = "itemReferenceID",
+                    Tag = "tag",
                 },
             ],
         };
@@ -704,15 +724,18 @@ public class BatchFilesInputTest : TestBase
             InputContent = "inputContent",
             InputType = Outputs::InputType.Csv,
             ItemReferenceID = "itemReferenceID",
+            Tag = "tag",
         };
 
         string expectedInputContent = "inputContent";
         ApiEnum<string, Outputs::InputType> expectedInputType = Outputs::InputType.Csv;
         string expectedItemReferenceID = "itemReferenceID";
+        string expectedTag = "tag";
 
         Assert.Equal(expectedInputContent, model.InputContent);
         Assert.Equal(expectedInputType, model.InputType);
         Assert.Equal(expectedItemReferenceID, model.ItemReferenceID);
+        Assert.Equal(expectedTag, model.Tag);
     }
 
     [Fact]
@@ -723,6 +746,7 @@ public class BatchFilesInputTest : TestBase
             InputContent = "inputContent",
             InputType = Outputs::InputType.Csv,
             ItemReferenceID = "itemReferenceID",
+            Tag = "tag",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -742,6 +766,7 @@ public class BatchFilesInputTest : TestBase
             InputContent = "inputContent",
             InputType = Outputs::InputType.Csv,
             ItemReferenceID = "itemReferenceID",
+            Tag = "tag",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -754,10 +779,12 @@ public class BatchFilesInputTest : TestBase
         string expectedInputContent = "inputContent";
         ApiEnum<string, Outputs::InputType> expectedInputType = Outputs::InputType.Csv;
         string expectedItemReferenceID = "itemReferenceID";
+        string expectedTag = "tag";
 
         Assert.Equal(expectedInputContent, deserialized.InputContent);
         Assert.Equal(expectedInputType, deserialized.InputType);
         Assert.Equal(expectedItemReferenceID, deserialized.ItemReferenceID);
+        Assert.Equal(expectedTag, deserialized.Tag);
     }
 
     [Fact]
@@ -768,6 +795,7 @@ public class BatchFilesInputTest : TestBase
             InputContent = "inputContent",
             InputType = Outputs::InputType.Csv,
             ItemReferenceID = "itemReferenceID",
+            Tag = "tag",
         };
 
         model.Validate();
@@ -784,6 +812,8 @@ public class BatchFilesInputTest : TestBase
 
         Assert.Null(model.ItemReferenceID);
         Assert.False(model.RawData.ContainsKey("itemReferenceID"));
+        Assert.Null(model.Tag);
+        Assert.False(model.RawData.ContainsKey("tag"));
     }
 
     [Fact]
@@ -808,10 +838,13 @@ public class BatchFilesInputTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             ItemReferenceID = null,
+            Tag = null,
         };
 
         Assert.Null(model.ItemReferenceID);
         Assert.False(model.RawData.ContainsKey("itemReferenceID"));
+        Assert.Null(model.Tag);
+        Assert.False(model.RawData.ContainsKey("tag"));
     }
 
     [Fact]
@@ -824,6 +857,7 @@ public class BatchFilesInputTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             ItemReferenceID = null,
+            Tag = null,
         };
 
         model.Validate();
@@ -837,6 +871,7 @@ public class BatchFilesInputTest : TestBase
             InputContent = "inputContent",
             InputType = Outputs::InputType.Csv,
             ItemReferenceID = "itemReferenceID",
+            Tag = "tag",
         };
 
         BatchFilesInput copied = new(model);

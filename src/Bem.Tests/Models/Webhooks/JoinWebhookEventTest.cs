@@ -27,6 +27,7 @@ public class JoinWebhookEventTest : TestBase
                     ItemOffset = 0,
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
             JoinType = JoinType.Standard,
@@ -66,6 +67,7 @@ public class JoinWebhookEventTest : TestBase
                 ItemOffset = 0,
                 ItemReferenceID = "itemReferenceID",
                 S3Url = "s3URL",
+                Tag = "tag",
             },
         ];
         ApiEnum<string, JoinType> expectedJoinType = JoinType.Standard;
@@ -143,6 +145,7 @@ public class JoinWebhookEventTest : TestBase
                     ItemOffset = 0,
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
             JoinType = JoinType.Standard,
@@ -196,6 +199,7 @@ public class JoinWebhookEventTest : TestBase
                     ItemOffset = 0,
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
             JoinType = JoinType.Standard,
@@ -242,6 +246,7 @@ public class JoinWebhookEventTest : TestBase
                 ItemOffset = 0,
                 ItemReferenceID = "itemReferenceID",
                 S3Url = "s3URL",
+                Tag = "tag",
             },
         ];
         ApiEnum<string, JoinType> expectedJoinType = JoinType.Standard;
@@ -323,6 +328,7 @@ public class JoinWebhookEventTest : TestBase
                     ItemOffset = 0,
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
             JoinType = JoinType.Standard,
@@ -370,6 +376,7 @@ public class JoinWebhookEventTest : TestBase
                     ItemOffset = 0,
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
             JoinType = JoinType.Standard,
@@ -423,6 +430,7 @@ public class JoinWebhookEventTest : TestBase
                     ItemOffset = 0,
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
             JoinType = JoinType.Standard,
@@ -451,6 +459,7 @@ public class JoinWebhookEventTest : TestBase
                     ItemOffset = 0,
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
             JoinType = JoinType.Standard,
@@ -519,6 +528,7 @@ public class JoinWebhookEventTest : TestBase
                     ItemOffset = 0,
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
             JoinType = JoinType.Standard,
@@ -562,6 +572,7 @@ public class JoinWebhookEventTest : TestBase
                     ItemOffset = 0,
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
             JoinType = JoinType.Standard,
@@ -609,6 +620,7 @@ public class JoinWebhookEventTest : TestBase
                     ItemOffset = 0,
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
             JoinType = JoinType.Standard,
@@ -655,6 +667,7 @@ public class JoinWebhookEventTest : TestBase
                     ItemOffset = 0,
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
             JoinType = JoinType.Standard,
@@ -704,6 +717,7 @@ public class JoinWebhookEventTest : TestBase
                     ItemOffset = 0,
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
             JoinType = JoinType.Standard,
@@ -752,6 +766,7 @@ public class JoinWebhookEventTest : TestBase
                     ItemOffset = 0,
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
             JoinType = JoinType.Standard,
@@ -796,17 +811,20 @@ public class JoinWebhookEventItemTest : TestBase
             ItemOffset = 0,
             ItemReferenceID = "itemReferenceID",
             S3Url = "s3URL",
+            Tag = "tag",
         };
 
         long expectedItemCount = 0;
         long expectedItemOffset = 0;
         string expectedItemReferenceID = "itemReferenceID";
         string expectedS3Url = "s3URL";
+        string expectedTag = "tag";
 
         Assert.Equal(expectedItemCount, model.ItemCount);
         Assert.Equal(expectedItemOffset, model.ItemOffset);
         Assert.Equal(expectedItemReferenceID, model.ItemReferenceID);
         Assert.Equal(expectedS3Url, model.S3Url);
+        Assert.Equal(expectedTag, model.Tag);
     }
 
     [Fact]
@@ -818,6 +836,7 @@ public class JoinWebhookEventItemTest : TestBase
             ItemOffset = 0,
             ItemReferenceID = "itemReferenceID",
             S3Url = "s3URL",
+            Tag = "tag",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -838,6 +857,7 @@ public class JoinWebhookEventItemTest : TestBase
             ItemOffset = 0,
             ItemReferenceID = "itemReferenceID",
             S3Url = "s3URL",
+            Tag = "tag",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -851,11 +871,13 @@ public class JoinWebhookEventItemTest : TestBase
         long expectedItemOffset = 0;
         string expectedItemReferenceID = "itemReferenceID";
         string expectedS3Url = "s3URL";
+        string expectedTag = "tag";
 
         Assert.Equal(expectedItemCount, deserialized.ItemCount);
         Assert.Equal(expectedItemOffset, deserialized.ItemOffset);
         Assert.Equal(expectedItemReferenceID, deserialized.ItemReferenceID);
         Assert.Equal(expectedS3Url, deserialized.S3Url);
+        Assert.Equal(expectedTag, deserialized.Tag);
     }
 
     [Fact]
@@ -867,6 +889,7 @@ public class JoinWebhookEventItemTest : TestBase
             ItemOffset = 0,
             ItemReferenceID = "itemReferenceID",
             S3Url = "s3URL",
+            Tag = "tag",
         };
 
         model.Validate();
@@ -884,6 +907,8 @@ public class JoinWebhookEventItemTest : TestBase
 
         Assert.Null(model.S3Url);
         Assert.False(model.RawData.ContainsKey("s3URL"));
+        Assert.Null(model.Tag);
+        Assert.False(model.RawData.ContainsKey("tag"));
     }
 
     [Fact]
@@ -910,10 +935,13 @@ public class JoinWebhookEventItemTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             S3Url = null,
+            Tag = null,
         };
 
         Assert.Null(model.S3Url);
         Assert.False(model.RawData.ContainsKey("s3URL"));
+        Assert.Null(model.Tag);
+        Assert.False(model.RawData.ContainsKey("tag"));
     }
 
     [Fact]
@@ -927,6 +955,7 @@ public class JoinWebhookEventItemTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             S3Url = null,
+            Tag = null,
         };
 
         model.Validate();
@@ -941,6 +970,7 @@ public class JoinWebhookEventItemTest : TestBase
             ItemOffset = 0,
             ItemReferenceID = "itemReferenceID",
             S3Url = "s3URL",
+            Tag = "tag",
         };
 
         JoinWebhookEventItem copied = new(model);

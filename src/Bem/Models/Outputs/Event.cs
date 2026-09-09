@@ -9960,6 +9960,28 @@ public sealed record class JoinItem : JsonModel
         }
     }
 
+    /// <summary>
+    /// Caller-supplied label for this document (max 1000 characters), echoed back
+    /// from the request.
+    /// </summary>
+    public string? Tag
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("tag");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("tag", value);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -9967,6 +9989,7 @@ public sealed record class JoinItem : JsonModel
         _ = this.ItemOffset;
         _ = this.ItemReferenceID;
         _ = this.S3Url;
+        _ = this.Tag;
     }
 
     public JoinItem() { }

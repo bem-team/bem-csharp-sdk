@@ -142,6 +142,7 @@ public class CallTest : TestBase
                             InputType = "inputType",
                             ItemReferenceID = "itemReferenceID",
                             S3Url = "s3URL",
+                            Tag = "tag",
                         },
                     ],
                 },
@@ -278,6 +279,7 @@ public class CallTest : TestBase
                         InputType = "inputType",
                         ItemReferenceID = "itemReferenceID",
                         S3Url = "s3URL",
+                        Tag = "tag",
                     },
                 ],
             },
@@ -446,6 +448,7 @@ public class CallTest : TestBase
                             InputType = "inputType",
                             ItemReferenceID = "itemReferenceID",
                             S3Url = "s3URL",
+                            Tag = "tag",
                         },
                     ],
                 },
@@ -593,6 +596,7 @@ public class CallTest : TestBase
                             InputType = "inputType",
                             ItemReferenceID = "itemReferenceID",
                             S3Url = "s3URL",
+                            Tag = "tag",
                         },
                     ],
                 },
@@ -733,6 +737,7 @@ public class CallTest : TestBase
                         InputType = "inputType",
                         ItemReferenceID = "itemReferenceID",
                         S3Url = "s3URL",
+                        Tag = "tag",
                     },
                 ],
             },
@@ -901,6 +906,7 @@ public class CallTest : TestBase
                             InputType = "inputType",
                             ItemReferenceID = "itemReferenceID",
                             S3Url = "s3URL",
+                            Tag = "tag",
                         },
                     ],
                 },
@@ -1585,6 +1591,7 @@ public class CallTest : TestBase
                             InputType = "inputType",
                             ItemReferenceID = "itemReferenceID",
                             S3Url = "s3URL",
+                            Tag = "tag",
                         },
                     ],
                 },
@@ -1678,6 +1685,7 @@ public class InputTest : TestBase
                         InputType = "inputType",
                         ItemReferenceID = "itemReferenceID",
                         S3Url = "s3URL",
+                        Tag = "tag",
                     },
                 ],
             },
@@ -1693,6 +1701,7 @@ public class InputTest : TestBase
                     InputType = "inputType",
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
         };
@@ -1716,6 +1725,7 @@ public class InputTest : TestBase
                         InputType = "inputType",
                         ItemReferenceID = "itemReferenceID",
                         S3Url = "s3URL",
+                        Tag = "tag",
                     },
                 ],
             },
@@ -1742,6 +1752,7 @@ public class InputTest : TestBase
                         InputType = "inputType",
                         ItemReferenceID = "itemReferenceID",
                         S3Url = "s3URL",
+                        Tag = "tag",
                     },
                 ],
             },
@@ -1761,6 +1772,7 @@ public class InputTest : TestBase
                     InputType = "inputType",
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
         };
@@ -1784,6 +1796,7 @@ public class InputTest : TestBase
                         InputType = "inputType",
                         ItemReferenceID = "itemReferenceID",
                         S3Url = "s3URL",
+                        Tag = "tag",
                     },
                 ],
             },
@@ -1855,6 +1868,7 @@ public class InputTest : TestBase
                         InputType = "inputType",
                         ItemReferenceID = "itemReferenceID",
                         S3Url = "s3URL",
+                        Tag = "tag",
                     },
                 ],
             },
@@ -1881,6 +1895,7 @@ public class BatchFilesTest : TestBase
                     InputType = "inputType",
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
         };
@@ -1892,6 +1907,7 @@ public class BatchFilesTest : TestBase
                 InputType = "inputType",
                 ItemReferenceID = "itemReferenceID",
                 S3Url = "s3URL",
+                Tag = "tag",
             },
         ];
 
@@ -1915,6 +1931,7 @@ public class BatchFilesTest : TestBase
                     InputType = "inputType",
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
         };
@@ -1940,6 +1957,7 @@ public class BatchFilesTest : TestBase
                     InputType = "inputType",
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
         };
@@ -1958,6 +1976,7 @@ public class BatchFilesTest : TestBase
                 InputType = "inputType",
                 ItemReferenceID = "itemReferenceID",
                 S3Url = "s3URL",
+                Tag = "tag",
             },
         ];
 
@@ -1981,6 +2000,7 @@ public class BatchFilesTest : TestBase
                     InputType = "inputType",
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
         };
@@ -2042,6 +2062,7 @@ public class BatchFilesTest : TestBase
                     InputType = "inputType",
                     ItemReferenceID = "itemReferenceID",
                     S3Url = "s3URL",
+                    Tag = "tag",
                 },
             ],
         };
@@ -2062,15 +2083,18 @@ public class BatchFilesInputTest : TestBase
             InputType = "inputType",
             ItemReferenceID = "itemReferenceID",
             S3Url = "s3URL",
+            Tag = "tag",
         };
 
         string expectedInputType = "inputType";
         string expectedItemReferenceID = "itemReferenceID";
         string expectedS3Url = "s3URL";
+        string expectedTag = "tag";
 
         Assert.Equal(expectedInputType, model.InputType);
         Assert.Equal(expectedItemReferenceID, model.ItemReferenceID);
         Assert.Equal(expectedS3Url, model.S3Url);
+        Assert.Equal(expectedTag, model.Tag);
     }
 
     [Fact]
@@ -2081,6 +2105,7 @@ public class BatchFilesInputTest : TestBase
             InputType = "inputType",
             ItemReferenceID = "itemReferenceID",
             S3Url = "s3URL",
+            Tag = "tag",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -2100,6 +2125,7 @@ public class BatchFilesInputTest : TestBase
             InputType = "inputType",
             ItemReferenceID = "itemReferenceID",
             S3Url = "s3URL",
+            Tag = "tag",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -2112,10 +2138,12 @@ public class BatchFilesInputTest : TestBase
         string expectedInputType = "inputType";
         string expectedItemReferenceID = "itemReferenceID";
         string expectedS3Url = "s3URL";
+        string expectedTag = "tag";
 
         Assert.Equal(expectedInputType, deserialized.InputType);
         Assert.Equal(expectedItemReferenceID, deserialized.ItemReferenceID);
         Assert.Equal(expectedS3Url, deserialized.S3Url);
+        Assert.Equal(expectedTag, deserialized.Tag);
     }
 
     [Fact]
@@ -2126,6 +2154,7 @@ public class BatchFilesInputTest : TestBase
             InputType = "inputType",
             ItemReferenceID = "itemReferenceID",
             S3Url = "s3URL",
+            Tag = "tag",
         };
 
         model.Validate();
@@ -2142,6 +2171,8 @@ public class BatchFilesInputTest : TestBase
         Assert.False(model.RawData.ContainsKey("itemReferenceID"));
         Assert.Null(model.S3Url);
         Assert.False(model.RawData.ContainsKey("s3URL"));
+        Assert.Null(model.Tag);
+        Assert.False(model.RawData.ContainsKey("tag"));
     }
 
     [Fact]
@@ -2161,6 +2192,7 @@ public class BatchFilesInputTest : TestBase
             InputType = null,
             ItemReferenceID = null,
             S3Url = null,
+            Tag = null,
         };
 
         Assert.Null(model.InputType);
@@ -2169,6 +2201,8 @@ public class BatchFilesInputTest : TestBase
         Assert.False(model.RawData.ContainsKey("itemReferenceID"));
         Assert.Null(model.S3Url);
         Assert.False(model.RawData.ContainsKey("s3URL"));
+        Assert.Null(model.Tag);
+        Assert.False(model.RawData.ContainsKey("tag"));
     }
 
     [Fact]
@@ -2180,6 +2214,7 @@ public class BatchFilesInputTest : TestBase
             InputType = null,
             ItemReferenceID = null,
             S3Url = null,
+            Tag = null,
         };
 
         model.Validate();
@@ -2193,6 +2228,7 @@ public class BatchFilesInputTest : TestBase
             InputType = "inputType",
             ItemReferenceID = "itemReferenceID",
             S3Url = "s3URL",
+            Tag = "tag",
         };
 
         BatchFilesInput copied = new(model);

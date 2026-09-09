@@ -92,6 +92,7 @@ public class WorkflowServiceTest : TestBase
                                 InputContent = "inputContent",
                                 InputType = InputType.Csv,
                                 ItemReferenceID = "itemReferenceID",
+                                Tag = "tag",
                             },
                         ],
                     },
