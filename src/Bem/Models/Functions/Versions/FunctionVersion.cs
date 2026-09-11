@@ -47,7 +47,8 @@ public record class FunctionVersion : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (_) => null,
                 parse: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                evaluation: (_) => null
             );
         }
     }
@@ -67,7 +68,8 @@ public record class FunctionVersion : ModelBase
                 enrich: (x) => x.FunctionID,
                 payloadShaping: (x) => x.FunctionID,
                 parse: (x) => x.FunctionID,
-                render: (x) => x.FunctionID
+                render: (x) => x.FunctionID,
+                evaluation: (x) => x.FunctionID
             );
         }
     }
@@ -87,7 +89,8 @@ public record class FunctionVersion : ModelBase
                 enrich: (x) => x.FunctionName,
                 payloadShaping: (x) => x.FunctionName,
                 parse: (x) => x.FunctionName,
-                render: (x) => x.FunctionName
+                render: (x) => x.FunctionName,
+                evaluation: (x) => x.FunctionName
             );
         }
     }
@@ -107,7 +110,8 @@ public record class FunctionVersion : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (_) => null,
                 parse: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                evaluation: (_) => null
             );
         }
     }
@@ -127,7 +131,8 @@ public record class FunctionVersion : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (_) => null,
                 parse: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                evaluation: (_) => null
             );
         }
     }
@@ -147,7 +152,8 @@ public record class FunctionVersion : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (_) => null,
                 parse: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                evaluation: (_) => null
             );
         }
     }
@@ -167,7 +173,8 @@ public record class FunctionVersion : ModelBase
                 enrich: (x) => x.Type,
                 payloadShaping: (x) => x.Type,
                 parse: (x) => x.Type,
-                render: (x) => x.Type
+                render: (x) => x.Type,
+                evaluation: (x) => x.Type
             );
         }
     }
@@ -187,7 +194,8 @@ public record class FunctionVersion : ModelBase
                 enrich: (x) => x.VersionNum,
                 payloadShaping: (x) => x.VersionNum,
                 parse: (x) => x.VersionNum,
-                render: (x) => x.VersionNum
+                render: (x) => x.VersionNum,
+                evaluation: (x) => x.VersionNum
             );
         }
     }
@@ -207,7 +215,8 @@ public record class FunctionVersion : ModelBase
                 enrich: (x) => x.Audit,
                 payloadShaping: (x) => x.Audit,
                 parse: (x) => x.Audit,
-                render: (x) => x.Audit
+                render: (x) => x.Audit,
+                evaluation: (x) => x.Audit
             );
         }
     }
@@ -227,7 +236,8 @@ public record class FunctionVersion : ModelBase
                 enrich: (x) => x.CreatedAt,
                 payloadShaping: (x) => x.CreatedAt,
                 parse: (x) => x.CreatedAt,
-                render: (x) => x.CreatedAt
+                render: (x) => x.CreatedAt,
+                evaluation: (x) => x.CreatedAt
             );
         }
     }
@@ -247,7 +257,8 @@ public record class FunctionVersion : ModelBase
                 enrich: (x) => x.DisplayName,
                 payloadShaping: (x) => x.DisplayName,
                 parse: (x) => x.DisplayName,
-                render: (x) => x.DisplayName
+                render: (x) => x.DisplayName,
+                evaluation: (x) => x.DisplayName
             );
         }
     }
@@ -267,7 +278,8 @@ public record class FunctionVersion : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (_) => null,
                 parse: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                evaluation: (_) => null
             );
         }
     }
@@ -287,7 +299,8 @@ public record class FunctionVersion : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (_) => null,
                 parse: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                evaluation: (_) => null
             );
         }
     }
@@ -307,7 +320,8 @@ public record class FunctionVersion : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (_) => null,
                 parse: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                evaluation: (_) => null
             );
         }
     }
@@ -373,6 +387,12 @@ public record class FunctionVersion : ModelBase
     }
 
     public FunctionVersion(Render value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public FunctionVersion(Evaluation value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -615,6 +635,27 @@ public record class FunctionVersion : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="Evaluation"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickEvaluation(out var value)) {
+    ///     // `value` is of type `Evaluation`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickEvaluation([NotNullWhen(true)] out Evaluation? value)
+    {
+        value = this.Value as Evaluation;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -638,7 +679,8 @@ public record class FunctionVersion : ModelBase
     ///     (Enrich value) =&gt; {...},
     ///     (PayloadShaping value) =&gt; {...},
     ///     (Parse value) =&gt; {...},
-    ///     (Render value) =&gt; {...}
+    ///     (Render value) =&gt; {...},
+    ///     (Evaluation value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -654,7 +696,8 @@ public record class FunctionVersion : ModelBase
         Action<Enrich> enrich,
         Action<PayloadShaping> payloadShaping,
         Action<Parse> parse,
-        Action<Render> render
+        Action<Render> render,
+        Action<Evaluation> evaluation
     )
     {
         switch (this.Value)
@@ -692,6 +735,9 @@ public record class FunctionVersion : ModelBase
             case Render value:
                 render(value);
                 break;
+            case Evaluation value:
+                evaluation(value);
+                break;
             default:
                 throw new BemInvalidDataException(
                     "Data did not match any variant of FunctionVersion"
@@ -724,7 +770,8 @@ public record class FunctionVersion : ModelBase
     ///     (Enrich value) =&gt; {...},
     ///     (PayloadShaping value) =&gt; {...},
     ///     (Parse value) =&gt; {...},
-    ///     (Render value) =&gt; {...}
+    ///     (Render value) =&gt; {...},
+    ///     (Evaluation value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -740,7 +787,8 @@ public record class FunctionVersion : ModelBase
         Func<Enrich, T> enrich,
         Func<PayloadShaping, T> payloadShaping,
         Func<Parse, T> parse,
-        Func<Render, T> render
+        Func<Render, T> render,
+        Func<Evaluation, T> evaluation
     )
     {
         return this.Value switch
@@ -756,6 +804,7 @@ public record class FunctionVersion : ModelBase
             PayloadShaping value => payloadShaping(value),
             Parse value => parse(value),
             Render value => render(value),
+            Evaluation value => evaluation(value),
             _ => throw new BemInvalidDataException(
                 "Data did not match any variant of FunctionVersion"
             ),
@@ -784,6 +833,8 @@ public record class FunctionVersion : ModelBase
 
     public static implicit operator FunctionVersion(Render value) => new(value);
 
+    public static implicit operator FunctionVersion(Evaluation value) => new(value);
+
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
     /// (based on its own <c>Validate</c> method).
@@ -811,7 +862,8 @@ public record class FunctionVersion : ModelBase
             (enrich) => enrich.Validate(),
             (payloadShaping) => payloadShaping.Validate(),
             (parse) => parse.Validate(),
-            (render) => render.Validate()
+            (render) => render.Validate(),
+            (evaluation) => evaluation.Validate()
         );
     }
 
@@ -846,6 +898,7 @@ public record class FunctionVersion : ModelBase
             PayloadShaping _ => 8,
             Parse _ => 9,
             Render _ => 10,
+            Evaluation _ => 11,
             _ => -1,
         };
     }
@@ -1047,6 +1100,23 @@ sealed class FunctionVersionConverter : JsonConverter<FunctionVersion>
                 try
                 {
                     var deserialized = JsonSerializer.Deserialize<Render>(element, options);
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "evaluation":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<Evaluation>(element, options);
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -4407,4 +4477,247 @@ class RenderFromRaw : IFromRawJson<Render>
     /// <inheritdoc/>
     public Render FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Render.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// A version of an evaluation function that grades another function's output against
+/// schema-defined ground truth signals.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<Evaluation, EvaluationFromRaw>))]
+public sealed record class Evaluation : JsonModel
+{
+    /// <summary>
+    /// Evaluation version to run (e.g. `0.1.0-gemini`).
+    /// </summary>
+    public required string EvaluationVersion
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("evaluationVersion");
+        }
+        init { this._rawData.Set("evaluationVersion", value); }
+    }
+
+    /// <summary>
+    /// Unique identifier of function.
+    /// </summary>
+    public required string FunctionID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("functionID");
+        }
+        init { this._rawData.Set("functionID", value); }
+    }
+
+    /// <summary>
+    /// Name of function. Must be UNIQUE on a per-environment basis.
+    /// </summary>
+    public required string FunctionName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("functionName");
+        }
+        init { this._rawData.Set("functionName", value); }
+    }
+
+    public JsonElement Type
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("type");
+        }
+        init { this._rawData.Set("type", value); }
+    }
+
+    /// <summary>
+    /// Version number of function.
+    /// </summary>
+    public required long VersionNum
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<long>("versionNum");
+        }
+        init { this._rawData.Set("versionNum", value); }
+    }
+
+    /// <summary>
+    /// Audit trail information for the function version.
+    /// </summary>
+    public FunctionAudit? Audit
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<FunctionAudit>("audit");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("audit", value);
+        }
+    }
+
+    /// <summary>
+    /// The date and time the function version was created.
+    /// </summary>
+    public DateTimeOffset? CreatedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("createdAt");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("createdAt", value);
+        }
+    }
+
+    /// <summary>
+    /// Display name of function. Human-readable name to help you identify the function.
+    /// </summary>
+    public string? DisplayName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("displayName");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("displayName", value);
+        }
+    }
+
+    /// <summary>
+    /// Array of tags to categorize and organize functions.
+    /// </summary>
+    public IReadOnlyList<string>? Tags
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("tags");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<string>?>(
+                "tags",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// List of workflows that use this function.
+    /// </summary>
+    public IReadOnlyList<WorkflowUsageInfo>? UsedInWorkflows
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<WorkflowUsageInfo>>(
+                "usedInWorkflows"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<WorkflowUsageInfo>?>(
+                "usedInWorkflows",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.EvaluationVersion;
+        _ = this.FunctionID;
+        _ = this.FunctionName;
+        if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("evaluation")))
+        {
+            throw new BemInvalidDataException("Invalid value given for constant");
+        }
+        _ = this.VersionNum;
+        this.Audit?.Validate();
+        _ = this.CreatedAt;
+        _ = this.DisplayName;
+        _ = this.Tags;
+        foreach (var item in this.UsedInWorkflows ?? [])
+        {
+            item.Validate();
+        }
+    }
+
+    public Evaluation()
+    {
+        this.Type = JsonSerializer.SerializeToElement("evaluation");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public Evaluation(Evaluation evaluation)
+        : base(evaluation) { }
+#pragma warning restore CS8618
+
+    public Evaluation(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.Type = JsonSerializer.SerializeToElement("evaluation");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    Evaluation(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="EvaluationFromRaw.FromRawUnchecked"/>
+    public static Evaluation FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class EvaluationFromRaw : IFromRawJson<Evaluation>
+{
+    /// <inheritdoc/>
+    public Evaluation FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Evaluation.FromRawUnchecked(rawData);
 }

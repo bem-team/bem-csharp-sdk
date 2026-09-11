@@ -7,6 +7,7 @@ using System.Net.Http;
 using System.Text;
 using System.Text.Json;
 using Bem.Core;
+using Bem.Models.Workflows;
 
 namespace Bem.Models.Eval;
 
@@ -54,8 +55,33 @@ public record class EvalTriggerEvaluationParams : ParamsBase
     }
 
     /// <summary>
+    /// Optional reference to a versioned Evaluation function whose configured evaluation
+    /// version should be used instead of `evaluationVersion`. Mutually exclusive
+    /// with `evaluationVersion`.
+    /// </summary>
+    public FunctionVersionIdentifier? EvaluationFunctionVersion
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<FunctionVersionIdentifier>(
+                "evaluationFunctionVersion"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawBodyData.Set("evaluationFunctionVersion", value);
+        }
+    }
+
+    /// <summary>
     /// Optional evaluation version (e.g. `0.1.0-gemini`). When omitted the server's
-    /// default evaluation version is used.
+    /// default evaluation version is used. Mutually exclusive with `evaluationFunctionVersion`.
     /// </summary>
     public string? EvaluationVersion
     {

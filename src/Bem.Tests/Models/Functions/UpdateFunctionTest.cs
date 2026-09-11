@@ -213,6 +213,19 @@ public class UpdateFunctionTest : TestBase
     }
 
     [Fact]
+    public void EvaluationValidationWorks()
+    {
+        UpdateFunction value = new UpdateFunctionEvaluation()
+        {
+            DisplayName = "displayName",
+            EvaluationVersion = "evaluationVersion",
+            FunctionName = "functionName",
+            Tags = ["string"],
+        };
+        value.Validate();
+    }
+
+    [Fact]
     public void ExtractSerializationRoundtripWorks()
     {
         UpdateFunction value = new UpdateFunctionExtract()
@@ -459,6 +472,25 @@ public class UpdateFunctionTest : TestBase
             RenderConfig = new(
                 new RenderConfigInputTemplate() { Base64 = "base64", Name = "name" }
             ),
+            Tags = ["string"],
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<UpdateFunction>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void EvaluationSerializationRoundtripWorks()
+    {
+        UpdateFunction value = new UpdateFunctionEvaluation()
+        {
+            DisplayName = "displayName",
+            EvaluationVersion = "evaluationVersion",
+            FunctionName = "functionName",
             Tags = ["string"],
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -3235,6 +3267,184 @@ public class UpdateFunctionRenderTest : TestBase
         };
 
         UpdateFunctionRender copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class UpdateFunctionEvaluationTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new UpdateFunctionEvaluation
+        {
+            DisplayName = "displayName",
+            EvaluationVersion = "evaluationVersion",
+            FunctionName = "functionName",
+            Tags = ["string"],
+        };
+
+        JsonElement expectedType = JsonSerializer.SerializeToElement("evaluation");
+        string expectedDisplayName = "displayName";
+        string expectedEvaluationVersion = "evaluationVersion";
+        string expectedFunctionName = "functionName";
+        List<string> expectedTags = ["string"];
+
+        Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
+        Assert.Equal(expectedDisplayName, model.DisplayName);
+        Assert.Equal(expectedEvaluationVersion, model.EvaluationVersion);
+        Assert.Equal(expectedFunctionName, model.FunctionName);
+        Assert.NotNull(model.Tags);
+        Assert.Equal(expectedTags.Count, model.Tags.Count);
+        for (int i = 0; i < expectedTags.Count; i++)
+        {
+            Assert.Equal(expectedTags[i], model.Tags[i]);
+        }
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new UpdateFunctionEvaluation
+        {
+            DisplayName = "displayName",
+            EvaluationVersion = "evaluationVersion",
+            FunctionName = "functionName",
+            Tags = ["string"],
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<UpdateFunctionEvaluation>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new UpdateFunctionEvaluation
+        {
+            DisplayName = "displayName",
+            EvaluationVersion = "evaluationVersion",
+            FunctionName = "functionName",
+            Tags = ["string"],
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<UpdateFunctionEvaluation>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        JsonElement expectedType = JsonSerializer.SerializeToElement("evaluation");
+        string expectedDisplayName = "displayName";
+        string expectedEvaluationVersion = "evaluationVersion";
+        string expectedFunctionName = "functionName";
+        List<string> expectedTags = ["string"];
+
+        Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
+        Assert.Equal(expectedDisplayName, deserialized.DisplayName);
+        Assert.Equal(expectedEvaluationVersion, deserialized.EvaluationVersion);
+        Assert.Equal(expectedFunctionName, deserialized.FunctionName);
+        Assert.NotNull(deserialized.Tags);
+        Assert.Equal(expectedTags.Count, deserialized.Tags.Count);
+        for (int i = 0; i < expectedTags.Count; i++)
+        {
+            Assert.Equal(expectedTags[i], deserialized.Tags[i]);
+        }
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new UpdateFunctionEvaluation
+        {
+            DisplayName = "displayName",
+            EvaluationVersion = "evaluationVersion",
+            FunctionName = "functionName",
+            Tags = ["string"],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new UpdateFunctionEvaluation { };
+
+        Assert.Null(model.DisplayName);
+        Assert.False(model.RawData.ContainsKey("displayName"));
+        Assert.Null(model.EvaluationVersion);
+        Assert.False(model.RawData.ContainsKey("evaluationVersion"));
+        Assert.Null(model.FunctionName);
+        Assert.False(model.RawData.ContainsKey("functionName"));
+        Assert.Null(model.Tags);
+        Assert.False(model.RawData.ContainsKey("tags"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new UpdateFunctionEvaluation { };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new UpdateFunctionEvaluation
+        {
+            // Null should be interpreted as omitted for these properties
+            DisplayName = null,
+            EvaluationVersion = null,
+            FunctionName = null,
+            Tags = null,
+        };
+
+        Assert.Null(model.DisplayName);
+        Assert.False(model.RawData.ContainsKey("displayName"));
+        Assert.Null(model.EvaluationVersion);
+        Assert.False(model.RawData.ContainsKey("evaluationVersion"));
+        Assert.Null(model.FunctionName);
+        Assert.False(model.RawData.ContainsKey("functionName"));
+        Assert.Null(model.Tags);
+        Assert.False(model.RawData.ContainsKey("tags"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new UpdateFunctionEvaluation
+        {
+            // Null should be interpreted as omitted for these properties
+            DisplayName = null,
+            EvaluationVersion = null,
+            FunctionName = null,
+            Tags = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new UpdateFunctionEvaluation
+        {
+            DisplayName = "displayName",
+            EvaluationVersion = "evaluationVersion",
+            FunctionName = "functionName",
+            Tags = ["string"],
+        };
+
+        UpdateFunctionEvaluation copied = new(model);
 
         Assert.Equal(model, copied);
     }
