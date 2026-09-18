@@ -112,19 +112,6 @@ public sealed record class EvaluationWebhookEvent : JsonModel
     }
 
     /// <summary>
-    /// Unique ID of the transformation that was evaluated.
-    /// </summary>
-    public required string TransformID
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("transformId");
-        }
-        init { this._rawData.Set("transformId", value); }
-    }
-
-    /// <summary>
     /// Unique identifier of workflow call that this event is associated with.
     /// </summary>
     public string? CallID
@@ -310,6 +297,57 @@ public sealed record class EvaluationWebhookEvent : JsonModel
     }
 
     /// <summary>
+    /// Event ID of the graded event. Populated for evaluations triggered by a wired
+    /// workflow Evaluation node, regardless of source type. Absent for evaluations
+    /// triggered via `POST /v3/eval` or the account-wide auto-evaluation setting,
+    /// neither of which track it today.
+    /// </summary>
+    public string? SourceEventID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("sourceEventID");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("sourceEventID", value);
+        }
+    }
+
+    /// <summary>
+    /// Unique ID of the transformation that was evaluated. Populated only for an
+    /// evaluation with no `sourceEventID` — i.e. one triggered via `POST /v3/eval`
+    /// or the account-wide auto-evaluation setting, the two paths that still identify
+    /// by transform ID alone. Mutually exclusive with `sourceEventID`: a workflow-triggered
+    /// evaluation of Extract/ Transform/Analyze/Join has a real transformation too,
+    /// but reports it as `sourceEventID` instead, since `GET /v3/eval/results?eventIDs=...`
+    /// already resolves an event ID to its transform ID for that case.
+    /// </summary>
+    public string? TransformID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("transformId");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("transformId", value);
+        }
+    }
+
+    /// <summary>
     /// Unique identifier of workflow that this event is associated with.
     /// </summary>
     public string? WorkflowID
@@ -382,7 +420,6 @@ public sealed record class EvaluationWebhookEvent : JsonModel
         _ = this.ReferenceID;
         _ = this.Result;
         this.Status.Validate();
-        _ = this.TransformID;
         _ = this.CallID;
         _ = this.CreatedAt;
         _ = this.ErrorMessage;
@@ -392,6 +429,8 @@ public sealed record class EvaluationWebhookEvent : JsonModel
         _ = this.FunctionVersionNum;
         this.InboundEmail?.Validate();
         this.Metadata?.Validate();
+        _ = this.SourceEventID;
+        _ = this.TransformID;
         _ = this.WorkflowID;
         _ = this.WorkflowName;
         _ = this.WorkflowVersionNum;

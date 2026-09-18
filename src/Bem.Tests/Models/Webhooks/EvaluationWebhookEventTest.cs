@@ -21,7 +21,6 @@ public class EvaluationWebhookEventTest : TestBase
             ReferenceID = "referenceID",
             Result = JsonSerializer.Deserialize<JsonElement>("{}"),
             Status = Status.Success,
-            TransformID = "transformId",
             CallID = "callID",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ErrorMessage = "errorMessage",
@@ -37,6 +36,8 @@ public class EvaluationWebhookEventTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            SourceEventID = "sourceEventID",
+            TransformID = "transformId",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
             WorkflowVersionNum = 0,
@@ -49,7 +50,6 @@ public class EvaluationWebhookEventTest : TestBase
         string expectedReferenceID = "referenceID";
         JsonElement expectedResult = JsonSerializer.Deserialize<JsonElement>("{}");
         ApiEnum<string, Status> expectedStatus = Status.Success;
-        string expectedTransformID = "transformId";
         string expectedCallID = "callID";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedErrorMessage = "errorMessage";
@@ -69,6 +69,8 @@ public class EvaluationWebhookEventTest : TestBase
         {
             DurationFunctionToEventSeconds = 0,
         };
+        string expectedSourceEventID = "sourceEventID";
+        string expectedTransformID = "transformId";
         string expectedWorkflowID = "workflowID";
         string expectedWorkflowName = "workflowName";
         long expectedWorkflowVersionNum = 0;
@@ -80,7 +82,6 @@ public class EvaluationWebhookEventTest : TestBase
         Assert.Equal(expectedReferenceID, model.ReferenceID);
         Assert.True(JsonElement.DeepEquals(expectedResult, model.Result));
         Assert.Equal(expectedStatus, model.Status);
-        Assert.Equal(expectedTransformID, model.TransformID);
         Assert.Equal(expectedCallID, model.CallID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedErrorMessage, model.ErrorMessage);
@@ -90,6 +91,8 @@ public class EvaluationWebhookEventTest : TestBase
         Assert.Equal(expectedFunctionVersionNum, model.FunctionVersionNum);
         Assert.Equal(expectedInboundEmail, model.InboundEmail);
         Assert.Equal(expectedMetadata, model.Metadata);
+        Assert.Equal(expectedSourceEventID, model.SourceEventID);
+        Assert.Equal(expectedTransformID, model.TransformID);
         Assert.Equal(expectedWorkflowID, model.WorkflowID);
         Assert.Equal(expectedWorkflowName, model.WorkflowName);
         Assert.Equal(expectedWorkflowVersionNum, model.WorkflowVersionNum);
@@ -107,7 +110,6 @@ public class EvaluationWebhookEventTest : TestBase
             ReferenceID = "referenceID",
             Result = JsonSerializer.Deserialize<JsonElement>("{}"),
             Status = Status.Success,
-            TransformID = "transformId",
             CallID = "callID",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ErrorMessage = "errorMessage",
@@ -123,6 +125,8 @@ public class EvaluationWebhookEventTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            SourceEventID = "sourceEventID",
+            TransformID = "transformId",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
             WorkflowVersionNum = 0,
@@ -149,7 +153,6 @@ public class EvaluationWebhookEventTest : TestBase
             ReferenceID = "referenceID",
             Result = JsonSerializer.Deserialize<JsonElement>("{}"),
             Status = Status.Success,
-            TransformID = "transformId",
             CallID = "callID",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ErrorMessage = "errorMessage",
@@ -165,6 +168,8 @@ public class EvaluationWebhookEventTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            SourceEventID = "sourceEventID",
+            TransformID = "transformId",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
             WorkflowVersionNum = 0,
@@ -184,7 +189,6 @@ public class EvaluationWebhookEventTest : TestBase
         string expectedReferenceID = "referenceID";
         JsonElement expectedResult = JsonSerializer.Deserialize<JsonElement>("{}");
         ApiEnum<string, Status> expectedStatus = Status.Success;
-        string expectedTransformID = "transformId";
         string expectedCallID = "callID";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedErrorMessage = "errorMessage";
@@ -204,6 +208,8 @@ public class EvaluationWebhookEventTest : TestBase
         {
             DurationFunctionToEventSeconds = 0,
         };
+        string expectedSourceEventID = "sourceEventID";
+        string expectedTransformID = "transformId";
         string expectedWorkflowID = "workflowID";
         string expectedWorkflowName = "workflowName";
         long expectedWorkflowVersionNum = 0;
@@ -215,7 +221,6 @@ public class EvaluationWebhookEventTest : TestBase
         Assert.Equal(expectedReferenceID, deserialized.ReferenceID);
         Assert.True(JsonElement.DeepEquals(expectedResult, deserialized.Result));
         Assert.Equal(expectedStatus, deserialized.Status);
-        Assert.Equal(expectedTransformID, deserialized.TransformID);
         Assert.Equal(expectedCallID, deserialized.CallID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedErrorMessage, deserialized.ErrorMessage);
@@ -225,6 +230,8 @@ public class EvaluationWebhookEventTest : TestBase
         Assert.Equal(expectedFunctionVersionNum, deserialized.FunctionVersionNum);
         Assert.Equal(expectedInboundEmail, deserialized.InboundEmail);
         Assert.Equal(expectedMetadata, deserialized.Metadata);
+        Assert.Equal(expectedSourceEventID, deserialized.SourceEventID);
+        Assert.Equal(expectedTransformID, deserialized.TransformID);
         Assert.Equal(expectedWorkflowID, deserialized.WorkflowID);
         Assert.Equal(expectedWorkflowName, deserialized.WorkflowName);
         Assert.Equal(expectedWorkflowVersionNum, deserialized.WorkflowVersionNum);
@@ -242,7 +249,6 @@ public class EvaluationWebhookEventTest : TestBase
             ReferenceID = "referenceID",
             Result = JsonSerializer.Deserialize<JsonElement>("{}"),
             Status = Status.Success,
-            TransformID = "transformId",
             CallID = "callID",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ErrorMessage = "errorMessage",
@@ -258,6 +264,8 @@ public class EvaluationWebhookEventTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            SourceEventID = "sourceEventID",
+            TransformID = "transformId",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
             WorkflowVersionNum = 0,
@@ -278,7 +286,6 @@ public class EvaluationWebhookEventTest : TestBase
             ReferenceID = "referenceID",
             Result = JsonSerializer.Deserialize<JsonElement>("{}"),
             Status = Status.Success,
-            TransformID = "transformId",
         };
 
         Assert.Null(model.CallID);
@@ -299,6 +306,10 @@ public class EvaluationWebhookEventTest : TestBase
         Assert.False(model.RawData.ContainsKey("inboundEmail"));
         Assert.Null(model.Metadata);
         Assert.False(model.RawData.ContainsKey("metadata"));
+        Assert.Null(model.SourceEventID);
+        Assert.False(model.RawData.ContainsKey("sourceEventID"));
+        Assert.Null(model.TransformID);
+        Assert.False(model.RawData.ContainsKey("transformId"));
         Assert.Null(model.WorkflowID);
         Assert.False(model.RawData.ContainsKey("workflowID"));
         Assert.Null(model.WorkflowName);
@@ -319,7 +330,6 @@ public class EvaluationWebhookEventTest : TestBase
             ReferenceID = "referenceID",
             Result = JsonSerializer.Deserialize<JsonElement>("{}"),
             Status = Status.Success,
-            TransformID = "transformId",
         };
 
         model.Validate();
@@ -337,7 +347,6 @@ public class EvaluationWebhookEventTest : TestBase
             ReferenceID = "referenceID",
             Result = JsonSerializer.Deserialize<JsonElement>("{}"),
             Status = Status.Success,
-            TransformID = "transformId",
 
             // Null should be interpreted as omitted for these properties
             CallID = null,
@@ -349,6 +358,8 @@ public class EvaluationWebhookEventTest : TestBase
             FunctionVersionNum = null,
             InboundEmail = null,
             Metadata = null,
+            SourceEventID = null,
+            TransformID = null,
             WorkflowID = null,
             WorkflowName = null,
             WorkflowVersionNum = null,
@@ -372,6 +383,10 @@ public class EvaluationWebhookEventTest : TestBase
         Assert.False(model.RawData.ContainsKey("inboundEmail"));
         Assert.Null(model.Metadata);
         Assert.False(model.RawData.ContainsKey("metadata"));
+        Assert.Null(model.SourceEventID);
+        Assert.False(model.RawData.ContainsKey("sourceEventID"));
+        Assert.Null(model.TransformID);
+        Assert.False(model.RawData.ContainsKey("transformId"));
         Assert.Null(model.WorkflowID);
         Assert.False(model.RawData.ContainsKey("workflowID"));
         Assert.Null(model.WorkflowName);
@@ -392,7 +407,6 @@ public class EvaluationWebhookEventTest : TestBase
             ReferenceID = "referenceID",
             Result = JsonSerializer.Deserialize<JsonElement>("{}"),
             Status = Status.Success,
-            TransformID = "transformId",
 
             // Null should be interpreted as omitted for these properties
             CallID = null,
@@ -404,6 +418,8 @@ public class EvaluationWebhookEventTest : TestBase
             FunctionVersionNum = null,
             InboundEmail = null,
             Metadata = null,
+            SourceEventID = null,
+            TransformID = null,
             WorkflowID = null,
             WorkflowName = null,
             WorkflowVersionNum = null,
@@ -424,7 +440,6 @@ public class EvaluationWebhookEventTest : TestBase
             ReferenceID = "referenceID",
             Result = JsonSerializer.Deserialize<JsonElement>("{}"),
             Status = Status.Success,
-            TransformID = "transformId",
             CallID = "callID",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ErrorMessage = "errorMessage",
@@ -440,6 +455,8 @@ public class EvaluationWebhookEventTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            SourceEventID = "sourceEventID",
+            TransformID = "transformId",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
             WorkflowVersionNum = 0,
