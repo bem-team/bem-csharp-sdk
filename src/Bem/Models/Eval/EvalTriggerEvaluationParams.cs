@@ -80,8 +80,8 @@ public record class EvalTriggerEvaluationParams : ParamsBase
     }
 
     /// <summary>
-    /// Optional evaluation version (e.g. `0.1.0-gemini`). When omitted the server's
-    /// default evaluation version is used. Mutually exclusive with `evaluationFunctionVersion`.
+    /// Optional evaluation version (`0.1.0-gemini` or `0.2.0`). When omitted the
+    /// server's default evaluation version is used. Mutually exclusive with `evaluationFunctionVersion`.
     /// </summary>
     public string? EvaluationVersion
     {

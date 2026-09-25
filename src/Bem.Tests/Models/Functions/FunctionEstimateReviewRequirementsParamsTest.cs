@@ -220,6 +220,7 @@ public class EvaluationVersionTest : TestBase
 {
     [Theory]
     [InlineData(EvaluationVersion.V0_1_0Gemini)]
+    [InlineData(EvaluationVersion.V0_2_0)]
     public void Validation_Works(EvaluationVersion rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -241,6 +242,7 @@ public class EvaluationVersionTest : TestBase
 
     [Theory]
     [InlineData(EvaluationVersion.V0_1_0Gemini)]
+    [InlineData(EvaluationVersion.V0_2_0)]
     public void SerializationRoundtrip_Works(EvaluationVersion rawValue)
     {
         // force implicit conversion because Theory can't do that for us

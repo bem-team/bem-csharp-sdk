@@ -110,7 +110,7 @@ public record class FunctionEstimateReviewRequirementsParams : ParamsBase
 
     /// <summary>
     /// Optional evaluation version to filter evaluations by. Must be one of the
-    /// supported versions. If not provided, defaults to "0.1.0-gemini".
+    /// supported versions. If not provided, defaults to "0.2.0".
     /// </summary>
     public ApiEnum<string, EvaluationVersion>? EvaluationVersion
     {
@@ -423,12 +423,13 @@ sealed class ConfidenceMethodConverter : JsonConverter<ConfidenceMethod>
 
 /// <summary>
 /// Optional evaluation version to filter evaluations by. Must be one of the supported
-/// versions. If not provided, defaults to "0.1.0-gemini".
+/// versions. If not provided, defaults to "0.2.0".
 /// </summary>
 [JsonConverter(typeof(EvaluationVersionConverter))]
 public enum EvaluationVersion
 {
     V0_1_0Gemini,
+    V0_2_0,
 }
 
 sealed class EvaluationVersionConverter : JsonConverter<EvaluationVersion>
@@ -442,6 +443,7 @@ sealed class EvaluationVersionConverter : JsonConverter<EvaluationVersion>
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
             "0.1.0-gemini" => EvaluationVersion.V0_1_0Gemini,
+            "0.2.0" => EvaluationVersion.V0_2_0,
             _ => (EvaluationVersion)(-1),
         };
     }
@@ -457,6 +459,7 @@ sealed class EvaluationVersionConverter : JsonConverter<EvaluationVersion>
             value switch
             {
                 EvaluationVersion.V0_1_0Gemini => "0.1.0-gemini",
+                EvaluationVersion.V0_2_0 => "0.2.0",
                 _ => throw new BemInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
