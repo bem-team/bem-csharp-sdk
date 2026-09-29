@@ -311,6 +311,7 @@ FunctionCreateParams parameters = new
         OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
         OutputSchemaName = "outputSchemaName",
         PreCount = true,
+        SuperExtract = true,
         TabularChunkingEnabled = true,
         Tags =
         [

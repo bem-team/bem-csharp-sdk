@@ -80,6 +80,7 @@ public class FunctionVersionTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             TabularChunkingEnabled = true,
             VersionNum = 0,
             Audit = new()
@@ -860,6 +861,7 @@ public class FunctionVersionTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             TabularChunkingEnabled = true,
             VersionNum = 0,
             Audit = new()
@@ -2207,6 +2209,7 @@ public class ExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             TabularChunkingEnabled = true,
             VersionNum = 0,
             Audit = new()
@@ -2260,6 +2263,7 @@ public class ExtractTest : TestBase
         JsonElement expectedOutputSchema = JsonSerializer.Deserialize<JsonElement>("{}");
         string expectedOutputSchemaName = "outputSchemaName";
         bool expectedPreCount = true;
+        bool expectedSuperExtract = true;
         bool expectedTabularChunkingEnabled = true;
         JsonElement expectedType = JsonSerializer.SerializeToElement("extract");
         long expectedVersionNum = 0;
@@ -2313,6 +2317,7 @@ public class ExtractTest : TestBase
         Assert.True(JsonElement.DeepEquals(expectedOutputSchema, model.OutputSchema));
         Assert.Equal(expectedOutputSchemaName, model.OutputSchemaName);
         Assert.Equal(expectedPreCount, model.PreCount);
+        Assert.Equal(expectedSuperExtract, model.SuperExtract);
         Assert.Equal(expectedTabularChunkingEnabled, model.TabularChunkingEnabled);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
         Assert.Equal(expectedVersionNum, model.VersionNum);
@@ -2344,6 +2349,7 @@ public class ExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             TabularChunkingEnabled = true,
             VersionNum = 0,
             Audit = new()
@@ -2408,6 +2414,7 @@ public class ExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             TabularChunkingEnabled = true,
             VersionNum = 0,
             Audit = new()
@@ -2468,6 +2475,7 @@ public class ExtractTest : TestBase
         JsonElement expectedOutputSchema = JsonSerializer.Deserialize<JsonElement>("{}");
         string expectedOutputSchemaName = "outputSchemaName";
         bool expectedPreCount = true;
+        bool expectedSuperExtract = true;
         bool expectedTabularChunkingEnabled = true;
         JsonElement expectedType = JsonSerializer.SerializeToElement("extract");
         long expectedVersionNum = 0;
@@ -2521,6 +2529,7 @@ public class ExtractTest : TestBase
         Assert.True(JsonElement.DeepEquals(expectedOutputSchema, deserialized.OutputSchema));
         Assert.Equal(expectedOutputSchemaName, deserialized.OutputSchemaName);
         Assert.Equal(expectedPreCount, deserialized.PreCount);
+        Assert.Equal(expectedSuperExtract, deserialized.SuperExtract);
         Assert.Equal(expectedTabularChunkingEnabled, deserialized.TabularChunkingEnabled);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
         Assert.Equal(expectedVersionNum, deserialized.VersionNum);
@@ -2552,6 +2561,7 @@ public class ExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             TabularChunkingEnabled = true,
             VersionNum = 0,
             Audit = new()
@@ -2613,6 +2623,7 @@ public class ExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             TabularChunkingEnabled = true,
             VersionNum = 0,
         };
@@ -2640,6 +2651,7 @@ public class ExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             TabularChunkingEnabled = true,
             VersionNum = 0,
         };
@@ -2658,6 +2670,7 @@ public class ExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             TabularChunkingEnabled = true,
             VersionNum = 0,
 
@@ -2692,6 +2705,7 @@ public class ExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             TabularChunkingEnabled = true,
             VersionNum = 0,
 
@@ -2717,6 +2731,7 @@ public class ExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             TabularChunkingEnabled = true,
             VersionNum = 0,
             Audit = new()

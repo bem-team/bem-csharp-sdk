@@ -78,6 +78,7 @@ public class FunctionTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             VersionNum = 0,
             Audit = new()
             {
@@ -845,6 +846,7 @@ public class FunctionTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             VersionNum = 0,
             Audit = new()
             {
@@ -2165,6 +2167,7 @@ public class FunctionExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             VersionNum = 0,
             Audit = new()
             {
@@ -2216,6 +2219,7 @@ public class FunctionExtractTest : TestBase
         JsonElement expectedOutputSchema = JsonSerializer.Deserialize<JsonElement>("{}");
         string expectedOutputSchemaName = "outputSchemaName";
         bool expectedPreCount = true;
+        bool expectedSuperExtract = true;
         JsonElement expectedType = JsonSerializer.SerializeToElement("extract");
         long expectedVersionNum = 0;
         FunctionAudit expectedAudit = new()
@@ -2267,6 +2271,7 @@ public class FunctionExtractTest : TestBase
         Assert.True(JsonElement.DeepEquals(expectedOutputSchema, model.OutputSchema));
         Assert.Equal(expectedOutputSchemaName, model.OutputSchemaName);
         Assert.Equal(expectedPreCount, model.PreCount);
+        Assert.Equal(expectedSuperExtract, model.SuperExtract);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
         Assert.Equal(expectedVersionNum, model.VersionNum);
         Assert.Equal(expectedAudit, model.Audit);
@@ -2296,6 +2301,7 @@ public class FunctionExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             VersionNum = 0,
             Audit = new()
             {
@@ -2361,6 +2367,7 @@ public class FunctionExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             VersionNum = 0,
             Audit = new()
             {
@@ -2419,6 +2426,7 @@ public class FunctionExtractTest : TestBase
         JsonElement expectedOutputSchema = JsonSerializer.Deserialize<JsonElement>("{}");
         string expectedOutputSchemaName = "outputSchemaName";
         bool expectedPreCount = true;
+        bool expectedSuperExtract = true;
         JsonElement expectedType = JsonSerializer.SerializeToElement("extract");
         long expectedVersionNum = 0;
         FunctionAudit expectedAudit = new()
@@ -2470,6 +2478,7 @@ public class FunctionExtractTest : TestBase
         Assert.True(JsonElement.DeepEquals(expectedOutputSchema, deserialized.OutputSchema));
         Assert.Equal(expectedOutputSchemaName, deserialized.OutputSchemaName);
         Assert.Equal(expectedPreCount, deserialized.PreCount);
+        Assert.Equal(expectedSuperExtract, deserialized.SuperExtract);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
         Assert.Equal(expectedVersionNum, deserialized.VersionNum);
         Assert.Equal(expectedAudit, deserialized.Audit);
@@ -2499,6 +2508,7 @@ public class FunctionExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             VersionNum = 0,
             Audit = new()
             {
@@ -2558,6 +2568,7 @@ public class FunctionExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             VersionNum = 0,
         };
 
@@ -2582,6 +2593,7 @@ public class FunctionExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             VersionNum = 0,
         };
 
@@ -2599,6 +2611,7 @@ public class FunctionExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             VersionNum = 0,
 
             // Null should be interpreted as omitted for these properties
@@ -2629,6 +2642,7 @@ public class FunctionExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             VersionNum = 0,
 
             // Null should be interpreted as omitted for these properties
@@ -2652,6 +2666,7 @@ public class FunctionExtractTest : TestBase
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
             PreCount = true,
+            SuperExtract = true,
             VersionNum = 0,
             Audit = new()
             {

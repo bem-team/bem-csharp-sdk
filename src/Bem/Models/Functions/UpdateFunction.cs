@@ -1042,6 +1042,31 @@ public sealed record class UpdateFunctionExtract : JsonModel
     }
 
     /// <summary>
+    /// Whether super extract is enabled. When true, a PDF of five or more pages
+    /// is extracted in page chunks, and each chunk runs with context read from the
+    /// whole document. A PDF too short to split, an output schema with no top-level
+    /// array field, any other file type, and a function with `enableBoundingBoxes`
+    /// set all extract on the standard path instead.
+    /// </summary>
+    public bool? SuperExtract
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("superExtract");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("superExtract", value);
+        }
+    }
+
+    /// <summary>
     /// Whether tabular chunking is enabled. When true, tables in CSV/Excel files
     /// are processed in row batches rather than all at once.
     /// </summary>
@@ -1100,6 +1125,7 @@ public sealed record class UpdateFunctionExtract : JsonModel
         _ = this.OutputSchema;
         _ = this.OutputSchemaName;
         _ = this.PreCount;
+        _ = this.SuperExtract;
         _ = this.TabularChunkingEnabled;
         _ = this.Tags;
     }

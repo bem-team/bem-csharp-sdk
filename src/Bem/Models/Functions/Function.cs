@@ -1459,6 +1459,23 @@ public sealed record class FunctionExtract : JsonModel
         init { this._rawData.Set("preCount", value); }
     }
 
+    /// <summary>
+    /// Whether super extract is enabled. When true, a PDF of five or more pages
+    /// is extracted in page chunks, and each chunk runs with context read from the
+    /// whole document. A PDF too short to split, an output schema with no top-level
+    /// array field, any other file type, and a function with `enableBoundingBoxes`
+    /// set all extract on the standard path instead.
+    /// </summary>
+    public required bool SuperExtract
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("superExtract");
+        }
+        init { this._rawData.Set("superExtract", value); }
+    }
+
     public JsonElement Type
     {
         get
@@ -1583,6 +1600,7 @@ public sealed record class FunctionExtract : JsonModel
         _ = this.OutputSchema;
         _ = this.OutputSchemaName;
         _ = this.PreCount;
+        _ = this.SuperExtract;
         if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("extract")))
         {
             throw new BemInvalidDataException("Invalid value given for constant");
