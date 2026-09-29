@@ -18,7 +18,6 @@ public class UpdateFunctionTest : TestBase
             FunctionName = "functionName",
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
-            PreCount = true,
             SuperExtract = true,
             TabularChunkingEnabled = true,
             Tags = ["string"],
@@ -236,7 +235,6 @@ public class UpdateFunctionTest : TestBase
             FunctionName = "functionName",
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
-            PreCount = true,
             SuperExtract = true,
             TabularChunkingEnabled = true,
             Tags = ["string"],
@@ -517,7 +515,6 @@ public class UpdateFunctionExtractTest : TestBase
             FunctionName = "functionName",
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
-            PreCount = true,
             SuperExtract = true,
             TabularChunkingEnabled = true,
             Tags = ["string"],
@@ -529,7 +526,6 @@ public class UpdateFunctionExtractTest : TestBase
         string expectedFunctionName = "functionName";
         JsonElement expectedOutputSchema = JsonSerializer.Deserialize<JsonElement>("{}");
         string expectedOutputSchemaName = "outputSchemaName";
-        bool expectedPreCount = true;
         bool expectedSuperExtract = true;
         bool expectedTabularChunkingEnabled = true;
         List<string> expectedTags = ["string"];
@@ -541,7 +537,6 @@ public class UpdateFunctionExtractTest : TestBase
         Assert.NotNull(model.OutputSchema);
         Assert.True(JsonElement.DeepEquals(expectedOutputSchema, model.OutputSchema.Value));
         Assert.Equal(expectedOutputSchemaName, model.OutputSchemaName);
-        Assert.Equal(expectedPreCount, model.PreCount);
         Assert.Equal(expectedSuperExtract, model.SuperExtract);
         Assert.Equal(expectedTabularChunkingEnabled, model.TabularChunkingEnabled);
         Assert.NotNull(model.Tags);
@@ -562,7 +557,6 @@ public class UpdateFunctionExtractTest : TestBase
             FunctionName = "functionName",
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
-            PreCount = true,
             SuperExtract = true,
             TabularChunkingEnabled = true,
             Tags = ["string"],
@@ -587,7 +581,6 @@ public class UpdateFunctionExtractTest : TestBase
             FunctionName = "functionName",
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
-            PreCount = true,
             SuperExtract = true,
             TabularChunkingEnabled = true,
             Tags = ["string"],
@@ -606,7 +599,6 @@ public class UpdateFunctionExtractTest : TestBase
         string expectedFunctionName = "functionName";
         JsonElement expectedOutputSchema = JsonSerializer.Deserialize<JsonElement>("{}");
         string expectedOutputSchemaName = "outputSchemaName";
-        bool expectedPreCount = true;
         bool expectedSuperExtract = true;
         bool expectedTabularChunkingEnabled = true;
         List<string> expectedTags = ["string"];
@@ -618,7 +610,6 @@ public class UpdateFunctionExtractTest : TestBase
         Assert.NotNull(deserialized.OutputSchema);
         Assert.True(JsonElement.DeepEquals(expectedOutputSchema, deserialized.OutputSchema.Value));
         Assert.Equal(expectedOutputSchemaName, deserialized.OutputSchemaName);
-        Assert.Equal(expectedPreCount, deserialized.PreCount);
         Assert.Equal(expectedSuperExtract, deserialized.SuperExtract);
         Assert.Equal(expectedTabularChunkingEnabled, deserialized.TabularChunkingEnabled);
         Assert.NotNull(deserialized.Tags);
@@ -639,7 +630,6 @@ public class UpdateFunctionExtractTest : TestBase
             FunctionName = "functionName",
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
-            PreCount = true,
             SuperExtract = true,
             TabularChunkingEnabled = true,
             Tags = ["string"],
@@ -663,8 +653,6 @@ public class UpdateFunctionExtractTest : TestBase
         Assert.False(model.RawData.ContainsKey("outputSchema"));
         Assert.Null(model.OutputSchemaName);
         Assert.False(model.RawData.ContainsKey("outputSchemaName"));
-        Assert.Null(model.PreCount);
-        Assert.False(model.RawData.ContainsKey("preCount"));
         Assert.Null(model.SuperExtract);
         Assert.False(model.RawData.ContainsKey("superExtract"));
         Assert.Null(model.TabularChunkingEnabled);
@@ -692,7 +680,6 @@ public class UpdateFunctionExtractTest : TestBase
             FunctionName = null,
             OutputSchema = null,
             OutputSchemaName = null,
-            PreCount = null,
             SuperExtract = null,
             TabularChunkingEnabled = null,
             Tags = null,
@@ -708,8 +695,6 @@ public class UpdateFunctionExtractTest : TestBase
         Assert.False(model.RawData.ContainsKey("outputSchema"));
         Assert.Null(model.OutputSchemaName);
         Assert.False(model.RawData.ContainsKey("outputSchemaName"));
-        Assert.Null(model.PreCount);
-        Assert.False(model.RawData.ContainsKey("preCount"));
         Assert.Null(model.SuperExtract);
         Assert.False(model.RawData.ContainsKey("superExtract"));
         Assert.Null(model.TabularChunkingEnabled);
@@ -729,7 +714,6 @@ public class UpdateFunctionExtractTest : TestBase
             FunctionName = null,
             OutputSchema = null,
             OutputSchemaName = null,
-            PreCount = null,
             SuperExtract = null,
             TabularChunkingEnabled = null,
             Tags = null,
@@ -748,7 +732,6 @@ public class UpdateFunctionExtractTest : TestBase
             FunctionName = "functionName",
             OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
             OutputSchemaName = "outputSchemaName",
-            PreCount = true,
             SuperExtract = true,
             TabularChunkingEnabled = true,
             Tags = ["string"],

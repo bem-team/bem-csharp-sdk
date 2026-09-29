@@ -243,27 +243,6 @@ public record class Function : ModelBase
         }
     }
 
-    public bool? PreCount
-    {
-        get
-        {
-            return Match<bool?>(
-                transform: (_) => null,
-                extract: (x) => x.PreCount,
-                analyze: (x) => x.PreCount,
-                classify: (_) => null,
-                send: (_) => null,
-                split: (_) => null,
-                join: (_) => null,
-                payloadShaping: (_) => null,
-                enrich: (_) => null,
-                parse: (_) => null,
-                render: (_) => null,
-                evaluation: (_) => null
-            );
-        }
-    }
-
     public string? Description
     {
         get
@@ -1446,20 +1425,6 @@ public sealed record class FunctionExtract : JsonModel
     }
 
     /// <summary>
-    /// Reducing the risk of the model stopping early on long documents. Trade-off:
-    /// Increases total latency.
-    /// </summary>
-    public required bool PreCount
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<bool>("preCount");
-        }
-        init { this._rawData.Set("preCount", value); }
-    }
-
-    /// <summary>
     /// Whether super extract is enabled. When true, a PDF of five or more pages
     /// is extracted in page chunks, and each chunk runs with context read from the
     /// whole document. A PDF too short to split, an output schema with no top-level
@@ -1599,7 +1564,6 @@ public sealed record class FunctionExtract : JsonModel
         _ = this.FunctionName;
         _ = this.OutputSchema;
         _ = this.OutputSchemaName;
-        _ = this.PreCount;
         _ = this.SuperExtract;
         if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("extract")))
         {
@@ -1725,20 +1689,6 @@ public sealed record class Analyze : JsonModel
         init { this._rawData.Set("outputSchemaName", value); }
     }
 
-    /// <summary>
-    /// Reducing the risk of the model stopping early on long documents. Trade-off:
-    /// Increases total latency.
-    /// </summary>
-    public required bool PreCount
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<bool>("preCount");
-        }
-        init { this._rawData.Set("preCount", value); }
-    }
-
     public JsonElement Type
     {
         get
@@ -1862,7 +1812,6 @@ public sealed record class Analyze : JsonModel
         _ = this.FunctionName;
         _ = this.OutputSchema;
         _ = this.OutputSchemaName;
-        _ = this.PreCount;
         if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("analyze")))
         {
             throw new BemInvalidDataException("Invalid value given for constant");

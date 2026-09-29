@@ -1020,28 +1020,6 @@ public sealed record class UpdateFunctionExtract : JsonModel
     }
 
     /// <summary>
-    /// Reducing the risk of the model stopping early on long documents. Trade-off:
-    /// Increases total latency. Compatible with `enableBoundingBoxes`.
-    /// </summary>
-    public bool? PreCount
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<bool>("preCount");
-        }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawData.Set("preCount", value);
-        }
-    }
-
-    /// <summary>
     /// Whether super extract is enabled. When true, a PDF of five or more pages
     /// is extracted in page chunks, and each chunk runs with context read from the
     /// whole document. A PDF too short to split, an output schema with no top-level
@@ -1124,7 +1102,6 @@ public sealed record class UpdateFunctionExtract : JsonModel
         _ = this.FunctionName;
         _ = this.OutputSchema;
         _ = this.OutputSchemaName;
-        _ = this.PreCount;
         _ = this.SuperExtract;
         _ = this.TabularChunkingEnabled;
         _ = this.Tags;

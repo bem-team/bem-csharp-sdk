@@ -310,7 +310,6 @@ FunctionCreateParams parameters = new
         EnableBoundingBoxes = true,
         OutputSchema = JsonSerializer.Deserialize<JsonElement>("{}"),
         OutputSchemaName = "outputSchemaName",
-        PreCount = true,
         SuperExtract = true,
         TabularChunkingEnabled = true,
         Tags =
