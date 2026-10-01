@@ -20,6 +20,8 @@ public class ClassifyWebhookEventTest : TestBase
             FunctionName = "functionName",
             ReferenceID = "referenceID",
             CallID = "callID",
+            Confidence = 0,
+            CorrectedChoice = "correctedChoice",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EventType = ClassifyWebhookEventEventType.Classify,
             FunctionCallID = "functionCallID",
@@ -33,6 +35,7 @@ public class ClassifyWebhookEventTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            Probabilities = JsonSerializer.Deserialize<JsonElement>("{}"),
             S3Url = "s3URL",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
@@ -45,6 +48,8 @@ public class ClassifyWebhookEventTest : TestBase
         string expectedFunctionName = "functionName";
         string expectedReferenceID = "referenceID";
         string expectedCallID = "callID";
+        float expectedConfidence = 0;
+        string expectedCorrectedChoice = "correctedChoice";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, ClassifyWebhookEventEventType> expectedEventType =
             ClassifyWebhookEventEventType.Classify;
@@ -62,6 +67,7 @@ public class ClassifyWebhookEventTest : TestBase
         {
             DurationFunctionToEventSeconds = 0,
         };
+        JsonElement expectedProbabilities = JsonSerializer.Deserialize<JsonElement>("{}");
         string expectedS3Url = "s3URL";
         string expectedWorkflowID = "workflowID";
         string expectedWorkflowName = "workflowName";
@@ -73,6 +79,8 @@ public class ClassifyWebhookEventTest : TestBase
         Assert.Equal(expectedFunctionName, model.FunctionName);
         Assert.Equal(expectedReferenceID, model.ReferenceID);
         Assert.Equal(expectedCallID, model.CallID);
+        Assert.Equal(expectedConfidence, model.Confidence);
+        Assert.Equal(expectedCorrectedChoice, model.CorrectedChoice);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedEventType, model.EventType);
         Assert.Equal(expectedFunctionCallID, model.FunctionCallID);
@@ -80,6 +88,8 @@ public class ClassifyWebhookEventTest : TestBase
         Assert.Equal(expectedFunctionVersionNum, model.FunctionVersionNum);
         Assert.Equal(expectedInboundEmail, model.InboundEmail);
         Assert.Equal(expectedMetadata, model.Metadata);
+        Assert.NotNull(model.Probabilities);
+        Assert.True(JsonElement.DeepEquals(expectedProbabilities, model.Probabilities.Value));
         Assert.Equal(expectedS3Url, model.S3Url);
         Assert.Equal(expectedWorkflowID, model.WorkflowID);
         Assert.Equal(expectedWorkflowName, model.WorkflowName);
@@ -97,6 +107,8 @@ public class ClassifyWebhookEventTest : TestBase
             FunctionName = "functionName",
             ReferenceID = "referenceID",
             CallID = "callID",
+            Confidence = 0,
+            CorrectedChoice = "correctedChoice",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EventType = ClassifyWebhookEventEventType.Classify,
             FunctionCallID = "functionCallID",
@@ -110,6 +122,7 @@ public class ClassifyWebhookEventTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            Probabilities = JsonSerializer.Deserialize<JsonElement>("{}"),
             S3Url = "s3URL",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
@@ -136,6 +149,8 @@ public class ClassifyWebhookEventTest : TestBase
             FunctionName = "functionName",
             ReferenceID = "referenceID",
             CallID = "callID",
+            Confidence = 0,
+            CorrectedChoice = "correctedChoice",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EventType = ClassifyWebhookEventEventType.Classify,
             FunctionCallID = "functionCallID",
@@ -149,6 +164,7 @@ public class ClassifyWebhookEventTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            Probabilities = JsonSerializer.Deserialize<JsonElement>("{}"),
             S3Url = "s3URL",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
@@ -168,6 +184,8 @@ public class ClassifyWebhookEventTest : TestBase
         string expectedFunctionName = "functionName";
         string expectedReferenceID = "referenceID";
         string expectedCallID = "callID";
+        float expectedConfidence = 0;
+        string expectedCorrectedChoice = "correctedChoice";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, ClassifyWebhookEventEventType> expectedEventType =
             ClassifyWebhookEventEventType.Classify;
@@ -185,6 +203,7 @@ public class ClassifyWebhookEventTest : TestBase
         {
             DurationFunctionToEventSeconds = 0,
         };
+        JsonElement expectedProbabilities = JsonSerializer.Deserialize<JsonElement>("{}");
         string expectedS3Url = "s3URL";
         string expectedWorkflowID = "workflowID";
         string expectedWorkflowName = "workflowName";
@@ -196,6 +215,8 @@ public class ClassifyWebhookEventTest : TestBase
         Assert.Equal(expectedFunctionName, deserialized.FunctionName);
         Assert.Equal(expectedReferenceID, deserialized.ReferenceID);
         Assert.Equal(expectedCallID, deserialized.CallID);
+        Assert.Equal(expectedConfidence, deserialized.Confidence);
+        Assert.Equal(expectedCorrectedChoice, deserialized.CorrectedChoice);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedEventType, deserialized.EventType);
         Assert.Equal(expectedFunctionCallID, deserialized.FunctionCallID);
@@ -203,6 +224,10 @@ public class ClassifyWebhookEventTest : TestBase
         Assert.Equal(expectedFunctionVersionNum, deserialized.FunctionVersionNum);
         Assert.Equal(expectedInboundEmail, deserialized.InboundEmail);
         Assert.Equal(expectedMetadata, deserialized.Metadata);
+        Assert.NotNull(deserialized.Probabilities);
+        Assert.True(
+            JsonElement.DeepEquals(expectedProbabilities, deserialized.Probabilities.Value)
+        );
         Assert.Equal(expectedS3Url, deserialized.S3Url);
         Assert.Equal(expectedWorkflowID, deserialized.WorkflowID);
         Assert.Equal(expectedWorkflowName, deserialized.WorkflowName);
@@ -220,6 +245,8 @@ public class ClassifyWebhookEventTest : TestBase
             FunctionName = "functionName",
             ReferenceID = "referenceID",
             CallID = "callID",
+            Confidence = 0,
+            CorrectedChoice = "correctedChoice",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EventType = ClassifyWebhookEventEventType.Classify,
             FunctionCallID = "functionCallID",
@@ -233,6 +260,7 @@ public class ClassifyWebhookEventTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            Probabilities = JsonSerializer.Deserialize<JsonElement>("{}"),
             S3Url = "s3URL",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
@@ -256,6 +284,10 @@ public class ClassifyWebhookEventTest : TestBase
 
         Assert.Null(model.CallID);
         Assert.False(model.RawData.ContainsKey("callID"));
+        Assert.Null(model.Confidence);
+        Assert.False(model.RawData.ContainsKey("confidence"));
+        Assert.Null(model.CorrectedChoice);
+        Assert.False(model.RawData.ContainsKey("correctedChoice"));
         Assert.Null(model.CreatedAt);
         Assert.False(model.RawData.ContainsKey("createdAt"));
         Assert.Null(model.EventType);
@@ -270,6 +302,8 @@ public class ClassifyWebhookEventTest : TestBase
         Assert.False(model.RawData.ContainsKey("inboundEmail"));
         Assert.Null(model.Metadata);
         Assert.False(model.RawData.ContainsKey("metadata"));
+        Assert.Null(model.Probabilities);
+        Assert.False(model.RawData.ContainsKey("probabilities"));
         Assert.Null(model.S3Url);
         Assert.False(model.RawData.ContainsKey("s3URL"));
         Assert.Null(model.WorkflowID);
@@ -308,6 +342,8 @@ public class ClassifyWebhookEventTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             CallID = null,
+            Confidence = null,
+            CorrectedChoice = null,
             CreatedAt = null,
             EventType = null,
             FunctionCallID = null,
@@ -315,6 +351,7 @@ public class ClassifyWebhookEventTest : TestBase
             FunctionVersionNum = null,
             InboundEmail = null,
             Metadata = null,
+            Probabilities = null,
             S3Url = null,
             WorkflowID = null,
             WorkflowName = null,
@@ -323,6 +360,10 @@ public class ClassifyWebhookEventTest : TestBase
 
         Assert.Null(model.CallID);
         Assert.False(model.RawData.ContainsKey("callID"));
+        Assert.Null(model.Confidence);
+        Assert.False(model.RawData.ContainsKey("confidence"));
+        Assert.Null(model.CorrectedChoice);
+        Assert.False(model.RawData.ContainsKey("correctedChoice"));
         Assert.Null(model.CreatedAt);
         Assert.False(model.RawData.ContainsKey("createdAt"));
         Assert.Null(model.EventType);
@@ -337,6 +378,8 @@ public class ClassifyWebhookEventTest : TestBase
         Assert.False(model.RawData.ContainsKey("inboundEmail"));
         Assert.Null(model.Metadata);
         Assert.False(model.RawData.ContainsKey("metadata"));
+        Assert.Null(model.Probabilities);
+        Assert.False(model.RawData.ContainsKey("probabilities"));
         Assert.Null(model.S3Url);
         Assert.False(model.RawData.ContainsKey("s3URL"));
         Assert.Null(model.WorkflowID);
@@ -360,6 +403,8 @@ public class ClassifyWebhookEventTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             CallID = null,
+            Confidence = null,
+            CorrectedChoice = null,
             CreatedAt = null,
             EventType = null,
             FunctionCallID = null,
@@ -367,6 +412,7 @@ public class ClassifyWebhookEventTest : TestBase
             FunctionVersionNum = null,
             InboundEmail = null,
             Metadata = null,
+            Probabilities = null,
             S3Url = null,
             WorkflowID = null,
             WorkflowName = null,
@@ -387,6 +433,8 @@ public class ClassifyWebhookEventTest : TestBase
             FunctionName = "functionName",
             ReferenceID = "referenceID",
             CallID = "callID",
+            Confidence = 0,
+            CorrectedChoice = "correctedChoice",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EventType = ClassifyWebhookEventEventType.Classify,
             FunctionCallID = "functionCallID",
@@ -400,6 +448,7 @@ public class ClassifyWebhookEventTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            Probabilities = JsonSerializer.Deserialize<JsonElement>("{}"),
             S3Url = "s3URL",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",

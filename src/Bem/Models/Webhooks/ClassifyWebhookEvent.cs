@@ -101,6 +101,61 @@ public sealed record class ClassifyWebhookEvent : JsonModel
     }
 
     /// <summary>
+    /// Confidence in `choice`, in the range [0, 1]. Derived from `probabilities`;
+    /// it is not itself a probability. Its value depends on how many classifications
+    /// remained after the regex and email prefilters, so it is not comparable across
+    /// calls that offered the model a different number of classifications.
+    ///
+    /// <para>Present only when the classification model reports it. Omitted otherwise:
+    /// for models that do not report confidence, a fallback to another model, a single
+    /// remaining candidate, or a document with no extractable text classified from
+    /// the file directly.</para>
+    ///
+    /// <para>Distinct from the Evaluation `confidenceScore`, which an evaluator
+    /// assigns per field.</para>
+    /// </summary>
+    public float? Confidence
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<float>("confidence");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("confidence", value);
+        }
+    }
+
+    /// <summary>
+    /// The classification a user submitted as a correction through event feedback
+    /// (`POST /v3/events/{eventID}/feedback`). Omitted until a correction is recorded.
+    /// `choice` keeps the classification the function originally produced.
+    /// </summary>
+    public string? CorrectedChoice
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("correctedChoice");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("correctedChoice", value);
+        }
+    }
+
+    /// <summary>
     /// Timestamp indicating when the event was created.
     /// </summary>
     public DateTimeOffset? CreatedAt
@@ -244,6 +299,32 @@ public sealed record class ClassifyWebhookEvent : JsonModel
     }
 
     /// <summary>
+    /// The model's probability for each classification, keyed by classification name,
+    /// with values in the range [0, 1]. Covers only the classifications offered
+    /// to the model, that is, those left after the regex and email prefilters; declared
+    /// classifications that were filtered out are absent.
+    ///
+    /// <para>Present and absent under the same conditions as `confidence`.</para>
+    /// </summary>
+    public JsonElement? Probabilities
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<JsonElement>("probabilities");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("probabilities", value);
+        }
+    }
+
+    /// <summary>
     /// The presigned S3 URL of the file that was classified.
     /// </summary>
     public string? S3Url
@@ -336,6 +417,8 @@ public sealed record class ClassifyWebhookEvent : JsonModel
         _ = this.FunctionName;
         _ = this.ReferenceID;
         _ = this.CallID;
+        _ = this.Confidence;
+        _ = this.CorrectedChoice;
         _ = this.CreatedAt;
         this.EventType?.Validate();
         _ = this.FunctionCallID;
@@ -343,6 +426,7 @@ public sealed record class ClassifyWebhookEvent : JsonModel
         _ = this.FunctionVersionNum;
         this.InboundEmail?.Validate();
         this.Metadata?.Validate();
+        _ = this.Probabilities;
         _ = this.S3Url;
         _ = this.WorkflowID;
         _ = this.WorkflowName;
