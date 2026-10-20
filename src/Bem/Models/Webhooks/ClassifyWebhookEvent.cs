@@ -106,10 +106,10 @@ public sealed record class ClassifyWebhookEvent : JsonModel
     /// remained after the regex and email prefilters, so it is not comparable across
     /// calls that offered the model a different number of classifications.
     ///
-    /// <para>Present only when the classification model reports it. Omitted otherwise:
-    /// for models that do not report confidence, a fallback to another model, a single
-    /// remaining candidate, or a document with no extractable text classified from
-    /// the file directly.</para>
+    /// <para>Present only when the classification model reports it, whether the
+    /// model read the document's text or its page images. Omitted otherwise: for
+    /// models that do not report confidence, a fallback to another model, or a single
+    /// remaining candidate.</para>
     ///
     /// <para>Distinct from the Evaluation `confidenceScore`, which an evaluator
     /// assigns per field.</para>
@@ -306,12 +306,12 @@ public sealed record class ClassifyWebhookEvent : JsonModel
     ///
     /// <para>Present and absent under the same conditions as `confidence`.</para>
     /// </summary>
-    public JsonElement? Probabilities
+    public IReadOnlyDictionary<string, float>? Probabilities
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<JsonElement>("probabilities");
+            return this._rawData.GetNullableClass<FrozenDictionary<string, float>>("probabilities");
         }
         init
         {
@@ -320,7 +320,10 @@ public sealed record class ClassifyWebhookEvent : JsonModel
                 return;
             }
 
-            this._rawData.Set("probabilities", value);
+            this._rawData.Set<FrozenDictionary<string, float>?>(
+                "probabilities",
+                value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
+            );
         }
     }
 

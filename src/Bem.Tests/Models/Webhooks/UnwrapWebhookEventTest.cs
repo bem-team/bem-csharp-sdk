@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Text.Json;
 using Bem.Core;
 using Bem.Models.Webhooks;
@@ -87,7 +88,7 @@ public class UnwrapWebhookEventTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
-            Probabilities = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
@@ -589,7 +590,7 @@ public class UnwrapWebhookEventTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
-            Probabilities = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",

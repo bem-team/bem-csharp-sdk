@@ -288,7 +288,7 @@ public class EventTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
-            Probabilities = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
@@ -979,7 +979,7 @@ public class EventTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
-            Probabilities = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
@@ -7859,7 +7859,7 @@ public class ClassifyTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
-            Probabilities = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
@@ -7887,7 +7887,7 @@ public class ClassifyTest : TestBase
             DeliveredTo = "deliveredTo",
         };
         ClassifyMetadata expectedMetadata = new() { DurationFunctionToEventSeconds = 0 };
-        JsonElement expectedProbabilities = JsonSerializer.Deserialize<JsonElement>("{}");
+        Dictionary<string, float> expectedProbabilities = new() { { "foo", 0 } };
         string expectedS3Url = "s3URL";
         string expectedWorkflowID = "workflowID";
         string expectedWorkflowName = "workflowName";
@@ -7909,7 +7909,13 @@ public class ClassifyTest : TestBase
         Assert.Equal(expectedInboundEmail, model.InboundEmail);
         Assert.Equal(expectedMetadata, model.Metadata);
         Assert.NotNull(model.Probabilities);
-        Assert.True(JsonElement.DeepEquals(expectedProbabilities, model.Probabilities.Value));
+        Assert.Equal(expectedProbabilities.Count, model.Probabilities.Count);
+        foreach (var item in expectedProbabilities)
+        {
+            Assert.True(model.Probabilities.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, model.Probabilities[item.Key]);
+        }
         Assert.Equal(expectedS3Url, model.S3Url);
         Assert.Equal(expectedWorkflowID, model.WorkflowID);
         Assert.Equal(expectedWorkflowName, model.WorkflowName);
@@ -7942,7 +7948,7 @@ public class ClassifyTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
-            Probabilities = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
@@ -7981,7 +7987,7 @@ public class ClassifyTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
-            Probabilities = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
@@ -8016,7 +8022,7 @@ public class ClassifyTest : TestBase
             DeliveredTo = "deliveredTo",
         };
         ClassifyMetadata expectedMetadata = new() { DurationFunctionToEventSeconds = 0 };
-        JsonElement expectedProbabilities = JsonSerializer.Deserialize<JsonElement>("{}");
+        Dictionary<string, float> expectedProbabilities = new() { { "foo", 0 } };
         string expectedS3Url = "s3URL";
         string expectedWorkflowID = "workflowID";
         string expectedWorkflowName = "workflowName";
@@ -8038,9 +8044,13 @@ public class ClassifyTest : TestBase
         Assert.Equal(expectedInboundEmail, deserialized.InboundEmail);
         Assert.Equal(expectedMetadata, deserialized.Metadata);
         Assert.NotNull(deserialized.Probabilities);
-        Assert.True(
-            JsonElement.DeepEquals(expectedProbabilities, deserialized.Probabilities.Value)
-        );
+        Assert.Equal(expectedProbabilities.Count, deserialized.Probabilities.Count);
+        foreach (var item in expectedProbabilities)
+        {
+            Assert.True(deserialized.Probabilities.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, deserialized.Probabilities[item.Key]);
+        }
         Assert.Equal(expectedS3Url, deserialized.S3Url);
         Assert.Equal(expectedWorkflowID, deserialized.WorkflowID);
         Assert.Equal(expectedWorkflowName, deserialized.WorkflowName);
@@ -8073,7 +8083,7 @@ public class ClassifyTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
-            Probabilities = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
@@ -8261,7 +8271,7 @@ public class ClassifyTest : TestBase
                 DeliveredTo = "deliveredTo",
             },
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
-            Probabilities = JsonSerializer.Deserialize<JsonElement>("{}"),
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
