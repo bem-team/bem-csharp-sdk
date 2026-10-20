@@ -40,6 +40,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                 [
                     new()
                     {
+                        Confidence = 0,
                         ItemClass = "itemClass",
                         ItemClassCount = 0,
                         ItemClassOffset = 0,
@@ -47,6 +48,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                         ItemReferenceID = "itemReferenceID",
                         PageEnd = 0,
                         PageStart = 0,
+                        Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                         S3Url = "s3URL",
                     },
                 ],
@@ -96,6 +98,7 @@ public class SplitCollectionWebhookEventTest : TestBase
             [
                 new()
                 {
+                    Confidence = 0,
                     ItemClass = "itemClass",
                     ItemClassCount = 0,
                     ItemClassOffset = 0,
@@ -103,6 +106,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                     ItemReferenceID = "itemReferenceID",
                     PageEnd = 0,
                     PageStart = 0,
+                    Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                     S3Url = "s3URL",
                 },
             ],
@@ -180,6 +184,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                 [
                     new()
                     {
+                        Confidence = 0,
                         ItemClass = "itemClass",
                         ItemClassCount = 0,
                         ItemClassOffset = 0,
@@ -187,6 +192,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                         ItemReferenceID = "itemReferenceID",
                         PageEnd = 0,
                         PageStart = 0,
+                        Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                         S3Url = "s3URL",
                     },
                 ],
@@ -250,6 +256,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                 [
                     new()
                     {
+                        Confidence = 0,
                         ItemClass = "itemClass",
                         ItemClassCount = 0,
                         ItemClassOffset = 0,
@@ -257,6 +264,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                         ItemReferenceID = "itemReferenceID",
                         PageEnd = 0,
                         PageStart = 0,
+                        Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                         S3Url = "s3URL",
                     },
                 ],
@@ -313,6 +321,7 @@ public class SplitCollectionWebhookEventTest : TestBase
             [
                 new()
                 {
+                    Confidence = 0,
                     ItemClass = "itemClass",
                     ItemClassCount = 0,
                     ItemClassOffset = 0,
@@ -320,6 +329,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                     ItemReferenceID = "itemReferenceID",
                     PageEnd = 0,
                     PageStart = 0,
+                    Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                     S3Url = "s3URL",
                 },
             ],
@@ -397,6 +407,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                 [
                     new()
                     {
+                        Confidence = 0,
                         ItemClass = "itemClass",
                         ItemClassCount = 0,
                         ItemClassOffset = 0,
@@ -404,6 +415,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                         ItemReferenceID = "itemReferenceID",
                         PageEnd = 0,
                         PageStart = 0,
+                        Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                         S3Url = "s3URL",
                     },
                 ],
@@ -461,6 +473,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                 [
                     new()
                     {
+                        Confidence = 0,
                         ItemClass = "itemClass",
                         ItemClassCount = 0,
                         ItemClassOffset = 0,
@@ -468,6 +481,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                         ItemReferenceID = "itemReferenceID",
                         PageEnd = 0,
                         PageStart = 0,
+                        Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                         S3Url = "s3URL",
                     },
                 ],
@@ -529,6 +543,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                 [
                     new()
                     {
+                        Confidence = 0,
                         ItemClass = "itemClass",
                         ItemClassCount = 0,
                         ItemClassOffset = 0,
@@ -536,6 +551,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                         ItemReferenceID = "itemReferenceID",
                         PageEnd = 0,
                         PageStart = 0,
+                        Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                         S3Url = "s3URL",
                     },
                 ],
@@ -576,6 +592,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                 [
                     new()
                     {
+                        Confidence = 0,
                         ItemClass = "itemClass",
                         ItemClassCount = 0,
                         ItemClassOffset = 0,
@@ -583,6 +600,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                         ItemReferenceID = "itemReferenceID",
                         PageEnd = 0,
                         PageStart = 0,
+                        Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                         S3Url = "s3URL",
                     },
                 ],
@@ -657,6 +675,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                 [
                     new()
                     {
+                        Confidence = 0,
                         ItemClass = "itemClass",
                         ItemClassCount = 0,
                         ItemClassOffset = 0,
@@ -664,6 +683,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                         ItemReferenceID = "itemReferenceID",
                         PageEnd = 0,
                         PageStart = 0,
+                        Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                         S3Url = "s3URL",
                     },
                 ],
@@ -717,6 +737,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                 [
                     new()
                     {
+                        Confidence = 0,
                         ItemClass = "itemClass",
                         ItemClassCount = 0,
                         ItemClassOffset = 0,
@@ -724,6 +745,7 @@ public class SplitCollectionWebhookEventTest : TestBase
                         ItemReferenceID = "itemReferenceID",
                         PageEnd = 0,
                         PageStart = 0,
+                        Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                         S3Url = "s3URL",
                     },
                 ],
@@ -1167,6 +1189,7 @@ public class SemanticPageOutputTest : TestBase
             [
                 new()
                 {
+                    Confidence = 0,
                     ItemClass = "itemClass",
                     ItemClassCount = 0,
                     ItemClassOffset = 0,
@@ -1174,6 +1197,7 @@ public class SemanticPageOutputTest : TestBase
                     ItemReferenceID = "itemReferenceID",
                     PageEnd = 0,
                     PageStart = 0,
+                    Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                     S3Url = "s3URL",
                 },
             ],
@@ -1185,6 +1209,7 @@ public class SemanticPageOutputTest : TestBase
         [
             new()
             {
+                Confidence = 0,
                 ItemClass = "itemClass",
                 ItemClassCount = 0,
                 ItemClassOffset = 0,
@@ -1192,6 +1217,7 @@ public class SemanticPageOutputTest : TestBase
                 ItemReferenceID = "itemReferenceID",
                 PageEnd = 0,
                 PageStart = 0,
+                Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                 S3Url = "s3URL",
             },
         ];
@@ -1217,6 +1243,7 @@ public class SemanticPageOutputTest : TestBase
             [
                 new()
                 {
+                    Confidence = 0,
                     ItemClass = "itemClass",
                     ItemClassCount = 0,
                     ItemClassOffset = 0,
@@ -1224,6 +1251,7 @@ public class SemanticPageOutputTest : TestBase
                     ItemReferenceID = "itemReferenceID",
                     PageEnd = 0,
                     PageStart = 0,
+                    Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                     S3Url = "s3URL",
                 },
             ],
@@ -1249,6 +1277,7 @@ public class SemanticPageOutputTest : TestBase
             [
                 new()
                 {
+                    Confidence = 0,
                     ItemClass = "itemClass",
                     ItemClassCount = 0,
                     ItemClassOffset = 0,
@@ -1256,6 +1285,7 @@ public class SemanticPageOutputTest : TestBase
                     ItemReferenceID = "itemReferenceID",
                     PageEnd = 0,
                     PageStart = 0,
+                    Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                     S3Url = "s3URL",
                 },
             ],
@@ -1274,6 +1304,7 @@ public class SemanticPageOutputTest : TestBase
         [
             new()
             {
+                Confidence = 0,
                 ItemClass = "itemClass",
                 ItemClassCount = 0,
                 ItemClassOffset = 0,
@@ -1281,6 +1312,7 @@ public class SemanticPageOutputTest : TestBase
                 ItemReferenceID = "itemReferenceID",
                 PageEnd = 0,
                 PageStart = 0,
+                Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                 S3Url = "s3URL",
             },
         ];
@@ -1306,6 +1338,7 @@ public class SemanticPageOutputTest : TestBase
             [
                 new()
                 {
+                    Confidence = 0,
                     ItemClass = "itemClass",
                     ItemClassCount = 0,
                     ItemClassOffset = 0,
@@ -1313,6 +1346,7 @@ public class SemanticPageOutputTest : TestBase
                     ItemReferenceID = "itemReferenceID",
                     PageEnd = 0,
                     PageStart = 0,
+                    Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                     S3Url = "s3URL",
                 },
             ],
@@ -1386,6 +1420,7 @@ public class SemanticPageOutputTest : TestBase
             [
                 new()
                 {
+                    Confidence = 0,
                     ItemClass = "itemClass",
                     ItemClassCount = 0,
                     ItemClassOffset = 0,
@@ -1393,6 +1428,7 @@ public class SemanticPageOutputTest : TestBase
                     ItemReferenceID = "itemReferenceID",
                     PageEnd = 0,
                     PageStart = 0,
+                    Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                     S3Url = "s3URL",
                 },
             ],
@@ -1412,6 +1448,7 @@ public class SemanticPageOutputItemTest : TestBase
     {
         var model = new SemanticPageOutputItem
         {
+            Confidence = 0,
             ItemClass = "itemClass",
             ItemClassCount = 0,
             ItemClassOffset = 0,
@@ -1419,9 +1456,11 @@ public class SemanticPageOutputItemTest : TestBase
             ItemReferenceID = "itemReferenceID",
             PageEnd = 0,
             PageStart = 0,
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
         };
 
+        float expectedConfidence = 0;
         string expectedItemClass = "itemClass";
         long expectedItemClassCount = 0;
         long expectedItemClassOffset = 0;
@@ -1429,8 +1468,10 @@ public class SemanticPageOutputItemTest : TestBase
         string expectedItemReferenceID = "itemReferenceID";
         long expectedPageEnd = 0;
         long expectedPageStart = 0;
+        Dictionary<string, float> expectedProbabilities = new() { { "foo", 0 } };
         string expectedS3Url = "s3URL";
 
+        Assert.Equal(expectedConfidence, model.Confidence);
         Assert.Equal(expectedItemClass, model.ItemClass);
         Assert.Equal(expectedItemClassCount, model.ItemClassCount);
         Assert.Equal(expectedItemClassOffset, model.ItemClassOffset);
@@ -1438,6 +1479,14 @@ public class SemanticPageOutputItemTest : TestBase
         Assert.Equal(expectedItemReferenceID, model.ItemReferenceID);
         Assert.Equal(expectedPageEnd, model.PageEnd);
         Assert.Equal(expectedPageStart, model.PageStart);
+        Assert.NotNull(model.Probabilities);
+        Assert.Equal(expectedProbabilities.Count, model.Probabilities.Count);
+        foreach (var item in expectedProbabilities)
+        {
+            Assert.True(model.Probabilities.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, model.Probabilities[item.Key]);
+        }
         Assert.Equal(expectedS3Url, model.S3Url);
     }
 
@@ -1446,6 +1495,7 @@ public class SemanticPageOutputItemTest : TestBase
     {
         var model = new SemanticPageOutputItem
         {
+            Confidence = 0,
             ItemClass = "itemClass",
             ItemClassCount = 0,
             ItemClassOffset = 0,
@@ -1453,6 +1503,7 @@ public class SemanticPageOutputItemTest : TestBase
             ItemReferenceID = "itemReferenceID",
             PageEnd = 0,
             PageStart = 0,
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
         };
 
@@ -1470,6 +1521,7 @@ public class SemanticPageOutputItemTest : TestBase
     {
         var model = new SemanticPageOutputItem
         {
+            Confidence = 0,
             ItemClass = "itemClass",
             ItemClassCount = 0,
             ItemClassOffset = 0,
@@ -1477,6 +1529,7 @@ public class SemanticPageOutputItemTest : TestBase
             ItemReferenceID = "itemReferenceID",
             PageEnd = 0,
             PageStart = 0,
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
         };
 
@@ -1487,6 +1540,7 @@ public class SemanticPageOutputItemTest : TestBase
         );
         Assert.NotNull(deserialized);
 
+        float expectedConfidence = 0;
         string expectedItemClass = "itemClass";
         long expectedItemClassCount = 0;
         long expectedItemClassOffset = 0;
@@ -1494,8 +1548,10 @@ public class SemanticPageOutputItemTest : TestBase
         string expectedItemReferenceID = "itemReferenceID";
         long expectedPageEnd = 0;
         long expectedPageStart = 0;
+        Dictionary<string, float> expectedProbabilities = new() { { "foo", 0 } };
         string expectedS3Url = "s3URL";
 
+        Assert.Equal(expectedConfidence, deserialized.Confidence);
         Assert.Equal(expectedItemClass, deserialized.ItemClass);
         Assert.Equal(expectedItemClassCount, deserialized.ItemClassCount);
         Assert.Equal(expectedItemClassOffset, deserialized.ItemClassOffset);
@@ -1503,6 +1559,14 @@ public class SemanticPageOutputItemTest : TestBase
         Assert.Equal(expectedItemReferenceID, deserialized.ItemReferenceID);
         Assert.Equal(expectedPageEnd, deserialized.PageEnd);
         Assert.Equal(expectedPageStart, deserialized.PageStart);
+        Assert.NotNull(deserialized.Probabilities);
+        Assert.Equal(expectedProbabilities.Count, deserialized.Probabilities.Count);
+        foreach (var item in expectedProbabilities)
+        {
+            Assert.True(deserialized.Probabilities.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, deserialized.Probabilities[item.Key]);
+        }
         Assert.Equal(expectedS3Url, deserialized.S3Url);
     }
 
@@ -1511,6 +1575,7 @@ public class SemanticPageOutputItemTest : TestBase
     {
         var model = new SemanticPageOutputItem
         {
+            Confidence = 0,
             ItemClass = "itemClass",
             ItemClassCount = 0,
             ItemClassOffset = 0,
@@ -1518,6 +1583,7 @@ public class SemanticPageOutputItemTest : TestBase
             ItemReferenceID = "itemReferenceID",
             PageEnd = 0,
             PageStart = 0,
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
         };
 
@@ -1529,6 +1595,8 @@ public class SemanticPageOutputItemTest : TestBase
     {
         var model = new SemanticPageOutputItem { };
 
+        Assert.Null(model.Confidence);
+        Assert.False(model.RawData.ContainsKey("confidence"));
         Assert.Null(model.ItemClass);
         Assert.False(model.RawData.ContainsKey("itemClass"));
         Assert.Null(model.ItemClassCount);
@@ -1543,6 +1611,8 @@ public class SemanticPageOutputItemTest : TestBase
         Assert.False(model.RawData.ContainsKey("pageEnd"));
         Assert.Null(model.PageStart);
         Assert.False(model.RawData.ContainsKey("pageStart"));
+        Assert.Null(model.Probabilities);
+        Assert.False(model.RawData.ContainsKey("probabilities"));
         Assert.Null(model.S3Url);
         Assert.False(model.RawData.ContainsKey("s3URL"));
     }
@@ -1561,6 +1631,7 @@ public class SemanticPageOutputItemTest : TestBase
         var model = new SemanticPageOutputItem
         {
             // Null should be interpreted as omitted for these properties
+            Confidence = null,
             ItemClass = null,
             ItemClassCount = null,
             ItemClassOffset = null,
@@ -1568,9 +1639,12 @@ public class SemanticPageOutputItemTest : TestBase
             ItemReferenceID = null,
             PageEnd = null,
             PageStart = null,
+            Probabilities = null,
             S3Url = null,
         };
 
+        Assert.Null(model.Confidence);
+        Assert.False(model.RawData.ContainsKey("confidence"));
         Assert.Null(model.ItemClass);
         Assert.False(model.RawData.ContainsKey("itemClass"));
         Assert.Null(model.ItemClassCount);
@@ -1585,6 +1659,8 @@ public class SemanticPageOutputItemTest : TestBase
         Assert.False(model.RawData.ContainsKey("pageEnd"));
         Assert.Null(model.PageStart);
         Assert.False(model.RawData.ContainsKey("pageStart"));
+        Assert.Null(model.Probabilities);
+        Assert.False(model.RawData.ContainsKey("probabilities"));
         Assert.Null(model.S3Url);
         Assert.False(model.RawData.ContainsKey("s3URL"));
     }
@@ -1595,6 +1671,7 @@ public class SemanticPageOutputItemTest : TestBase
         var model = new SemanticPageOutputItem
         {
             // Null should be interpreted as omitted for these properties
+            Confidence = null,
             ItemClass = null,
             ItemClassCount = null,
             ItemClassOffset = null,
@@ -1602,6 +1679,7 @@ public class SemanticPageOutputItemTest : TestBase
             ItemReferenceID = null,
             PageEnd = null,
             PageStart = null,
+            Probabilities = null,
             S3Url = null,
         };
 
@@ -1613,6 +1691,7 @@ public class SemanticPageOutputItemTest : TestBase
     {
         var model = new SemanticPageOutputItem
         {
+            Confidence = 0,
             ItemClass = "itemClass",
             ItemClassCount = 0,
             ItemClassOffset = 0,
@@ -1620,6 +1699,7 @@ public class SemanticPageOutputItemTest : TestBase
             ItemReferenceID = "itemReferenceID",
             PageEnd = 0,
             PageStart = 0,
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
         };
 

@@ -180,6 +180,7 @@ public class UnwrapWebhookEventTest : TestBase
                 [
                     new()
                     {
+                        Confidence = 0,
                         ItemClass = "itemClass",
                         ItemClassCount = 0,
                         ItemClassOffset = 0,
@@ -187,6 +188,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ItemReferenceID = "itemReferenceID",
                         PageEnd = 0,
                         PageStart = 0,
+                        Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                         S3Url = "s3URL",
                     },
                 ],
@@ -247,6 +249,7 @@ public class UnwrapWebhookEventTest : TestBase
             SemanticPageOutput = new()
             {
                 CollectionReferenceID = "collectionReferenceID",
+                Confidence = 0,
                 ItemClass = "itemClass",
                 ItemClassCount = 0,
                 ItemClassOffset = 0,
@@ -255,6 +258,7 @@ public class UnwrapWebhookEventTest : TestBase
                 PageCount = 0,
                 PageEnd = 0,
                 PageStart = 0,
+                Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                 S3Url = "s3URL",
             },
             WorkflowID = "workflowID",
@@ -694,6 +698,7 @@ public class UnwrapWebhookEventTest : TestBase
                 [
                     new()
                     {
+                        Confidence = 0,
                         ItemClass = "itemClass",
                         ItemClassCount = 0,
                         ItemClassOffset = 0,
@@ -701,6 +706,7 @@ public class UnwrapWebhookEventTest : TestBase
                         ItemReferenceID = "itemReferenceID",
                         PageEnd = 0,
                         PageStart = 0,
+                        Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                         S3Url = "s3URL",
                     },
                 ],
@@ -767,6 +773,7 @@ public class UnwrapWebhookEventTest : TestBase
             SemanticPageOutput = new()
             {
                 CollectionReferenceID = "collectionReferenceID",
+                Confidence = 0,
                 ItemClass = "itemClass",
                 ItemClassCount = 0,
                 ItemClassOffset = 0,
@@ -775,6 +782,7 @@ public class UnwrapWebhookEventTest : TestBase
                 PageCount = 0,
                 PageEnd = 0,
                 PageStart = 0,
+                Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                 S3Url = "s3URL",
             },
             WorkflowID = "workflowID",

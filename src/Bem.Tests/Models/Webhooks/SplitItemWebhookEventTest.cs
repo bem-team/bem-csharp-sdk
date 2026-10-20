@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Text.Json;
 using Bem.Core;
 using Bem.Exceptions;
@@ -43,6 +44,7 @@ public class SplitItemWebhookEventTest : TestBase
             SemanticPageOutput = new()
             {
                 CollectionReferenceID = "collectionReferenceID",
+                Confidence = 0,
                 ItemClass = "itemClass",
                 ItemClassCount = 0,
                 ItemClassOffset = 0,
@@ -51,6 +53,7 @@ public class SplitItemWebhookEventTest : TestBase
                 PageCount = 0,
                 PageEnd = 0,
                 PageStart = 0,
+                Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                 S3Url = "s3URL",
             },
             WorkflowID = "workflowID",
@@ -92,6 +95,7 @@ public class SplitItemWebhookEventTest : TestBase
         SplitItemWebhookEventSemanticPageOutput expectedSemanticPageOutput = new()
         {
             CollectionReferenceID = "collectionReferenceID",
+            Confidence = 0,
             ItemClass = "itemClass",
             ItemClassCount = 0,
             ItemClassOffset = 0,
@@ -100,6 +104,7 @@ public class SplitItemWebhookEventTest : TestBase
             PageCount = 0,
             PageEnd = 0,
             PageStart = 0,
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
         };
         string expectedWorkflowID = "workflowID";
@@ -160,6 +165,7 @@ public class SplitItemWebhookEventTest : TestBase
             SemanticPageOutput = new()
             {
                 CollectionReferenceID = "collectionReferenceID",
+                Confidence = 0,
                 ItemClass = "itemClass",
                 ItemClassCount = 0,
                 ItemClassOffset = 0,
@@ -168,6 +174,7 @@ public class SplitItemWebhookEventTest : TestBase
                 PageCount = 0,
                 PageEnd = 0,
                 PageStart = 0,
+                Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                 S3Url = "s3URL",
             },
             WorkflowID = "workflowID",
@@ -218,6 +225,7 @@ public class SplitItemWebhookEventTest : TestBase
             SemanticPageOutput = new()
             {
                 CollectionReferenceID = "collectionReferenceID",
+                Confidence = 0,
                 ItemClass = "itemClass",
                 ItemClassCount = 0,
                 ItemClassOffset = 0,
@@ -226,6 +234,7 @@ public class SplitItemWebhookEventTest : TestBase
                 PageCount = 0,
                 PageEnd = 0,
                 PageStart = 0,
+                Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                 S3Url = "s3URL",
             },
             WorkflowID = "workflowID",
@@ -274,6 +283,7 @@ public class SplitItemWebhookEventTest : TestBase
         SplitItemWebhookEventSemanticPageOutput expectedSemanticPageOutput = new()
         {
             CollectionReferenceID = "collectionReferenceID",
+            Confidence = 0,
             ItemClass = "itemClass",
             ItemClassCount = 0,
             ItemClassOffset = 0,
@@ -282,6 +292,7 @@ public class SplitItemWebhookEventTest : TestBase
             PageCount = 0,
             PageEnd = 0,
             PageStart = 0,
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
         };
         string expectedWorkflowID = "workflowID";
@@ -342,6 +353,7 @@ public class SplitItemWebhookEventTest : TestBase
             SemanticPageOutput = new()
             {
                 CollectionReferenceID = "collectionReferenceID",
+                Confidence = 0,
                 ItemClass = "itemClass",
                 ItemClassCount = 0,
                 ItemClassOffset = 0,
@@ -350,6 +362,7 @@ public class SplitItemWebhookEventTest : TestBase
                 PageCount = 0,
                 PageEnd = 0,
                 PageStart = 0,
+                Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                 S3Url = "s3URL",
             },
             WorkflowID = "workflowID",
@@ -534,6 +547,7 @@ public class SplitItemWebhookEventTest : TestBase
             SemanticPageOutput = new()
             {
                 CollectionReferenceID = "collectionReferenceID",
+                Confidence = 0,
                 ItemClass = "itemClass",
                 ItemClassCount = 0,
                 ItemClassOffset = 0,
@@ -542,6 +556,7 @@ public class SplitItemWebhookEventTest : TestBase
                 PageCount = 0,
                 PageEnd = 0,
                 PageStart = 0,
+                Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
                 S3Url = "s3URL",
             },
             WorkflowID = "workflowID",
@@ -944,6 +959,7 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
         var model = new SplitItemWebhookEventSemanticPageOutput
         {
             CollectionReferenceID = "collectionReferenceID",
+            Confidence = 0,
             ItemClass = "itemClass",
             ItemClassCount = 0,
             ItemClassOffset = 0,
@@ -952,10 +968,12 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
             PageCount = 0,
             PageEnd = 0,
             PageStart = 0,
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
         };
 
         string expectedCollectionReferenceID = "collectionReferenceID";
+        float expectedConfidence = 0;
         string expectedItemClass = "itemClass";
         long expectedItemClassCount = 0;
         long expectedItemClassOffset = 0;
@@ -964,9 +982,11 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
         long expectedPageCount = 0;
         long expectedPageEnd = 0;
         long expectedPageStart = 0;
+        Dictionary<string, float> expectedProbabilities = new() { { "foo", 0 } };
         string expectedS3Url = "s3URL";
 
         Assert.Equal(expectedCollectionReferenceID, model.CollectionReferenceID);
+        Assert.Equal(expectedConfidence, model.Confidence);
         Assert.Equal(expectedItemClass, model.ItemClass);
         Assert.Equal(expectedItemClassCount, model.ItemClassCount);
         Assert.Equal(expectedItemClassOffset, model.ItemClassOffset);
@@ -975,6 +995,14 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
         Assert.Equal(expectedPageCount, model.PageCount);
         Assert.Equal(expectedPageEnd, model.PageEnd);
         Assert.Equal(expectedPageStart, model.PageStart);
+        Assert.NotNull(model.Probabilities);
+        Assert.Equal(expectedProbabilities.Count, model.Probabilities.Count);
+        foreach (var item in expectedProbabilities)
+        {
+            Assert.True(model.Probabilities.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, model.Probabilities[item.Key]);
+        }
         Assert.Equal(expectedS3Url, model.S3Url);
     }
 
@@ -984,6 +1012,7 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
         var model = new SplitItemWebhookEventSemanticPageOutput
         {
             CollectionReferenceID = "collectionReferenceID",
+            Confidence = 0,
             ItemClass = "itemClass",
             ItemClassCount = 0,
             ItemClassOffset = 0,
@@ -992,6 +1021,7 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
             PageCount = 0,
             PageEnd = 0,
             PageStart = 0,
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
         };
 
@@ -1010,6 +1040,7 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
         var model = new SplitItemWebhookEventSemanticPageOutput
         {
             CollectionReferenceID = "collectionReferenceID",
+            Confidence = 0,
             ItemClass = "itemClass",
             ItemClassCount = 0,
             ItemClassOffset = 0,
@@ -1018,6 +1049,7 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
             PageCount = 0,
             PageEnd = 0,
             PageStart = 0,
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
         };
 
@@ -1029,6 +1061,7 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedCollectionReferenceID = "collectionReferenceID";
+        float expectedConfidence = 0;
         string expectedItemClass = "itemClass";
         long expectedItemClassCount = 0;
         long expectedItemClassOffset = 0;
@@ -1037,9 +1070,11 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
         long expectedPageCount = 0;
         long expectedPageEnd = 0;
         long expectedPageStart = 0;
+        Dictionary<string, float> expectedProbabilities = new() { { "foo", 0 } };
         string expectedS3Url = "s3URL";
 
         Assert.Equal(expectedCollectionReferenceID, deserialized.CollectionReferenceID);
+        Assert.Equal(expectedConfidence, deserialized.Confidence);
         Assert.Equal(expectedItemClass, deserialized.ItemClass);
         Assert.Equal(expectedItemClassCount, deserialized.ItemClassCount);
         Assert.Equal(expectedItemClassOffset, deserialized.ItemClassOffset);
@@ -1048,6 +1083,14 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
         Assert.Equal(expectedPageCount, deserialized.PageCount);
         Assert.Equal(expectedPageEnd, deserialized.PageEnd);
         Assert.Equal(expectedPageStart, deserialized.PageStart);
+        Assert.NotNull(deserialized.Probabilities);
+        Assert.Equal(expectedProbabilities.Count, deserialized.Probabilities.Count);
+        foreach (var item in expectedProbabilities)
+        {
+            Assert.True(deserialized.Probabilities.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, deserialized.Probabilities[item.Key]);
+        }
         Assert.Equal(expectedS3Url, deserialized.S3Url);
     }
 
@@ -1057,6 +1100,7 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
         var model = new SplitItemWebhookEventSemanticPageOutput
         {
             CollectionReferenceID = "collectionReferenceID",
+            Confidence = 0,
             ItemClass = "itemClass",
             ItemClassCount = 0,
             ItemClassOffset = 0,
@@ -1065,6 +1109,7 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
             PageCount = 0,
             PageEnd = 0,
             PageStart = 0,
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
         };
 
@@ -1078,6 +1123,8 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
 
         Assert.Null(model.CollectionReferenceID);
         Assert.False(model.RawData.ContainsKey("collectionReferenceID"));
+        Assert.Null(model.Confidence);
+        Assert.False(model.RawData.ContainsKey("confidence"));
         Assert.Null(model.ItemClass);
         Assert.False(model.RawData.ContainsKey("itemClass"));
         Assert.Null(model.ItemClassCount);
@@ -1094,6 +1141,8 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
         Assert.False(model.RawData.ContainsKey("pageEnd"));
         Assert.Null(model.PageStart);
         Assert.False(model.RawData.ContainsKey("pageStart"));
+        Assert.Null(model.Probabilities);
+        Assert.False(model.RawData.ContainsKey("probabilities"));
         Assert.Null(model.S3Url);
         Assert.False(model.RawData.ContainsKey("s3URL"));
     }
@@ -1113,6 +1162,7 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
         {
             // Null should be interpreted as omitted for these properties
             CollectionReferenceID = null,
+            Confidence = null,
             ItemClass = null,
             ItemClassCount = null,
             ItemClassOffset = null,
@@ -1121,11 +1171,14 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
             PageCount = null,
             PageEnd = null,
             PageStart = null,
+            Probabilities = null,
             S3Url = null,
         };
 
         Assert.Null(model.CollectionReferenceID);
         Assert.False(model.RawData.ContainsKey("collectionReferenceID"));
+        Assert.Null(model.Confidence);
+        Assert.False(model.RawData.ContainsKey("confidence"));
         Assert.Null(model.ItemClass);
         Assert.False(model.RawData.ContainsKey("itemClass"));
         Assert.Null(model.ItemClassCount);
@@ -1142,6 +1195,8 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
         Assert.False(model.RawData.ContainsKey("pageEnd"));
         Assert.Null(model.PageStart);
         Assert.False(model.RawData.ContainsKey("pageStart"));
+        Assert.Null(model.Probabilities);
+        Assert.False(model.RawData.ContainsKey("probabilities"));
         Assert.Null(model.S3Url);
         Assert.False(model.RawData.ContainsKey("s3URL"));
     }
@@ -1153,6 +1208,7 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
         {
             // Null should be interpreted as omitted for these properties
             CollectionReferenceID = null,
+            Confidence = null,
             ItemClass = null,
             ItemClassCount = null,
             ItemClassOffset = null,
@@ -1161,6 +1217,7 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
             PageCount = null,
             PageEnd = null,
             PageStart = null,
+            Probabilities = null,
             S3Url = null,
         };
 
@@ -1173,6 +1230,7 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
         var model = new SplitItemWebhookEventSemanticPageOutput
         {
             CollectionReferenceID = "collectionReferenceID",
+            Confidence = 0,
             ItemClass = "itemClass",
             ItemClassCount = 0,
             ItemClassOffset = 0,
@@ -1181,6 +1239,7 @@ public class SplitItemWebhookEventSemanticPageOutputTest : TestBase
             PageCount = 0,
             PageEnd = 0,
             PageStart = 0,
+            Probabilities = new Dictionary<string, float>() { { "foo", 0 } },
             S3Url = "s3URL",
         };
 

@@ -8361,6 +8361,33 @@ class SemanticPageOutputFromRaw : IFromRawJson<SemanticPageOutput>
 [JsonConverter(typeof(JsonModelConverter<SemanticPageOutputItem, SemanticPageOutputItemFromRaw>))]
 public sealed record class SemanticPageOutputItem : JsonModel
 {
+    /// <summary>
+    /// Confidence in this item as a whole, its class and its page range together,
+    /// in the range [0, 1]. It is the lowest of the model's probability for `itemClass`
+    /// averaged over the item's pages, and its probabilities that the item starts
+    /// on `pageStart` and ends on `pageEnd`.
+    ///
+    /// <para>Present only when the split model reports it. Omitted otherwise: for
+    /// models that do not report confidence, or a fallback to another model.</para>
+    /// </summary>
+    public float? Confidence
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<float>("confidence");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("confidence", value);
+        }
+    }
+
     public string? ItemClass
     {
         get
@@ -8487,6 +8514,35 @@ public sealed record class SemanticPageOutputItem : JsonModel
         }
     }
 
+    /// <summary>
+    /// The model's probability for each item class, keyed by item class name, with
+    /// values in the range [0, 1], averaged over the item's pages. The values can
+    /// sum to less than 1: the rest is the model's probability that a page matches
+    /// none of the item classes.
+    ///
+    /// <para>Present and absent under the same conditions as `confidence`.</para>
+    /// </summary>
+    public IReadOnlyDictionary<string, float>? Probabilities
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<FrozenDictionary<string, float>>("probabilities");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<FrozenDictionary<string, float>?>(
+                "probabilities",
+                value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
+            );
+        }
+    }
+
     public string? S3Url
     {
         get
@@ -8508,6 +8564,7 @@ public sealed record class SemanticPageOutputItem : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
+        _ = this.Confidence;
         _ = this.ItemClass;
         _ = this.ItemClassCount;
         _ = this.ItemClassOffset;
@@ -8515,6 +8572,7 @@ public sealed record class SemanticPageOutputItem : JsonModel
         _ = this.ItemReferenceID;
         _ = this.PageEnd;
         _ = this.PageStart;
+        _ = this.Probabilities;
         _ = this.S3Url;
     }
 
@@ -9347,6 +9405,33 @@ public sealed record class SplitItemSemanticPageOutput : JsonModel
         }
     }
 
+    /// <summary>
+    /// Confidence in this item as a whole, its class and its page range together,
+    /// in the range [0, 1]. It is the lowest of the model's probability for `itemClass`
+    /// averaged over the item's pages, and its probabilities that the item starts
+    /// on `pageStart` and ends on `pageEnd`.
+    ///
+    /// <para>Present only when the split model reports it. Omitted otherwise: for
+    /// models that do not report confidence, or a fallback to another model.</para>
+    /// </summary>
+    public float? Confidence
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<float>("confidence");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("confidence", value);
+        }
+    }
+
     public string? ItemClass
     {
         get
@@ -9491,6 +9576,35 @@ public sealed record class SplitItemSemanticPageOutput : JsonModel
         }
     }
 
+    /// <summary>
+    /// The model's probability for each item class, keyed by item class name, with
+    /// values in the range [0, 1], averaged over the item's pages. The values can
+    /// sum to less than 1: the rest is the model's probability that a page matches
+    /// none of the item classes.
+    ///
+    /// <para>Present and absent under the same conditions as `confidence`.</para>
+    /// </summary>
+    public IReadOnlyDictionary<string, float>? Probabilities
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<FrozenDictionary<string, float>>("probabilities");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<FrozenDictionary<string, float>?>(
+                "probabilities",
+                value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
+            );
+        }
+    }
+
     public string? S3Url
     {
         get
@@ -9513,6 +9627,7 @@ public sealed record class SplitItemSemanticPageOutput : JsonModel
     public override void Validate()
     {
         _ = this.CollectionReferenceID;
+        _ = this.Confidence;
         _ = this.ItemClass;
         _ = this.ItemClassCount;
         _ = this.ItemClassOffset;
@@ -9521,6 +9636,7 @@ public sealed record class SplitItemSemanticPageOutput : JsonModel
         _ = this.PageCount;
         _ = this.PageEnd;
         _ = this.PageStart;
+        _ = this.Probabilities;
         _ = this.S3Url;
     }
 
