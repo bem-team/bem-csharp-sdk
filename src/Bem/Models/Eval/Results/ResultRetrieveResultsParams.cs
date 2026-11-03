@@ -26,7 +26,7 @@ namespace Bem.Models.Eval.Results;
 public record class ResultRetrieveResultsParams : ParamsBase
 {
     /// <summary>
-    /// Optional evaluation version filter.
+    /// Deprecated. Accepted and ignored.
     /// </summary>
     public string? EvaluationVersion
     {

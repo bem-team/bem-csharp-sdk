@@ -220,9 +220,9 @@ public class CreateFunctionTest : TestBase
     {
         CreateFunction value = new Evaluation()
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionName = "functionName",
             DisplayName = "displayName",
+            EvaluationVersion = "evaluationVersion",
             Tags = ["string"],
         };
         value.Validate();
@@ -494,9 +494,9 @@ public class CreateFunctionTest : TestBase
     {
         CreateFunction value = new Evaluation()
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionName = "functionName",
             DisplayName = "displayName",
+            EvaluationVersion = "evaluationVersion",
             Tags = ["string"],
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -3290,22 +3290,22 @@ public class EvaluationTest : TestBase
     {
         var model = new Evaluation
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionName = "functionName",
             DisplayName = "displayName",
+            EvaluationVersion = "evaluationVersion",
             Tags = ["string"],
         };
 
-        string expectedEvaluationVersion = "evaluationVersion";
         string expectedFunctionName = "functionName";
         JsonElement expectedType = JsonSerializer.SerializeToElement("evaluation");
         string expectedDisplayName = "displayName";
+        string expectedEvaluationVersion = "evaluationVersion";
         List<string> expectedTags = ["string"];
 
-        Assert.Equal(expectedEvaluationVersion, model.EvaluationVersion);
         Assert.Equal(expectedFunctionName, model.FunctionName);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
         Assert.Equal(expectedDisplayName, model.DisplayName);
+        Assert.Equal(expectedEvaluationVersion, model.EvaluationVersion);
         Assert.NotNull(model.Tags);
         Assert.Equal(expectedTags.Count, model.Tags.Count);
         for (int i = 0; i < expectedTags.Count; i++)
@@ -3319,9 +3319,9 @@ public class EvaluationTest : TestBase
     {
         var model = new Evaluation
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionName = "functionName",
             DisplayName = "displayName",
+            EvaluationVersion = "evaluationVersion",
             Tags = ["string"],
         };
 
@@ -3339,9 +3339,9 @@ public class EvaluationTest : TestBase
     {
         var model = new Evaluation
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionName = "functionName",
             DisplayName = "displayName",
+            EvaluationVersion = "evaluationVersion",
             Tags = ["string"],
         };
 
@@ -3352,16 +3352,16 @@ public class EvaluationTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        string expectedEvaluationVersion = "evaluationVersion";
         string expectedFunctionName = "functionName";
         JsonElement expectedType = JsonSerializer.SerializeToElement("evaluation");
         string expectedDisplayName = "displayName";
+        string expectedEvaluationVersion = "evaluationVersion";
         List<string> expectedTags = ["string"];
 
-        Assert.Equal(expectedEvaluationVersion, deserialized.EvaluationVersion);
         Assert.Equal(expectedFunctionName, deserialized.FunctionName);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
         Assert.Equal(expectedDisplayName, deserialized.DisplayName);
+        Assert.Equal(expectedEvaluationVersion, deserialized.EvaluationVersion);
         Assert.NotNull(deserialized.Tags);
         Assert.Equal(expectedTags.Count, deserialized.Tags.Count);
         for (int i = 0; i < expectedTags.Count; i++)
@@ -3375,9 +3375,9 @@ public class EvaluationTest : TestBase
     {
         var model = new Evaluation
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionName = "functionName",
             DisplayName = "displayName",
+            EvaluationVersion = "evaluationVersion",
             Tags = ["string"],
         };
 
@@ -3387,14 +3387,12 @@ public class EvaluationTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Evaluation
-        {
-            EvaluationVersion = "evaluationVersion",
-            FunctionName = "functionName",
-        };
+        var model = new Evaluation { FunctionName = "functionName" };
 
         Assert.Null(model.DisplayName);
         Assert.False(model.RawData.ContainsKey("displayName"));
+        Assert.Null(model.EvaluationVersion);
+        Assert.False(model.RawData.ContainsKey("evaluationVersion"));
         Assert.Null(model.Tags);
         Assert.False(model.RawData.ContainsKey("tags"));
     }
@@ -3402,11 +3400,7 @@ public class EvaluationTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Evaluation
-        {
-            EvaluationVersion = "evaluationVersion",
-            FunctionName = "functionName",
-        };
+        var model = new Evaluation { FunctionName = "functionName" };
 
         model.Validate();
     }
@@ -3416,16 +3410,18 @@ public class EvaluationTest : TestBase
     {
         var model = new Evaluation
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionName = "functionName",
 
             // Null should be interpreted as omitted for these properties
             DisplayName = null,
+            EvaluationVersion = null,
             Tags = null,
         };
 
         Assert.Null(model.DisplayName);
         Assert.False(model.RawData.ContainsKey("displayName"));
+        Assert.Null(model.EvaluationVersion);
+        Assert.False(model.RawData.ContainsKey("evaluationVersion"));
         Assert.Null(model.Tags);
         Assert.False(model.RawData.ContainsKey("tags"));
     }
@@ -3435,11 +3431,11 @@ public class EvaluationTest : TestBase
     {
         var model = new Evaluation
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionName = "functionName",
 
             // Null should be interpreted as omitted for these properties
             DisplayName = null,
+            EvaluationVersion = null,
             Tags = null,
         };
 
@@ -3451,9 +3447,9 @@ public class EvaluationTest : TestBase
     {
         var model = new Evaluation
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionName = "functionName",
             DisplayName = "displayName",
+            EvaluationVersion = "evaluationVersion",
             Tags = ["string"],
         };
 

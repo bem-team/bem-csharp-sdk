@@ -19,7 +19,7 @@ public class EvalTriggerEvaluationParamsTest : TestBase
                 Name = "name",
                 VersionNum = 0,
             },
-            EvaluationVersion = "0.1.0-gemini",
+            EvaluationVersion = "0.2.0",
         };
 
         List<string> expectedTransformationIds = ["tr_01HXAB...", "tr_01HXCD..."];
@@ -29,7 +29,7 @@ public class EvalTriggerEvaluationParamsTest : TestBase
             Name = "name",
             VersionNum = 0,
         };
-        string expectedEvaluationVersion = "0.1.0-gemini";
+        string expectedEvaluationVersion = "0.2.0";
 
         Assert.Equal(expectedTransformationIds.Count, parameters.TransformationIds.Count);
         for (int i = 0; i < expectedTransformationIds.Count; i++)
@@ -97,7 +97,7 @@ public class EvalTriggerEvaluationParamsTest : TestBase
                 Name = "name",
                 VersionNum = 0,
             },
-            EvaluationVersion = "0.1.0-gemini",
+            EvaluationVersion = "0.2.0",
         };
 
         EvalTriggerEvaluationParams copied = new(parameters);

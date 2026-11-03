@@ -2996,8 +2996,9 @@ public sealed record class UpdateFunctionEvaluation : JsonModel
     }
 
     /// <summary>
-    /// Evaluation version to run (e.g. `0.1.0-gemini`).
+    /// Deprecated. Accepted and ignored.
     /// </summary>
+    [Obsolete("deprecated")]
     public string? EvaluationVersion
     {
         get

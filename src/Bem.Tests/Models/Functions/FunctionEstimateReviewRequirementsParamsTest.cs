@@ -17,7 +17,7 @@ public class FunctionEstimateReviewRequirementsParamsTest : TestBase
             FunctionName = "invoice-extractor",
             ConfidenceLevels = [0],
             ConfidenceMethod = ConfidenceMethod.Wald,
-            EvaluationVersion = EvaluationVersion.V0_1_0Gemini,
+            EvaluationVersion = "evaluationVersion",
             FunctionVersionNum = 2,
             IsRegression = true,
             MarginOfError = 0.05f,
@@ -29,8 +29,7 @@ public class FunctionEstimateReviewRequirementsParamsTest : TestBase
         string expectedFunctionName = "invoice-extractor";
         List<long> expectedConfidenceLevels = [0];
         ApiEnum<string, ConfidenceMethod> expectedConfidenceMethod = ConfidenceMethod.Wald;
-        ApiEnum<string, EvaluationVersion> expectedEvaluationVersion =
-            EvaluationVersion.V0_1_0Gemini;
+        string expectedEvaluationVersion = "evaluationVersion";
         long expectedFunctionVersionNum = 2;
         bool expectedIsRegression = true;
         float expectedMarginOfError = 0.05f;
@@ -143,7 +142,7 @@ public class FunctionEstimateReviewRequirementsParamsTest : TestBase
             FunctionName = "invoice-extractor",
             ConfidenceLevels = [0],
             ConfidenceMethod = ConfidenceMethod.Wald,
-            EvaluationVersion = EvaluationVersion.V0_1_0Gemini,
+            EvaluationVersion = "evaluationVersion",
             FunctionVersionNum = 2,
             IsRegression = true,
             MarginOfError = 0.05f,
@@ -208,64 +207,6 @@ public class ConfidenceMethodTest : TestBase
         );
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ApiEnum<string, ConfidenceMethod>>(
-            json,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class EvaluationVersionTest : TestBase
-{
-    [Theory]
-    [InlineData(EvaluationVersion.V0_1_0Gemini)]
-    [InlineData(EvaluationVersion.V0_2_0)]
-    public void Validation_Works(EvaluationVersion rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, EvaluationVersion> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, EvaluationVersion>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-
-        Assert.NotNull(value);
-        Assert.Throws<BemInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory]
-    [InlineData(EvaluationVersion.V0_1_0Gemini)]
-    [InlineData(EvaluationVersion.V0_2_0)]
-    public void SerializationRoundtrip_Works(EvaluationVersion rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, EvaluationVersion> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, EvaluationVersion>>(
-            json,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, EvaluationVersion>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, EvaluationVersion>>(
             json,
             ModelBase.SerializerOptions
         );

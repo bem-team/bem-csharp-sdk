@@ -51,7 +51,6 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, UpdateFunctionJoinJoinType>(),
             new ApiEnumConverter<string, SortOrder>(),
             new ApiEnumConverter<string, ConfidenceMethod>(),
-            new ApiEnumConverter<string, EvaluationVersion>(),
             new ApiEnumConverter<string, FunctionGetMetricsParamsSortOrder>(),
             new ApiEnumConverter<string, Versions::SplitType>(),
             new ApiEnumConverter<string, Versions::JoinType>(),

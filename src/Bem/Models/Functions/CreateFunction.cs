@@ -2888,20 +2888,6 @@ class RenderFromRaw : IFromRawJson<Render>
 public sealed record class Evaluation : JsonModel
 {
     /// <summary>
-    /// Evaluation version to run (e.g. `0.1.0-gemini`). Required at create time.
-    /// Update bodies may omit this to leave the current version in place.
-    /// </summary>
-    public required string EvaluationVersion
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("evaluationVersion");
-        }
-        init { this._rawData.Set("evaluationVersion", value); }
-    }
-
-    /// <summary>
     /// Name of function. Must be UNIQUE on a per-environment basis.
     /// </summary>
     public required string FunctionName
@@ -2946,6 +2932,28 @@ public sealed record class Evaluation : JsonModel
     }
 
     /// <summary>
+    /// Deprecated. Accepted and ignored.
+    /// </summary>
+    [Obsolete("deprecated")]
+    public string? EvaluationVersion
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("evaluationVersion");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("evaluationVersion", value);
+        }
+    }
+
+    /// <summary>
     /// Array of tags to categorize and organize functions.
     /// </summary>
     public IReadOnlyList<string>? Tags
@@ -2972,13 +2980,13 @@ public sealed record class Evaluation : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
-        _ = this.EvaluationVersion;
         _ = this.FunctionName;
         if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("evaluation")))
         {
             throw new BemInvalidDataException("Invalid value given for constant");
         }
         _ = this.DisplayName;
+        _ = this.EvaluationVersion;
         _ = this.Tags;
     }
 
@@ -3012,6 +3020,13 @@ public sealed record class Evaluation : JsonModel
     public static Evaluation FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+
+    [SetsRequiredMembers]
+    public Evaluation(string functionName)
+        : this()
+    {
+        this.FunctionName = functionName;
     }
 }
 
