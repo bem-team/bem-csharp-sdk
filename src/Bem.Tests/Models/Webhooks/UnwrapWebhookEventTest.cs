@@ -419,7 +419,6 @@ public class UnwrapWebhookEventTest : TestBase
     {
         UnwrapWebhookEvent value = new EvaluationWebhookEvent()
         {
-            EvaluationVersion = "evaluationVersion",
             EventID = "eventID",
             FunctionID = "functionID",
             FunctionName = "functionName",
@@ -973,7 +972,6 @@ public class UnwrapWebhookEventTest : TestBase
     {
         UnwrapWebhookEvent value = new EvaluationWebhookEvent()
         {
-            EvaluationVersion = "evaluationVersion",
             EventID = "eventID",
             FunctionID = "functionID",
             FunctionName = "functionName",

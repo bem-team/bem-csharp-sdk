@@ -14,7 +14,6 @@ public class EvaluationWebhookEventTest : TestBase
     {
         var model = new EvaluationWebhookEvent
         {
-            EvaluationVersion = "evaluationVersion",
             EventID = "eventID",
             FunctionID = "functionID",
             FunctionName = "functionName",
@@ -43,7 +42,6 @@ public class EvaluationWebhookEventTest : TestBase
             WorkflowVersionNum = 0,
         };
 
-        string expectedEvaluationVersion = "evaluationVersion";
         string expectedEventID = "eventID";
         string expectedFunctionID = "functionID";
         string expectedFunctionName = "functionName";
@@ -75,7 +73,6 @@ public class EvaluationWebhookEventTest : TestBase
         string expectedWorkflowName = "workflowName";
         long expectedWorkflowVersionNum = 0;
 
-        Assert.Equal(expectedEvaluationVersion, model.EvaluationVersion);
         Assert.Equal(expectedEventID, model.EventID);
         Assert.Equal(expectedFunctionID, model.FunctionID);
         Assert.Equal(expectedFunctionName, model.FunctionName);
@@ -103,7 +100,6 @@ public class EvaluationWebhookEventTest : TestBase
     {
         var model = new EvaluationWebhookEvent
         {
-            EvaluationVersion = "evaluationVersion",
             EventID = "eventID",
             FunctionID = "functionID",
             FunctionName = "functionName",
@@ -146,7 +142,6 @@ public class EvaluationWebhookEventTest : TestBase
     {
         var model = new EvaluationWebhookEvent
         {
-            EvaluationVersion = "evaluationVersion",
             EventID = "eventID",
             FunctionID = "functionID",
             FunctionName = "functionName",
@@ -182,7 +177,6 @@ public class EvaluationWebhookEventTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        string expectedEvaluationVersion = "evaluationVersion";
         string expectedEventID = "eventID";
         string expectedFunctionID = "functionID";
         string expectedFunctionName = "functionName";
@@ -214,7 +208,6 @@ public class EvaluationWebhookEventTest : TestBase
         string expectedWorkflowName = "workflowName";
         long expectedWorkflowVersionNum = 0;
 
-        Assert.Equal(expectedEvaluationVersion, deserialized.EvaluationVersion);
         Assert.Equal(expectedEventID, deserialized.EventID);
         Assert.Equal(expectedFunctionID, deserialized.FunctionID);
         Assert.Equal(expectedFunctionName, deserialized.FunctionName);
@@ -242,7 +235,6 @@ public class EvaluationWebhookEventTest : TestBase
     {
         var model = new EvaluationWebhookEvent
         {
-            EvaluationVersion = "evaluationVersion",
             EventID = "eventID",
             FunctionID = "functionID",
             FunctionName = "functionName",
@@ -279,7 +271,6 @@ public class EvaluationWebhookEventTest : TestBase
     {
         var model = new EvaluationWebhookEvent
         {
-            EvaluationVersion = "evaluationVersion",
             EventID = "eventID",
             FunctionID = "functionID",
             FunctionName = "functionName",
@@ -323,7 +314,6 @@ public class EvaluationWebhookEventTest : TestBase
     {
         var model = new EvaluationWebhookEvent
         {
-            EvaluationVersion = "evaluationVersion",
             EventID = "eventID",
             FunctionID = "functionID",
             FunctionName = "functionName",
@@ -340,7 +330,6 @@ public class EvaluationWebhookEventTest : TestBase
     {
         var model = new EvaluationWebhookEvent
         {
-            EvaluationVersion = "evaluationVersion",
             EventID = "eventID",
             FunctionID = "functionID",
             FunctionName = "functionName",
@@ -400,7 +389,6 @@ public class EvaluationWebhookEventTest : TestBase
     {
         var model = new EvaluationWebhookEvent
         {
-            EvaluationVersion = "evaluationVersion",
             EventID = "eventID",
             FunctionID = "functionID",
             FunctionName = "functionName",
@@ -433,7 +421,6 @@ public class EvaluationWebhookEventTest : TestBase
     {
         var model = new EvaluationWebhookEvent
         {
-            EvaluationVersion = "evaluationVersion",
             EventID = "eventID",
             FunctionID = "functionID",
             FunctionName = "functionName",

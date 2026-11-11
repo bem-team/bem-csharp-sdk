@@ -109,28 +109,6 @@ public record class FunctionEstimateReviewRequirementsParams : ParamsBase
     }
 
     /// <summary>
-    /// Deprecated. Accepted and ignored.
-    /// </summary>
-    [Obsolete("deprecated")]
-    public string? EvaluationVersion
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("evaluationVersion");
-        }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawBodyData.Set("evaluationVersion", value);
-        }
-    }
-
-    /// <summary>
     /// Optional function version number to analyze. If not provided, uses the latest/current
     /// version of the function.
     /// </summary>

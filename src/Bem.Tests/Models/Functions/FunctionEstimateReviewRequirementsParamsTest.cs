@@ -17,7 +17,6 @@ public class FunctionEstimateReviewRequirementsParamsTest : TestBase
             FunctionName = "invoice-extractor",
             ConfidenceLevels = [0],
             ConfidenceMethod = ConfidenceMethod.Wald,
-            EvaluationVersion = "evaluationVersion",
             FunctionVersionNum = 2,
             IsRegression = true,
             MarginOfError = 0.05f,
@@ -29,7 +28,6 @@ public class FunctionEstimateReviewRequirementsParamsTest : TestBase
         string expectedFunctionName = "invoice-extractor";
         List<long> expectedConfidenceLevels = [0];
         ApiEnum<string, ConfidenceMethod> expectedConfidenceMethod = ConfidenceMethod.Wald;
-        string expectedEvaluationVersion = "evaluationVersion";
         long expectedFunctionVersionNum = 2;
         bool expectedIsRegression = true;
         float expectedMarginOfError = 0.05f;
@@ -45,7 +43,6 @@ public class FunctionEstimateReviewRequirementsParamsTest : TestBase
             Assert.Equal(expectedConfidenceLevels[i], parameters.ConfidenceLevels[i]);
         }
         Assert.Equal(expectedConfidenceMethod, parameters.ConfidenceMethod);
-        Assert.Equal(expectedEvaluationVersion, parameters.EvaluationVersion);
         Assert.Equal(expectedFunctionVersionNum, parameters.FunctionVersionNum);
         Assert.Equal(expectedIsRegression, parameters.IsRegression);
         Assert.Equal(expectedMarginOfError, parameters.MarginOfError);
@@ -66,8 +63,6 @@ public class FunctionEstimateReviewRequirementsParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("confidenceLevels"));
         Assert.Null(parameters.ConfidenceMethod);
         Assert.False(parameters.RawBodyData.ContainsKey("confidenceMethod"));
-        Assert.Null(parameters.EvaluationVersion);
-        Assert.False(parameters.RawBodyData.ContainsKey("evaluationVersion"));
         Assert.Null(parameters.FunctionVersionNum);
         Assert.False(parameters.RawBodyData.ContainsKey("functionVersionNum"));
         Assert.Null(parameters.IsRegression);
@@ -92,7 +87,6 @@ public class FunctionEstimateReviewRequirementsParamsTest : TestBase
             // Null should be interpreted as omitted for these properties
             ConfidenceLevels = null,
             ConfidenceMethod = null,
-            EvaluationVersion = null,
             FunctionVersionNum = null,
             IsRegression = null,
             MarginOfError = null,
@@ -105,8 +99,6 @@ public class FunctionEstimateReviewRequirementsParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("confidenceLevels"));
         Assert.Null(parameters.ConfidenceMethod);
         Assert.False(parameters.RawBodyData.ContainsKey("confidenceMethod"));
-        Assert.Null(parameters.EvaluationVersion);
-        Assert.False(parameters.RawBodyData.ContainsKey("evaluationVersion"));
         Assert.Null(parameters.FunctionVersionNum);
         Assert.False(parameters.RawBodyData.ContainsKey("functionVersionNum"));
         Assert.Null(parameters.IsRegression);
@@ -142,7 +134,6 @@ public class FunctionEstimateReviewRequirementsParamsTest : TestBase
             FunctionName = "invoice-extractor",
             ConfidenceLevels = [0],
             ConfidenceMethod = ConfidenceMethod.Wald,
-            EvaluationVersion = "evaluationVersion",
             FunctionVersionNum = 2,
             IsRegression = true,
             MarginOfError = 0.05f,

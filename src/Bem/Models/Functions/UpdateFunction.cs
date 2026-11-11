@@ -2996,28 +2996,6 @@ public sealed record class UpdateFunctionEvaluation : JsonModel
     }
 
     /// <summary>
-    /// Deprecated. Accepted and ignored.
-    /// </summary>
-    [Obsolete("deprecated")]
-    public string? EvaluationVersion
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("evaluationVersion");
-        }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawData.Set("evaluationVersion", value);
-        }
-    }
-
-    /// <summary>
     /// Name of function. Must be UNIQUE on a per-environment basis.
     /// </summary>
     public string? FunctionName
@@ -3070,7 +3048,6 @@ public sealed record class UpdateFunctionEvaluation : JsonModel
             throw new BemInvalidDataException("Invalid value given for constant");
         }
         _ = this.DisplayName;
-        _ = this.EvaluationVersion;
         _ = this.FunctionName;
         _ = this.Tags;
     }

@@ -218,7 +218,6 @@ public class UpdateFunctionTest : TestBase
         UpdateFunction value = new UpdateFunctionEvaluation()
         {
             DisplayName = "displayName",
-            EvaluationVersion = "evaluationVersion",
             FunctionName = "functionName",
             Tags = ["string"],
         };
@@ -489,7 +488,6 @@ public class UpdateFunctionTest : TestBase
         UpdateFunction value = new UpdateFunctionEvaluation()
         {
             DisplayName = "displayName",
-            EvaluationVersion = "evaluationVersion",
             FunctionName = "functionName",
             Tags = ["string"],
         };
@@ -3280,20 +3278,17 @@ public class UpdateFunctionEvaluationTest : TestBase
         var model = new UpdateFunctionEvaluation
         {
             DisplayName = "displayName",
-            EvaluationVersion = "evaluationVersion",
             FunctionName = "functionName",
             Tags = ["string"],
         };
 
         JsonElement expectedType = JsonSerializer.SerializeToElement("evaluation");
         string expectedDisplayName = "displayName";
-        string expectedEvaluationVersion = "evaluationVersion";
         string expectedFunctionName = "functionName";
         List<string> expectedTags = ["string"];
 
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
         Assert.Equal(expectedDisplayName, model.DisplayName);
-        Assert.Equal(expectedEvaluationVersion, model.EvaluationVersion);
         Assert.Equal(expectedFunctionName, model.FunctionName);
         Assert.NotNull(model.Tags);
         Assert.Equal(expectedTags.Count, model.Tags.Count);
@@ -3309,7 +3304,6 @@ public class UpdateFunctionEvaluationTest : TestBase
         var model = new UpdateFunctionEvaluation
         {
             DisplayName = "displayName",
-            EvaluationVersion = "evaluationVersion",
             FunctionName = "functionName",
             Tags = ["string"],
         };
@@ -3329,7 +3323,6 @@ public class UpdateFunctionEvaluationTest : TestBase
         var model = new UpdateFunctionEvaluation
         {
             DisplayName = "displayName",
-            EvaluationVersion = "evaluationVersion",
             FunctionName = "functionName",
             Tags = ["string"],
         };
@@ -3343,13 +3336,11 @@ public class UpdateFunctionEvaluationTest : TestBase
 
         JsonElement expectedType = JsonSerializer.SerializeToElement("evaluation");
         string expectedDisplayName = "displayName";
-        string expectedEvaluationVersion = "evaluationVersion";
         string expectedFunctionName = "functionName";
         List<string> expectedTags = ["string"];
 
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
         Assert.Equal(expectedDisplayName, deserialized.DisplayName);
-        Assert.Equal(expectedEvaluationVersion, deserialized.EvaluationVersion);
         Assert.Equal(expectedFunctionName, deserialized.FunctionName);
         Assert.NotNull(deserialized.Tags);
         Assert.Equal(expectedTags.Count, deserialized.Tags.Count);
@@ -3365,7 +3356,6 @@ public class UpdateFunctionEvaluationTest : TestBase
         var model = new UpdateFunctionEvaluation
         {
             DisplayName = "displayName",
-            EvaluationVersion = "evaluationVersion",
             FunctionName = "functionName",
             Tags = ["string"],
         };
@@ -3380,8 +3370,6 @@ public class UpdateFunctionEvaluationTest : TestBase
 
         Assert.Null(model.DisplayName);
         Assert.False(model.RawData.ContainsKey("displayName"));
-        Assert.Null(model.EvaluationVersion);
-        Assert.False(model.RawData.ContainsKey("evaluationVersion"));
         Assert.Null(model.FunctionName);
         Assert.False(model.RawData.ContainsKey("functionName"));
         Assert.Null(model.Tags);
@@ -3403,15 +3391,12 @@ public class UpdateFunctionEvaluationTest : TestBase
         {
             // Null should be interpreted as omitted for these properties
             DisplayName = null,
-            EvaluationVersion = null,
             FunctionName = null,
             Tags = null,
         };
 
         Assert.Null(model.DisplayName);
         Assert.False(model.RawData.ContainsKey("displayName"));
-        Assert.Null(model.EvaluationVersion);
-        Assert.False(model.RawData.ContainsKey("evaluationVersion"));
         Assert.Null(model.FunctionName);
         Assert.False(model.RawData.ContainsKey("functionName"));
         Assert.Null(model.Tags);
@@ -3425,7 +3410,6 @@ public class UpdateFunctionEvaluationTest : TestBase
         {
             // Null should be interpreted as omitted for these properties
             DisplayName = null,
-            EvaluationVersion = null,
             FunctionName = null,
             Tags = null,
         };
@@ -3439,7 +3423,6 @@ public class UpdateFunctionEvaluationTest : TestBase
         var model = new UpdateFunctionEvaluation
         {
             DisplayName = "displayName",
-            EvaluationVersion = "evaluationVersion",
             FunctionName = "functionName",
             Tags = ["string"],
         };

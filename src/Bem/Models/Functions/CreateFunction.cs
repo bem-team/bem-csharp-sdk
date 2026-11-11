@@ -2932,28 +2932,6 @@ public sealed record class Evaluation : JsonModel
     }
 
     /// <summary>
-    /// Deprecated. Accepted and ignored.
-    /// </summary>
-    [Obsolete("deprecated")]
-    public string? EvaluationVersion
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("evaluationVersion");
-        }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawData.Set("evaluationVersion", value);
-        }
-    }
-
-    /// <summary>
     /// Array of tags to categorize and organize functions.
     /// </summary>
     public IReadOnlyList<string>? Tags
@@ -2986,7 +2964,6 @@ public sealed record class Evaluation : JsonModel
             throw new BemInvalidDataException("Invalid value given for constant");
         }
         _ = this.DisplayName;
-        _ = this.EvaluationVersion;
         _ = this.Tags;
     }
 

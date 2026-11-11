@@ -26,27 +26,6 @@ namespace Bem.Models.Eval.Results;
 public record class ResultRetrieveResultsParams : ParamsBase
 {
     /// <summary>
-    /// Deprecated. Accepted and ignored.
-    /// </summary>
-    public string? EvaluationVersion
-    {
-        get
-        {
-            this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableClass<string>("evaluationVersion");
-        }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawQueryData.Set("evaluationVersion", value);
-        }
-    }
-
-    /// <summary>
     /// Comma-separated list of event KSUIDs to fetch results for. Between 1 and
     /// 100 IDs per request. Mutually exclusive with `transformationIDs`.
     /// </summary>

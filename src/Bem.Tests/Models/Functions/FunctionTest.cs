@@ -719,7 +719,6 @@ public class FunctionTest : TestBase
     {
         Function value = new FunctionEvaluation()
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionID = "functionID",
             FunctionName = "functionName",
             VersionNum = 0,
@@ -1545,7 +1544,6 @@ public class FunctionTest : TestBase
     {
         Function value = new FunctionEvaluation()
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionID = "functionID",
             FunctionName = "functionName",
             VersionNum = 0,
@@ -8711,7 +8709,6 @@ public class FunctionEvaluationTest : TestBase
     {
         var model = new FunctionEvaluation
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionID = "functionID",
             FunctionName = "functionName",
             VersionNum = 0,
@@ -8759,7 +8756,6 @@ public class FunctionEvaluationTest : TestBase
             ],
         };
 
-        string expectedEvaluationVersion = "evaluationVersion";
         string expectedFunctionID = "functionID";
         string expectedFunctionName = "functionName";
         JsonElement expectedType = JsonSerializer.SerializeToElement("evaluation");
@@ -8807,7 +8803,6 @@ public class FunctionEvaluationTest : TestBase
             },
         ];
 
-        Assert.Equal(expectedEvaluationVersion, model.EvaluationVersion);
         Assert.Equal(expectedFunctionID, model.FunctionID);
         Assert.Equal(expectedFunctionName, model.FunctionName);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
@@ -8833,7 +8828,6 @@ public class FunctionEvaluationTest : TestBase
     {
         var model = new FunctionEvaluation
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionID = "functionID",
             FunctionName = "functionName",
             VersionNum = 0,
@@ -8895,7 +8889,6 @@ public class FunctionEvaluationTest : TestBase
     {
         var model = new FunctionEvaluation
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionID = "functionID",
             FunctionName = "functionName",
             VersionNum = 0,
@@ -8950,7 +8943,6 @@ public class FunctionEvaluationTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        string expectedEvaluationVersion = "evaluationVersion";
         string expectedFunctionID = "functionID";
         string expectedFunctionName = "functionName";
         JsonElement expectedType = JsonSerializer.SerializeToElement("evaluation");
@@ -8998,7 +8990,6 @@ public class FunctionEvaluationTest : TestBase
             },
         ];
 
-        Assert.Equal(expectedEvaluationVersion, deserialized.EvaluationVersion);
         Assert.Equal(expectedFunctionID, deserialized.FunctionID);
         Assert.Equal(expectedFunctionName, deserialized.FunctionName);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
@@ -9024,7 +9015,6 @@ public class FunctionEvaluationTest : TestBase
     {
         var model = new FunctionEvaluation
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionID = "functionID",
             FunctionName = "functionName",
             VersionNum = 0,
@@ -9080,7 +9070,6 @@ public class FunctionEvaluationTest : TestBase
     {
         var model = new FunctionEvaluation
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionID = "functionID",
             FunctionName = "functionName",
             VersionNum = 0,
@@ -9101,7 +9090,6 @@ public class FunctionEvaluationTest : TestBase
     {
         var model = new FunctionEvaluation
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionID = "functionID",
             FunctionName = "functionName",
             VersionNum = 0,
@@ -9115,7 +9103,6 @@ public class FunctionEvaluationTest : TestBase
     {
         var model = new FunctionEvaluation
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionID = "functionID",
             FunctionName = "functionName",
             VersionNum = 0,
@@ -9142,7 +9129,6 @@ public class FunctionEvaluationTest : TestBase
     {
         var model = new FunctionEvaluation
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionID = "functionID",
             FunctionName = "functionName",
             VersionNum = 0,
@@ -9162,7 +9148,6 @@ public class FunctionEvaluationTest : TestBase
     {
         var model = new FunctionEvaluation
         {
-            EvaluationVersion = "evaluationVersion",
             FunctionID = "functionID",
             FunctionName = "functionName",
             VersionNum = 0,

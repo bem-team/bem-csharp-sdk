@@ -10,16 +10,13 @@ public class ResultRetrieveResultsParamsTest : TestBase
     {
         var parameters = new ResultRetrieveResultsParams
         {
-            EvaluationVersion = "evaluationVersion",
             EventIds = "eventIDs",
             TransformationIds = "transformationIDs",
         };
 
-        string expectedEvaluationVersion = "evaluationVersion";
         string expectedEventIds = "eventIDs";
         string expectedTransformationIds = "transformationIDs";
 
-        Assert.Equal(expectedEvaluationVersion, parameters.EvaluationVersion);
         Assert.Equal(expectedEventIds, parameters.EventIds);
         Assert.Equal(expectedTransformationIds, parameters.TransformationIds);
     }
@@ -29,8 +26,6 @@ public class ResultRetrieveResultsParamsTest : TestBase
     {
         var parameters = new ResultRetrieveResultsParams { };
 
-        Assert.Null(parameters.EvaluationVersion);
-        Assert.False(parameters.RawQueryData.ContainsKey("evaluationVersion"));
         Assert.Null(parameters.EventIds);
         Assert.False(parameters.RawQueryData.ContainsKey("eventIDs"));
         Assert.Null(parameters.TransformationIds);
@@ -43,13 +38,10 @@ public class ResultRetrieveResultsParamsTest : TestBase
         var parameters = new ResultRetrieveResultsParams
         {
             // Null should be interpreted as omitted for these properties
-            EvaluationVersion = null,
             EventIds = null,
             TransformationIds = null,
         };
 
-        Assert.Null(parameters.EvaluationVersion);
-        Assert.False(parameters.RawQueryData.ContainsKey("evaluationVersion"));
         Assert.Null(parameters.EventIds);
         Assert.False(parameters.RawQueryData.ContainsKey("eventIDs"));
         Assert.Null(parameters.TransformationIds);
@@ -61,7 +53,6 @@ public class ResultRetrieveResultsParamsTest : TestBase
     {
         ResultRetrieveResultsParams parameters = new()
         {
-            EvaluationVersion = "evaluationVersion",
             EventIds = "eventIDs",
             TransformationIds = "transformationIDs",
         };
@@ -71,7 +62,7 @@ public class ResultRetrieveResultsParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.bem.ai/v3/eval/results?evaluationVersion=evaluationVersion&eventIDs=eventIDs&transformationIDs=transformationIDs"
+                    "https://api.bem.ai/v3/eval/results?eventIDs=eventIDs&transformationIDs=transformationIDs"
                 ),
                 url
             )
@@ -83,7 +74,6 @@ public class ResultRetrieveResultsParamsTest : TestBase
     {
         var parameters = new ResultRetrieveResultsParams
         {
-            EvaluationVersion = "evaluationVersion",
             EventIds = "eventIDs",
             TransformationIds = "transformationIDs",
         };

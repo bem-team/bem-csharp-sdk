@@ -78,28 +78,6 @@ public record class EvalTriggerEvaluationParams : ParamsBase
         }
     }
 
-    /// <summary>
-    /// Deprecated. Accepted and ignored.
-    /// </summary>
-    [Obsolete("deprecated")]
-    public string? EvaluationVersion
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("evaluationVersion");
-        }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawBodyData.Set("evaluationVersion", value);
-        }
-    }
-
     public EvalTriggerEvaluationParams() { }
 
 #pragma warning disable CS8618

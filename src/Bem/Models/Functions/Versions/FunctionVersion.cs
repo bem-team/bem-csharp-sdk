@@ -4454,19 +4454,6 @@ class RenderFromRaw : IFromRawJson<Render>
 public sealed record class Evaluation : JsonModel
 {
     /// <summary>
-    /// Label of the evaluator that grades this function's output. Always `0.2.0`.
-    /// </summary>
-    public required string EvaluationVersion
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("evaluationVersion");
-        }
-        init { this._rawData.Set("evaluationVersion", value); }
-    }
-
-    /// <summary>
     /// Unique identifier of function.
     /// </summary>
     public required string FunctionID
@@ -4631,7 +4618,6 @@ public sealed record class Evaluation : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
-        _ = this.EvaluationVersion;
         _ = this.FunctionID;
         _ = this.FunctionName;
         if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("evaluation")))

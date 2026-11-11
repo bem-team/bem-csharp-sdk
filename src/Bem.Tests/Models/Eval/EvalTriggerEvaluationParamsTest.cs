@@ -19,7 +19,6 @@ public class EvalTriggerEvaluationParamsTest : TestBase
                 Name = "name",
                 VersionNum = 0,
             },
-            EvaluationVersion = "0.2.0",
         };
 
         List<string> expectedTransformationIds = ["tr_01HXAB...", "tr_01HXCD..."];
@@ -29,7 +28,6 @@ public class EvalTriggerEvaluationParamsTest : TestBase
             Name = "name",
             VersionNum = 0,
         };
-        string expectedEvaluationVersion = "0.2.0";
 
         Assert.Equal(expectedTransformationIds.Count, parameters.TransformationIds.Count);
         for (int i = 0; i < expectedTransformationIds.Count; i++)
@@ -37,7 +35,6 @@ public class EvalTriggerEvaluationParamsTest : TestBase
             Assert.Equal(expectedTransformationIds[i], parameters.TransformationIds[i]);
         }
         Assert.Equal(expectedEvaluationFunctionVersion, parameters.EvaluationFunctionVersion);
-        Assert.Equal(expectedEvaluationVersion, parameters.EvaluationVersion);
     }
 
     [Fact]
@@ -50,8 +47,6 @@ public class EvalTriggerEvaluationParamsTest : TestBase
 
         Assert.Null(parameters.EvaluationFunctionVersion);
         Assert.False(parameters.RawBodyData.ContainsKey("evaluationFunctionVersion"));
-        Assert.Null(parameters.EvaluationVersion);
-        Assert.False(parameters.RawBodyData.ContainsKey("evaluationVersion"));
     }
 
     [Fact]
@@ -63,13 +58,10 @@ public class EvalTriggerEvaluationParamsTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             EvaluationFunctionVersion = null,
-            EvaluationVersion = null,
         };
 
         Assert.Null(parameters.EvaluationFunctionVersion);
         Assert.False(parameters.RawBodyData.ContainsKey("evaluationFunctionVersion"));
-        Assert.Null(parameters.EvaluationVersion);
-        Assert.False(parameters.RawBodyData.ContainsKey("evaluationVersion"));
     }
 
     [Fact]
@@ -97,7 +89,6 @@ public class EvalTriggerEvaluationParamsTest : TestBase
                 Name = "name",
                 VersionNum = 0,
             },
-            EvaluationVersion = "0.2.0",
         };
 
         EvalTriggerEvaluationParams copied = new(parameters);
