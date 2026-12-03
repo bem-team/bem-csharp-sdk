@@ -8,6 +8,7 @@ using System.Text.Json.Serialization;
 using Bem.Core;
 using Bem.Exceptions;
 using Bem.Models.Errors;
+using Bem.Models.StructuredMemory;
 using Functions = Bem.Models.Functions;
 
 namespace Bem.Models.Outputs;
@@ -56,7 +57,8 @@ public record class Event : ModelBase
                 evaluation: (x) => x.EventID,
                 collectionProcessing: (x) => x.EventID,
                 send: (x) => x.EventID,
-                render: (x) => x.EventID
+                render: (x) => x.EventID,
+                writeMemory: (x) => x.EventID
             );
         }
     }
@@ -81,7 +83,8 @@ public record class Event : ModelBase
                 evaluation: (x) => x.FunctionID,
                 collectionProcessing: (_) => null,
                 send: (x) => x.FunctionID,
-                render: (x) => x.FunctionID
+                render: (x) => x.FunctionID,
+                writeMemory: (x) => x.FunctionID
             );
         }
     }
@@ -106,7 +109,8 @@ public record class Event : ModelBase
                 evaluation: (x) => x.FunctionName,
                 collectionProcessing: (_) => null,
                 send: (x) => x.FunctionName,
-                render: (x) => x.FunctionName
+                render: (x) => x.FunctionName,
+                writeMemory: (x) => x.FunctionName
             );
         }
     }
@@ -131,7 +135,8 @@ public record class Event : ModelBase
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 send: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -156,7 +161,8 @@ public record class Event : ModelBase
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 send: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -181,7 +187,8 @@ public record class Event : ModelBase
                 evaluation: (x) => x.ReferenceID,
                 collectionProcessing: (x) => x.ReferenceID,
                 send: (x) => x.ReferenceID,
-                render: (x) => x.ReferenceID
+                render: (x) => x.ReferenceID,
+                writeMemory: (x) => x.ReferenceID
             );
         }
     }
@@ -206,7 +213,8 @@ public record class Event : ModelBase
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 send: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -231,7 +239,8 @@ public record class Event : ModelBase
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 send: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -256,7 +265,8 @@ public record class Event : ModelBase
                 evaluation: (x) => x.CallID,
                 collectionProcessing: (_) => null,
                 send: (x) => x.CallID,
-                render: (x) => x.CallID
+                render: (x) => x.CallID,
+                writeMemory: (x) => x.CallID
             );
         }
     }
@@ -281,7 +291,8 @@ public record class Event : ModelBase
                 evaluation: (x) => x.CreatedAt,
                 collectionProcessing: (x) => x.CreatedAt,
                 send: (x) => x.CreatedAt,
-                render: (x) => x.CreatedAt
+                render: (x) => x.CreatedAt,
+                writeMemory: (x) => x.CreatedAt
             );
         }
     }
@@ -306,7 +317,8 @@ public record class Event : ModelBase
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 send: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -331,7 +343,8 @@ public record class Event : ModelBase
                 evaluation: (x) => x.FunctionCallID,
                 collectionProcessing: (_) => null,
                 send: (x) => x.FunctionCallID,
-                render: (x) => x.FunctionCallID
+                render: (x) => x.FunctionCallID,
+                writeMemory: (x) => x.FunctionCallID
             );
         }
     }
@@ -356,7 +369,8 @@ public record class Event : ModelBase
                 evaluation: (x) => x.FunctionCallTryNumber,
                 collectionProcessing: (x) => x.FunctionCallTryNumber,
                 send: (x) => x.FunctionCallTryNumber,
-                render: (x) => x.FunctionCallTryNumber
+                render: (x) => x.FunctionCallTryNumber,
+                writeMemory: (x) => x.FunctionCallTryNumber
             );
         }
     }
@@ -381,7 +395,8 @@ public record class Event : ModelBase
                 evaluation: (x) => x.FunctionVersionNum,
                 collectionProcessing: (_) => null,
                 send: (x) => x.FunctionVersionNum,
-                render: (x) => x.FunctionVersionNum
+                render: (x) => x.FunctionVersionNum,
+                writeMemory: (x) => x.FunctionVersionNum
             );
         }
     }
@@ -406,7 +421,8 @@ public record class Event : ModelBase
                 evaluation: (x) => x.InboundEmail,
                 collectionProcessing: (x) => x.InboundEmail,
                 send: (x) => x.InboundEmail,
-                render: (x) => x.InboundEmail
+                render: (x) => x.InboundEmail,
+                writeMemory: (x) => x.InboundEmail
             );
         }
     }
@@ -431,7 +447,8 @@ public record class Event : ModelBase
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 send: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -456,7 +473,8 @@ public record class Event : ModelBase
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 send: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -481,7 +499,8 @@ public record class Event : ModelBase
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 send: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -506,7 +525,8 @@ public record class Event : ModelBase
                 evaluation: (x) => x.WorkflowID,
                 collectionProcessing: (_) => null,
                 send: (x) => x.WorkflowID,
-                render: (x) => x.WorkflowID
+                render: (x) => x.WorkflowID,
+                writeMemory: (x) => x.WorkflowID
             );
         }
     }
@@ -531,7 +551,8 @@ public record class Event : ModelBase
                 evaluation: (x) => x.WorkflowName,
                 collectionProcessing: (_) => null,
                 send: (x) => x.WorkflowName,
-                render: (x) => x.WorkflowName
+                render: (x) => x.WorkflowName,
+                writeMemory: (x) => x.WorkflowName
             );
         }
     }
@@ -556,7 +577,8 @@ public record class Event : ModelBase
                 evaluation: (x) => x.WorkflowVersionNum,
                 collectionProcessing: (_) => null,
                 send: (x) => x.WorkflowVersionNum,
-                render: (x) => x.WorkflowVersionNum
+                render: (x) => x.WorkflowVersionNum,
+                writeMemory: (x) => x.WorkflowVersionNum
             );
         }
     }
@@ -581,7 +603,8 @@ public record class Event : ModelBase
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 send: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -606,7 +629,8 @@ public record class Event : ModelBase
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 send: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -631,7 +655,8 @@ public record class Event : ModelBase
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 send: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -656,7 +681,8 @@ public record class Event : ModelBase
                 evaluation: (x) => x.ErrorMessage,
                 collectionProcessing: (x) => x.ErrorMessage,
                 send: (_) => null,
-                render: (_) => null
+                render: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -752,6 +778,12 @@ public record class Event : ModelBase
     }
 
     public Event(Render value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public Event(WriteMemory value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -1099,6 +1131,27 @@ public record class Event : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="WriteMemory"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickWriteMemory(out var value)) {
+    ///     // `value` is of type `WriteMemory`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickWriteMemory([NotNullWhen(true)] out WriteMemory? value)
+    {
+        value = this.Value as WriteMemory;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -1127,7 +1180,8 @@ public record class Event : ModelBase
     ///     (Evaluation value) =&gt; {...},
     ///     (CollectionProcessing value) =&gt; {...},
     ///     (Send value) =&gt; {...},
-    ///     (Render value) =&gt; {...}
+    ///     (Render value) =&gt; {...},
+    ///     (WriteMemory value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -1148,7 +1202,8 @@ public record class Event : ModelBase
         Action<Evaluation> evaluation,
         Action<CollectionProcessing> collectionProcessing,
         Action<Send> send,
-        Action<Render> render
+        Action<Render> render,
+        Action<WriteMemory> writeMemory
     )
     {
         switch (this.Value)
@@ -1201,6 +1256,9 @@ public record class Event : ModelBase
             case Render value:
                 render(value);
                 break;
+            case WriteMemory value:
+                writeMemory(value);
+                break;
             default:
                 throw new BemInvalidDataException("Data did not match any variant of Event");
         }
@@ -1236,7 +1294,8 @@ public record class Event : ModelBase
     ///     (Evaluation value) =&gt; {...},
     ///     (CollectionProcessing value) =&gt; {...},
     ///     (Send value) =&gt; {...},
-    ///     (Render value) =&gt; {...}
+    ///     (Render value) =&gt; {...},
+    ///     (WriteMemory value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -1257,7 +1316,8 @@ public record class Event : ModelBase
         Func<Evaluation, T> evaluation,
         Func<CollectionProcessing, T> collectionProcessing,
         Func<Send, T> send,
-        Func<Render, T> render
+        Func<Render, T> render,
+        Func<WriteMemory, T> writeMemory
     )
     {
         return this.Value switch
@@ -1278,6 +1338,7 @@ public record class Event : ModelBase
             CollectionProcessing value => collectionProcessing(value),
             Send value => send(value),
             Render value => render(value),
+            WriteMemory value => writeMemory(value),
             _ => throw new BemInvalidDataException("Data did not match any variant of Event"),
         };
     }
@@ -1314,6 +1375,8 @@ public record class Event : ModelBase
 
     public static implicit operator Event(Render value) => new(value);
 
+    public static implicit operator Event(WriteMemory value) => new(value);
+
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
     /// (based on its own <c>Validate</c> method).
@@ -1346,7 +1409,8 @@ public record class Event : ModelBase
             (evaluation) => evaluation.Validate(),
             (collectionProcessing) => collectionProcessing.Validate(),
             (send) => send.Validate(),
-            (render) => render.Validate()
+            (render) => render.Validate(),
+            (writeMemory) => writeMemory.Validate()
         );
     }
 
@@ -1386,6 +1450,7 @@ public record class Event : ModelBase
             CollectionProcessing _ => 13,
             Send _ => 14,
             Render _ => 15,
+            WriteMemory _ => 16,
             _ => -1,
         };
     }
@@ -1678,6 +1743,23 @@ sealed class EventConverter : JsonConverter<Event>
                 try
                 {
                     var deserialized = JsonSerializer.Deserialize<Render>(element, options);
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "write_memory":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<WriteMemory>(element, options);
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -13772,4 +13854,467 @@ class RenderMetadataFromRaw : IFromRawJson<RenderMetadata>
     /// <inheritdoc/>
     public RenderMetadata FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         RenderMetadata.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// Emitted when a Write Memory function saves an entry. `entry` is the entry as
+/// it was saved. The event is a call output only when the Write Memory node is the
+/// last node on its path; when a Send node follows it, the event goes to that Send
+/// node and appears in the call trace.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<WriteMemory, WriteMemoryFromRaw>))]
+public sealed record class WriteMemory : JsonModel
+{
+    /// <summary>
+    /// The entry the function saved.
+    /// </summary>
+    public required MemoryEntrySnapshot Entry
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<MemoryEntrySnapshot>("entry");
+        }
+        init { this._rawData.Set("entry", value); }
+    }
+
+    /// <summary>
+    /// Unique ID generated by bem to identify the event.
+    /// </summary>
+    public required string EventID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("eventID");
+        }
+        init { this._rawData.Set("eventID", value); }
+    }
+
+    /// <summary>
+    /// Unique identifier of function that this event is associated with.
+    /// </summary>
+    public required string FunctionID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("functionID");
+        }
+        init { this._rawData.Set("functionID", value); }
+    }
+
+    /// <summary>
+    /// Unique name of function that this event is associated with.
+    /// </summary>
+    public required string FunctionName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("functionName");
+        }
+        init { this._rawData.Set("functionName", value); }
+    }
+
+    /// <summary>
+    /// The unique ID you use internally to refer to this data point, propagated from
+    /// the original function input.
+    /// </summary>
+    public required string ReferenceID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("referenceID");
+        }
+        init { this._rawData.Set("referenceID", value); }
+    }
+
+    /// <summary>
+    /// Unique identifier of workflow call that this event is associated with.
+    /// </summary>
+    public string? CallID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("callID");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("callID", value);
+        }
+    }
+
+    /// <summary>
+    /// Timestamp indicating when the event was created.
+    /// </summary>
+    public DateTimeOffset? CreatedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("createdAt");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("createdAt", value);
+        }
+    }
+
+    public ApiEnum<string, WriteMemoryEventType>? EventType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ApiEnum<string, WriteMemoryEventType>>(
+                "eventType"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("eventType", value);
+        }
+    }
+
+    /// <summary>
+    /// Unique identifier of function call that this event is associated with.
+    /// </summary>
+    public string? FunctionCallID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("functionCallID");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("functionCallID", value);
+        }
+    }
+
+    /// <summary>
+    /// The attempt number of the function call that created this event. 1 indexed.
+    /// </summary>
+    public long? FunctionCallTryNumber
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("functionCallTryNumber");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("functionCallTryNumber", value);
+        }
+    }
+
+    /// <summary>
+    /// Version number of function that this event is associated with.
+    /// </summary>
+    public long? FunctionVersionNum
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("functionVersionNum");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("functionVersionNum", value);
+        }
+    }
+
+    /// <summary>
+    /// The inbound email that triggered this event.
+    /// </summary>
+    public InboundEmailEvent? InboundEmail
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<InboundEmailEvent>("inboundEmail");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("inboundEmail", value);
+        }
+    }
+
+    public WriteMemoryMetadata? Metadata
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<WriteMemoryMetadata>("metadata");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("metadata", value);
+        }
+    }
+
+    /// <summary>
+    /// Unique identifier of workflow that this event is associated with.
+    /// </summary>
+    public string? WorkflowID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("workflowID");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("workflowID", value);
+        }
+    }
+
+    /// <summary>
+    /// Name of workflow that this event is associated with.
+    /// </summary>
+    public string? WorkflowName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("workflowName");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("workflowName", value);
+        }
+    }
+
+    /// <summary>
+    /// Version number of workflow that this event is associated with.
+    /// </summary>
+    public long? WorkflowVersionNum
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("workflowVersionNum");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("workflowVersionNum", value);
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        this.Entry.Validate();
+        _ = this.EventID;
+        _ = this.FunctionID;
+        _ = this.FunctionName;
+        _ = this.ReferenceID;
+        _ = this.CallID;
+        _ = this.CreatedAt;
+        this.EventType?.Validate();
+        _ = this.FunctionCallID;
+        _ = this.FunctionCallTryNumber;
+        _ = this.FunctionVersionNum;
+        this.InboundEmail?.Validate();
+        this.Metadata?.Validate();
+        _ = this.WorkflowID;
+        _ = this.WorkflowName;
+        _ = this.WorkflowVersionNum;
+    }
+
+    public WriteMemory() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public WriteMemory(WriteMemory writeMemory)
+        : base(writeMemory) { }
+#pragma warning restore CS8618
+
+    public WriteMemory(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    WriteMemory(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="WriteMemoryFromRaw.FromRawUnchecked"/>
+    public static WriteMemory FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class WriteMemoryFromRaw : IFromRawJson<WriteMemory>
+{
+    /// <inheritdoc/>
+    public WriteMemory FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        WriteMemory.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(WriteMemoryEventTypeConverter))]
+public enum WriteMemoryEventType
+{
+    WriteMemory,
+}
+
+sealed class WriteMemoryEventTypeConverter : JsonConverter<WriteMemoryEventType>
+{
+    public override WriteMemoryEventType Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "write_memory" => WriteMemoryEventType.WriteMemory,
+            _ => (WriteMemoryEventType)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        WriteMemoryEventType value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                WriteMemoryEventType.WriteMemory => "write_memory",
+                _ => throw new BemInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+[JsonConverter(typeof(JsonModelConverter<WriteMemoryMetadata, WriteMemoryMetadataFromRaw>))]
+public sealed record class WriteMemoryMetadata : JsonModel
+{
+    public double? DurationFunctionToEventSeconds
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<double>("durationFunctionToEventSeconds");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("durationFunctionToEventSeconds", value);
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.DurationFunctionToEventSeconds;
+    }
+
+    public WriteMemoryMetadata() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public WriteMemoryMetadata(WriteMemoryMetadata writeMemoryMetadata)
+        : base(writeMemoryMetadata) { }
+#pragma warning restore CS8618
+
+    public WriteMemoryMetadata(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    WriteMemoryMetadata(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="WriteMemoryMetadataFromRaw.FromRawUnchecked"/>
+    public static WriteMemoryMetadata FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class WriteMemoryMetadataFromRaw : IFromRawJson<WriteMemoryMetadata>
+{
+    /// <inheritdoc/>
+    public WriteMemoryMetadata FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        WriteMemoryMetadata.FromRawUnchecked(rawData);
 }

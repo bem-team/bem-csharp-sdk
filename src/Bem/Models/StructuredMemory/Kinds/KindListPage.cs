@@ -1,0 +1,75 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+using System.Threading;
+using System.Threading.Tasks;
+using Bem.Core;
+using Bem.Services.StructuredMemory;
+
+namespace Bem.Models.StructuredMemory.Kinds;
+
+/// <summary>
+/// A single page from the paginated endpoint that <see cref="IKindService.List(KindListParams, CancellationToken)"/> queries.
+/// </summary>
+public sealed class KindListPage(
+    IKindServiceWithRawResponse service,
+    KindListParams parameters,
+    KindListPageResponse response
+) : IPage<MemoryKind>
+{
+    /// <inheritdoc/>
+    public IReadOnlyList<MemoryKind> Items
+    {
+        get { return response.Kinds; }
+    }
+
+    /// <inheritdoc/>
+    public bool HasNext()
+    {
+        return this.Items.Count > 0;
+    }
+
+    /// <inheritdoc/>
+    async Task<IPage<MemoryKind>> IPage<MemoryKind>.Next(CancellationToken cancellationToken) =>
+        await this.Next(cancellationToken).ConfigureAwait(false);
+
+    /// <inheritdoc cref="IPage{T}.Next"/>
+    public async Task<KindListPage> Next(CancellationToken cancellationToken = default)
+    {
+        if (this.Items.Count == 0)
+        {
+            throw new InvalidOperationException("Cannot request next page");
+        }
+        var lastItem = this.Items[this.Items.Count - 1];
+        var nextCursor = lastItem.Name;
+        using var nextResponse = await service
+            .List(parameters with { StartingAfter = nextCursor }, cancellationToken)
+            .ConfigureAwait(false);
+        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public void Validate()
+    {
+        response.Validate();
+    }
+
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)),
+            ModelBase.ToStringSerializerOptions
+        );
+
+    public override bool Equals(object? obj)
+    {
+        if (obj is not KindListPage other)
+        {
+            return false;
+        }
+
+        return Enumerable.SequenceEqual(this.Items, other.Items);
+    }
+
+    public override int GetHashCode() => 0;
+}

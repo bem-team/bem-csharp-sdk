@@ -45,7 +45,9 @@ public record class CreateFunction : ModelBase
                 enrich: (x) => x.FunctionName,
                 parse: (x) => x.FunctionName,
                 render: (x) => x.FunctionName,
-                evaluation: (x) => x.FunctionName
+                evaluation: (x) => x.FunctionName,
+                readMemory: (x) => x.FunctionName,
+                writeMemory: (x) => x.FunctionName
             );
         }
     }
@@ -64,7 +66,9 @@ public record class CreateFunction : ModelBase
                 enrich: (x) => x.Type,
                 parse: (x) => x.Type,
                 render: (x) => x.Type,
-                evaluation: (x) => x.Type
+                evaluation: (x) => x.Type,
+                readMemory: (x) => x.Type,
+                writeMemory: (x) => x.Type
             );
         }
     }
@@ -83,7 +87,9 @@ public record class CreateFunction : ModelBase
                 enrich: (x) => x.DisplayName,
                 parse: (x) => x.DisplayName,
                 render: (x) => x.DisplayName,
-                evaluation: (x) => x.DisplayName
+                evaluation: (x) => x.DisplayName,
+                readMemory: (x) => x.DisplayName,
+                writeMemory: (x) => x.DisplayName
             );
         }
     }
@@ -102,7 +108,9 @@ public record class CreateFunction : ModelBase
                 enrich: (_) => null,
                 parse: (_) => null,
                 render: (_) => null,
-                evaluation: (_) => null
+                evaluation: (_) => null,
+                readMemory: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -121,7 +129,9 @@ public record class CreateFunction : ModelBase
                 enrich: (_) => null,
                 parse: (_) => null,
                 render: (_) => null,
-                evaluation: (_) => null
+                evaluation: (_) => null,
+                readMemory: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -140,7 +150,9 @@ public record class CreateFunction : ModelBase
                 enrich: (_) => null,
                 parse: (_) => null,
                 render: (_) => null,
-                evaluation: (_) => null
+                evaluation: (_) => null,
+                readMemory: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -200,6 +212,18 @@ public record class CreateFunction : ModelBase
     }
 
     public CreateFunction(Evaluation value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public CreateFunction(ReadMemory value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public CreateFunction(WriteMemory value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -421,6 +445,48 @@ public record class CreateFunction : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="ReadMemory"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickReadMemory(out var value)) {
+    ///     // `value` is of type `ReadMemory`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickReadMemory([NotNullWhen(true)] out ReadMemory? value)
+    {
+        value = this.Value as ReadMemory;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="WriteMemory"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickWriteMemory(out var value)) {
+    ///     // `value` is of type `WriteMemory`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickWriteMemory([NotNullWhen(true)] out WriteMemory? value)
+    {
+        value = this.Value as WriteMemory;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -443,7 +509,9 @@ public record class CreateFunction : ModelBase
     ///     (Enrich value) =&gt; {...},
     ///     (Parse value) =&gt; {...},
     ///     (Render value) =&gt; {...},
-    ///     (Evaluation value) =&gt; {...}
+    ///     (Evaluation value) =&gt; {...},
+    ///     (ReadMemory value) =&gt; {...},
+    ///     (WriteMemory value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -458,7 +526,9 @@ public record class CreateFunction : ModelBase
         Action<Enrich> enrich,
         Action<Parse> parse,
         Action<Render> render,
-        Action<Evaluation> evaluation
+        Action<Evaluation> evaluation,
+        Action<ReadMemory> readMemory,
+        Action<WriteMemory> writeMemory
     )
     {
         switch (this.Value)
@@ -493,6 +563,12 @@ public record class CreateFunction : ModelBase
             case Evaluation value:
                 evaluation(value);
                 break;
+            case ReadMemory value:
+                readMemory(value);
+                break;
+            case WriteMemory value:
+                writeMemory(value);
+                break;
             default:
                 throw new BemInvalidDataException(
                     "Data did not match any variant of CreateFunction"
@@ -524,7 +600,9 @@ public record class CreateFunction : ModelBase
     ///     (Enrich value) =&gt; {...},
     ///     (Parse value) =&gt; {...},
     ///     (Render value) =&gt; {...},
-    ///     (Evaluation value) =&gt; {...}
+    ///     (Evaluation value) =&gt; {...},
+    ///     (ReadMemory value) =&gt; {...},
+    ///     (WriteMemory value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -539,7 +617,9 @@ public record class CreateFunction : ModelBase
         Func<Enrich, T> enrich,
         Func<Parse, T> parse,
         Func<Render, T> render,
-        Func<Evaluation, T> evaluation
+        Func<Evaluation, T> evaluation,
+        Func<ReadMemory, T> readMemory,
+        Func<WriteMemory, T> writeMemory
     )
     {
         return this.Value switch
@@ -554,6 +634,8 @@ public record class CreateFunction : ModelBase
             Parse value => parse(value),
             Render value => render(value),
             Evaluation value => evaluation(value),
+            ReadMemory value => readMemory(value),
+            WriteMemory value => writeMemory(value),
             _ => throw new BemInvalidDataException(
                 "Data did not match any variant of CreateFunction"
             ),
@@ -579,6 +661,10 @@ public record class CreateFunction : ModelBase
     public static implicit operator CreateFunction(Render value) => new(value);
 
     public static implicit operator CreateFunction(Evaluation value) => new(value);
+
+    public static implicit operator CreateFunction(ReadMemory value) => new(value);
+
+    public static implicit operator CreateFunction(WriteMemory value) => new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -606,7 +692,9 @@ public record class CreateFunction : ModelBase
             (enrich) => enrich.Validate(),
             (parse) => parse.Validate(),
             (render) => render.Validate(),
-            (evaluation) => evaluation.Validate()
+            (evaluation) => evaluation.Validate(),
+            (readMemory) => readMemory.Validate(),
+            (writeMemory) => writeMemory.Validate()
         );
     }
 
@@ -640,6 +728,8 @@ public record class CreateFunction : ModelBase
             Parse _ => 7,
             Render _ => 8,
             Evaluation _ => 9,
+            ReadMemory _ => 10,
+            WriteMemory _ => 11,
             _ => -1,
         };
     }
@@ -824,6 +914,40 @@ sealed class CreateFunctionConverter : JsonConverter<CreateFunction>
                 try
                 {
                     var deserialized = JsonSerializer.Deserialize<Evaluation>(element, options);
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "read_memory":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<ReadMemory>(element, options);
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "write_memory":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<WriteMemory>(element, options);
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -3012,4 +3136,277 @@ class EvaluationFromRaw : IFromRawJson<Evaluation>
     /// <inheritdoc/>
     public Evaluation FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Evaluation.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// A function that reads Structured Memory into a workflow. It has no configuration.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<ReadMemory, ReadMemoryFromRaw>))]
+public sealed record class ReadMemory : JsonModel
+{
+    /// <summary>
+    /// Name of function. Must be UNIQUE on a per-environment basis.
+    /// </summary>
+    public required string FunctionName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("functionName");
+        }
+        init { this._rawData.Set("functionName", value); }
+    }
+
+    public JsonElement Type
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("type");
+        }
+        init { this._rawData.Set("type", value); }
+    }
+
+    /// <summary>
+    /// Display name of function. Human-readable name to help you identify the function.
+    /// </summary>
+    public string? DisplayName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("displayName");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("displayName", value);
+        }
+    }
+
+    /// <summary>
+    /// Array of tags to categorize and organize functions.
+    /// </summary>
+    public IReadOnlyList<string>? Tags
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("tags");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<string>?>(
+                "tags",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.FunctionName;
+        if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("read_memory")))
+        {
+            throw new BemInvalidDataException("Invalid value given for constant");
+        }
+        _ = this.DisplayName;
+        _ = this.Tags;
+    }
+
+    public ReadMemory()
+    {
+        this.Type = JsonSerializer.SerializeToElement("read_memory");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public ReadMemory(ReadMemory readMemory)
+        : base(readMemory) { }
+#pragma warning restore CS8618
+
+    public ReadMemory(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.Type = JsonSerializer.SerializeToElement("read_memory");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    ReadMemory(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="ReadMemoryFromRaw.FromRawUnchecked"/>
+    public static ReadMemory FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+
+    [SetsRequiredMembers]
+    public ReadMemory(string functionName)
+        : this()
+    {
+        this.FunctionName = functionName;
+    }
+}
+
+class ReadMemoryFromRaw : IFromRawJson<ReadMemory>
+{
+    /// <inheritdoc/>
+    public ReadMemory FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        ReadMemory.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// A function that saves an Extract output as a Structured Memory entry.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<WriteMemory, WriteMemoryFromRaw>))]
+public sealed record class WriteMemory : JsonModel
+{
+    /// <summary>
+    /// Name of function. Must be UNIQUE on a per-environment basis.
+    /// </summary>
+    public required string FunctionName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("functionName");
+        }
+        init { this._rawData.Set("functionName", value); }
+    }
+
+    public JsonElement Type
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("type");
+        }
+        init { this._rawData.Set("type", value); }
+    }
+
+    /// <summary>
+    /// The kind and kind version the function saves entries under. Required at create time.
+    /// </summary>
+    public required WriteMemoryConfig WriteMemoryConfig
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<WriteMemoryConfig>("writeMemoryConfig");
+        }
+        init { this._rawData.Set("writeMemoryConfig", value); }
+    }
+
+    /// <summary>
+    /// Display name of function. Human-readable name to help you identify the function.
+    /// </summary>
+    public string? DisplayName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("displayName");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("displayName", value);
+        }
+    }
+
+    /// <summary>
+    /// Array of tags to categorize and organize functions.
+    /// </summary>
+    public IReadOnlyList<string>? Tags
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("tags");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<string>?>(
+                "tags",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.FunctionName;
+        if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("write_memory")))
+        {
+            throw new BemInvalidDataException("Invalid value given for constant");
+        }
+        this.WriteMemoryConfig.Validate();
+        _ = this.DisplayName;
+        _ = this.Tags;
+    }
+
+    public WriteMemory()
+    {
+        this.Type = JsonSerializer.SerializeToElement("write_memory");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public WriteMemory(WriteMemory writeMemory)
+        : base(writeMemory) { }
+#pragma warning restore CS8618
+
+    public WriteMemory(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.Type = JsonSerializer.SerializeToElement("write_memory");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    WriteMemory(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="WriteMemoryFromRaw.FromRawUnchecked"/>
+    public static WriteMemory FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class WriteMemoryFromRaw : IFromRawJson<WriteMemory>
+{
+    /// <inheritdoc/>
+    public WriteMemory FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        WriteMemory.FromRawUnchecked(rawData);
 }

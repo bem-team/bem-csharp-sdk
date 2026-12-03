@@ -153,6 +153,7 @@ public class SubscriptionUpdateParamsTypeTest : TestBase
     [InlineData(SubscriptionUpdateParamsType.PayloadShaping)]
     [InlineData(SubscriptionUpdateParamsType.Enrich)]
     [InlineData(SubscriptionUpdateParamsType.CollectionProcessing)]
+    [InlineData(SubscriptionUpdateParamsType.WriteMemory)]
     public void Validation_Works(SubscriptionUpdateParamsType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -184,6 +185,7 @@ public class SubscriptionUpdateParamsTypeTest : TestBase
     [InlineData(SubscriptionUpdateParamsType.PayloadShaping)]
     [InlineData(SubscriptionUpdateParamsType.Enrich)]
     [InlineData(SubscriptionUpdateParamsType.CollectionProcessing)]
+    [InlineData(SubscriptionUpdateParamsType.WriteMemory)]
     public void SerializationRoundtrip_Works(SubscriptionUpdateParamsType rawValue)
     {
         // force implicit conversion because Theory can't do that for us

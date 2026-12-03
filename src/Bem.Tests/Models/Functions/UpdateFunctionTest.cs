@@ -225,6 +225,31 @@ public class UpdateFunctionTest : TestBase
     }
 
     [Fact]
+    public void ReadMemoryValidationWorks()
+    {
+        UpdateFunction value = new UpdateFunctionReadMemory()
+        {
+            DisplayName = "displayName",
+            FunctionName = "functionName",
+            Tags = ["string"],
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void WriteMemoryValidationWorks()
+    {
+        UpdateFunction value = new UpdateFunctionWriteMemory()
+        {
+            DisplayName = "displayName",
+            FunctionName = "functionName",
+            Tags = ["string"],
+            WriteMemoryConfig = new() { KindName = "kindName", KindVersionNum = 0 },
+        };
+        value.Validate();
+    }
+
+    [Fact]
     public void ExtractSerializationRoundtripWorks()
     {
         UpdateFunction value = new UpdateFunctionExtract()
@@ -490,6 +515,43 @@ public class UpdateFunctionTest : TestBase
             DisplayName = "displayName",
             FunctionName = "functionName",
             Tags = ["string"],
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<UpdateFunction>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void ReadMemorySerializationRoundtripWorks()
+    {
+        UpdateFunction value = new UpdateFunctionReadMemory()
+        {
+            DisplayName = "displayName",
+            FunctionName = "functionName",
+            Tags = ["string"],
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<UpdateFunction>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void WriteMemorySerializationRoundtripWorks()
+    {
+        UpdateFunction value = new UpdateFunctionWriteMemory()
+        {
+            DisplayName = "displayName",
+            FunctionName = "functionName",
+            Tags = ["string"],
+            WriteMemoryConfig = new() { KindName = "kindName", KindVersionNum = 0 },
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<UpdateFunction>(
@@ -3428,6 +3490,355 @@ public class UpdateFunctionEvaluationTest : TestBase
         };
 
         UpdateFunctionEvaluation copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class UpdateFunctionReadMemoryTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new UpdateFunctionReadMemory
+        {
+            DisplayName = "displayName",
+            FunctionName = "functionName",
+            Tags = ["string"],
+        };
+
+        JsonElement expectedType = JsonSerializer.SerializeToElement("read_memory");
+        string expectedDisplayName = "displayName";
+        string expectedFunctionName = "functionName";
+        List<string> expectedTags = ["string"];
+
+        Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
+        Assert.Equal(expectedDisplayName, model.DisplayName);
+        Assert.Equal(expectedFunctionName, model.FunctionName);
+        Assert.NotNull(model.Tags);
+        Assert.Equal(expectedTags.Count, model.Tags.Count);
+        for (int i = 0; i < expectedTags.Count; i++)
+        {
+            Assert.Equal(expectedTags[i], model.Tags[i]);
+        }
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new UpdateFunctionReadMemory
+        {
+            DisplayName = "displayName",
+            FunctionName = "functionName",
+            Tags = ["string"],
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<UpdateFunctionReadMemory>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new UpdateFunctionReadMemory
+        {
+            DisplayName = "displayName",
+            FunctionName = "functionName",
+            Tags = ["string"],
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<UpdateFunctionReadMemory>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        JsonElement expectedType = JsonSerializer.SerializeToElement("read_memory");
+        string expectedDisplayName = "displayName";
+        string expectedFunctionName = "functionName";
+        List<string> expectedTags = ["string"];
+
+        Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
+        Assert.Equal(expectedDisplayName, deserialized.DisplayName);
+        Assert.Equal(expectedFunctionName, deserialized.FunctionName);
+        Assert.NotNull(deserialized.Tags);
+        Assert.Equal(expectedTags.Count, deserialized.Tags.Count);
+        for (int i = 0; i < expectedTags.Count; i++)
+        {
+            Assert.Equal(expectedTags[i], deserialized.Tags[i]);
+        }
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new UpdateFunctionReadMemory
+        {
+            DisplayName = "displayName",
+            FunctionName = "functionName",
+            Tags = ["string"],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new UpdateFunctionReadMemory { };
+
+        Assert.Null(model.DisplayName);
+        Assert.False(model.RawData.ContainsKey("displayName"));
+        Assert.Null(model.FunctionName);
+        Assert.False(model.RawData.ContainsKey("functionName"));
+        Assert.Null(model.Tags);
+        Assert.False(model.RawData.ContainsKey("tags"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new UpdateFunctionReadMemory { };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new UpdateFunctionReadMemory
+        {
+            // Null should be interpreted as omitted for these properties
+            DisplayName = null,
+            FunctionName = null,
+            Tags = null,
+        };
+
+        Assert.Null(model.DisplayName);
+        Assert.False(model.RawData.ContainsKey("displayName"));
+        Assert.Null(model.FunctionName);
+        Assert.False(model.RawData.ContainsKey("functionName"));
+        Assert.Null(model.Tags);
+        Assert.False(model.RawData.ContainsKey("tags"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new UpdateFunctionReadMemory
+        {
+            // Null should be interpreted as omitted for these properties
+            DisplayName = null,
+            FunctionName = null,
+            Tags = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new UpdateFunctionReadMemory
+        {
+            DisplayName = "displayName",
+            FunctionName = "functionName",
+            Tags = ["string"],
+        };
+
+        UpdateFunctionReadMemory copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class UpdateFunctionWriteMemoryTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new UpdateFunctionWriteMemory
+        {
+            DisplayName = "displayName",
+            FunctionName = "functionName",
+            Tags = ["string"],
+            WriteMemoryConfig = new() { KindName = "kindName", KindVersionNum = 0 },
+        };
+
+        JsonElement expectedType = JsonSerializer.SerializeToElement("write_memory");
+        string expectedDisplayName = "displayName";
+        string expectedFunctionName = "functionName";
+        List<string> expectedTags = ["string"];
+        WriteMemoryConfig expectedWriteMemoryConfig = new()
+        {
+            KindName = "kindName",
+            KindVersionNum = 0,
+        };
+
+        Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
+        Assert.Equal(expectedDisplayName, model.DisplayName);
+        Assert.Equal(expectedFunctionName, model.FunctionName);
+        Assert.NotNull(model.Tags);
+        Assert.Equal(expectedTags.Count, model.Tags.Count);
+        for (int i = 0; i < expectedTags.Count; i++)
+        {
+            Assert.Equal(expectedTags[i], model.Tags[i]);
+        }
+        Assert.Equal(expectedWriteMemoryConfig, model.WriteMemoryConfig);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new UpdateFunctionWriteMemory
+        {
+            DisplayName = "displayName",
+            FunctionName = "functionName",
+            Tags = ["string"],
+            WriteMemoryConfig = new() { KindName = "kindName", KindVersionNum = 0 },
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<UpdateFunctionWriteMemory>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new UpdateFunctionWriteMemory
+        {
+            DisplayName = "displayName",
+            FunctionName = "functionName",
+            Tags = ["string"],
+            WriteMemoryConfig = new() { KindName = "kindName", KindVersionNum = 0 },
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<UpdateFunctionWriteMemory>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        JsonElement expectedType = JsonSerializer.SerializeToElement("write_memory");
+        string expectedDisplayName = "displayName";
+        string expectedFunctionName = "functionName";
+        List<string> expectedTags = ["string"];
+        WriteMemoryConfig expectedWriteMemoryConfig = new()
+        {
+            KindName = "kindName",
+            KindVersionNum = 0,
+        };
+
+        Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
+        Assert.Equal(expectedDisplayName, deserialized.DisplayName);
+        Assert.Equal(expectedFunctionName, deserialized.FunctionName);
+        Assert.NotNull(deserialized.Tags);
+        Assert.Equal(expectedTags.Count, deserialized.Tags.Count);
+        for (int i = 0; i < expectedTags.Count; i++)
+        {
+            Assert.Equal(expectedTags[i], deserialized.Tags[i]);
+        }
+        Assert.Equal(expectedWriteMemoryConfig, deserialized.WriteMemoryConfig);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new UpdateFunctionWriteMemory
+        {
+            DisplayName = "displayName",
+            FunctionName = "functionName",
+            Tags = ["string"],
+            WriteMemoryConfig = new() { KindName = "kindName", KindVersionNum = 0 },
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new UpdateFunctionWriteMemory { };
+
+        Assert.Null(model.DisplayName);
+        Assert.False(model.RawData.ContainsKey("displayName"));
+        Assert.Null(model.FunctionName);
+        Assert.False(model.RawData.ContainsKey("functionName"));
+        Assert.Null(model.Tags);
+        Assert.False(model.RawData.ContainsKey("tags"));
+        Assert.Null(model.WriteMemoryConfig);
+        Assert.False(model.RawData.ContainsKey("writeMemoryConfig"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new UpdateFunctionWriteMemory { };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new UpdateFunctionWriteMemory
+        {
+            // Null should be interpreted as omitted for these properties
+            DisplayName = null,
+            FunctionName = null,
+            Tags = null,
+            WriteMemoryConfig = null,
+        };
+
+        Assert.Null(model.DisplayName);
+        Assert.False(model.RawData.ContainsKey("displayName"));
+        Assert.Null(model.FunctionName);
+        Assert.False(model.RawData.ContainsKey("functionName"));
+        Assert.Null(model.Tags);
+        Assert.False(model.RawData.ContainsKey("tags"));
+        Assert.Null(model.WriteMemoryConfig);
+        Assert.False(model.RawData.ContainsKey("writeMemoryConfig"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new UpdateFunctionWriteMemory
+        {
+            // Null should be interpreted as omitted for these properties
+            DisplayName = null,
+            FunctionName = null,
+            Tags = null,
+            WriteMemoryConfig = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new UpdateFunctionWriteMemory
+        {
+            DisplayName = "displayName",
+            FunctionName = "functionName",
+            Tags = ["string"],
+            WriteMemoryConfig = new() { KindName = "kindName", KindVersionNum = 0 },
+        };
+
+        UpdateFunctionWriteMemory copied = new(model);
 
         Assert.Equal(model, copied);
     }

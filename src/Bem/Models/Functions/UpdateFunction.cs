@@ -58,7 +58,9 @@ public record class UpdateFunction : ModelBase
                 enrich: (x) => x.Type,
                 parse: (x) => x.Type,
                 render: (x) => x.Type,
-                evaluation: (x) => x.Type
+                evaluation: (x) => x.Type,
+                readMemory: (x) => x.Type,
+                writeMemory: (x) => x.Type
             );
         }
     }
@@ -77,7 +79,9 @@ public record class UpdateFunction : ModelBase
                 enrich: (_) => null,
                 parse: (x) => x.DisplayName,
                 render: (x) => x.DisplayName,
-                evaluation: (x) => x.DisplayName
+                evaluation: (x) => x.DisplayName,
+                readMemory: (x) => x.DisplayName,
+                writeMemory: (x) => x.DisplayName
             );
         }
     }
@@ -96,7 +100,9 @@ public record class UpdateFunction : ModelBase
                 enrich: (_) => null,
                 parse: (x) => x.FunctionName,
                 render: (x) => x.FunctionName,
-                evaluation: (x) => x.FunctionName
+                evaluation: (x) => x.FunctionName,
+                readMemory: (x) => x.FunctionName,
+                writeMemory: (x) => x.FunctionName
             );
         }
     }
@@ -115,7 +121,9 @@ public record class UpdateFunction : ModelBase
                 enrich: (_) => null,
                 parse: (_) => null,
                 render: (_) => null,
-                evaluation: (_) => null
+                evaluation: (_) => null,
+                readMemory: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -134,7 +142,9 @@ public record class UpdateFunction : ModelBase
                 enrich: (_) => null,
                 parse: (_) => null,
                 render: (_) => null,
-                evaluation: (_) => null
+                evaluation: (_) => null,
+                readMemory: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -153,7 +163,9 @@ public record class UpdateFunction : ModelBase
                 enrich: (_) => null,
                 parse: (_) => null,
                 render: (_) => null,
-                evaluation: (_) => null
+                evaluation: (_) => null,
+                readMemory: (_) => null,
+                writeMemory: (_) => null
             );
         }
     }
@@ -213,6 +225,18 @@ public record class UpdateFunction : ModelBase
     }
 
     public UpdateFunction(UpdateFunctionEvaluation value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public UpdateFunction(UpdateFunctionReadMemory value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public UpdateFunction(UpdateFunctionWriteMemory value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -434,6 +458,48 @@ public record class UpdateFunction : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="UpdateFunctionReadMemory"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickReadMemory(out var value)) {
+    ///     // `value` is of type `UpdateFunctionReadMemory`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickReadMemory([NotNullWhen(true)] out UpdateFunctionReadMemory? value)
+    {
+        value = this.Value as UpdateFunctionReadMemory;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="UpdateFunctionWriteMemory"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickWriteMemory(out var value)) {
+    ///     // `value` is of type `UpdateFunctionWriteMemory`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickWriteMemory([NotNullWhen(true)] out UpdateFunctionWriteMemory? value)
+    {
+        value = this.Value as UpdateFunctionWriteMemory;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -456,7 +522,9 @@ public record class UpdateFunction : ModelBase
     ///     (UpdateFunctionEnrich value) =&gt; {...},
     ///     (UpdateFunctionParse value) =&gt; {...},
     ///     (UpdateFunctionRender value) =&gt; {...},
-    ///     (UpdateFunctionEvaluation value) =&gt; {...}
+    ///     (UpdateFunctionEvaluation value) =&gt; {...},
+    ///     (UpdateFunctionReadMemory value) =&gt; {...},
+    ///     (UpdateFunctionWriteMemory value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -471,7 +539,9 @@ public record class UpdateFunction : ModelBase
         Action<UpdateFunctionEnrich> enrich,
         Action<UpdateFunctionParse> parse,
         Action<UpdateFunctionRender> render,
-        Action<UpdateFunctionEvaluation> evaluation
+        Action<UpdateFunctionEvaluation> evaluation,
+        Action<UpdateFunctionReadMemory> readMemory,
+        Action<UpdateFunctionWriteMemory> writeMemory
     )
     {
         switch (this.Value)
@@ -506,6 +576,12 @@ public record class UpdateFunction : ModelBase
             case UpdateFunctionEvaluation value:
                 evaluation(value);
                 break;
+            case UpdateFunctionReadMemory value:
+                readMemory(value);
+                break;
+            case UpdateFunctionWriteMemory value:
+                writeMemory(value);
+                break;
             default:
                 throw new BemInvalidDataException(
                     "Data did not match any variant of UpdateFunction"
@@ -537,7 +613,9 @@ public record class UpdateFunction : ModelBase
     ///     (UpdateFunctionEnrich value) =&gt; {...},
     ///     (UpdateFunctionParse value) =&gt; {...},
     ///     (UpdateFunctionRender value) =&gt; {...},
-    ///     (UpdateFunctionEvaluation value) =&gt; {...}
+    ///     (UpdateFunctionEvaluation value) =&gt; {...},
+    ///     (UpdateFunctionReadMemory value) =&gt; {...},
+    ///     (UpdateFunctionWriteMemory value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -552,7 +630,9 @@ public record class UpdateFunction : ModelBase
         Func<UpdateFunctionEnrich, T> enrich,
         Func<UpdateFunctionParse, T> parse,
         Func<UpdateFunctionRender, T> render,
-        Func<UpdateFunctionEvaluation, T> evaluation
+        Func<UpdateFunctionEvaluation, T> evaluation,
+        Func<UpdateFunctionReadMemory, T> readMemory,
+        Func<UpdateFunctionWriteMemory, T> writeMemory
     )
     {
         return this.Value switch
@@ -567,6 +647,8 @@ public record class UpdateFunction : ModelBase
             UpdateFunctionParse value => parse(value),
             UpdateFunctionRender value => render(value),
             UpdateFunctionEvaluation value => evaluation(value),
+            UpdateFunctionReadMemory value => readMemory(value),
+            UpdateFunctionWriteMemory value => writeMemory(value),
             _ => throw new BemInvalidDataException(
                 "Data did not match any variant of UpdateFunction"
             ),
@@ -594,6 +676,10 @@ public record class UpdateFunction : ModelBase
 
     public static implicit operator UpdateFunction(UpdateFunctionEvaluation value) => new(value);
 
+    public static implicit operator UpdateFunction(UpdateFunctionReadMemory value) => new(value);
+
+    public static implicit operator UpdateFunction(UpdateFunctionWriteMemory value) => new(value);
+
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
     /// (based on its own <c>Validate</c> method).
@@ -620,7 +706,9 @@ public record class UpdateFunction : ModelBase
             (enrich) => enrich.Validate(),
             (parse) => parse.Validate(),
             (render) => render.Validate(),
-            (evaluation) => evaluation.Validate()
+            (evaluation) => evaluation.Validate(),
+            (readMemory) => readMemory.Validate(),
+            (writeMemory) => writeMemory.Validate()
         );
     }
 
@@ -654,6 +742,8 @@ public record class UpdateFunction : ModelBase
             UpdateFunctionParse _ => 7,
             UpdateFunctionRender _ => 8,
             UpdateFunctionEvaluation _ => 9,
+            UpdateFunctionReadMemory _ => 10,
+            UpdateFunctionWriteMemory _ => 11,
             _ => -1,
         };
     }
@@ -865,6 +955,46 @@ sealed class UpdateFunctionConverter : JsonConverter<UpdateFunction>
                 try
                 {
                     var deserialized = JsonSerializer.Deserialize<UpdateFunctionEvaluation>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "read_memory":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<UpdateFunctionReadMemory>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "write_memory":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<UpdateFunctionWriteMemory>(
                         element,
                         options
                     );
@@ -3093,4 +3223,305 @@ class UpdateFunctionEvaluationFromRaw : IFromRawJson<UpdateFunctionEvaluation>
     public UpdateFunctionEvaluation FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => UpdateFunctionEvaluation.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// A function that reads Structured Memory into a workflow. It has no configuration.
+/// </summary>
+[JsonConverter(
+    typeof(JsonModelConverter<UpdateFunctionReadMemory, UpdateFunctionReadMemoryFromRaw>)
+)]
+public sealed record class UpdateFunctionReadMemory : JsonModel
+{
+    public JsonElement Type
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("type");
+        }
+        init { this._rawData.Set("type", value); }
+    }
+
+    /// <summary>
+    /// Display name of function. Human-readable name to help you identify the function.
+    /// </summary>
+    public string? DisplayName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("displayName");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("displayName", value);
+        }
+    }
+
+    /// <summary>
+    /// Name of function. Must be UNIQUE on a per-environment basis.
+    /// </summary>
+    public string? FunctionName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("functionName");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("functionName", value);
+        }
+    }
+
+    /// <summary>
+    /// Array of tags to categorize and organize functions.
+    /// </summary>
+    public IReadOnlyList<string>? Tags
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("tags");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<string>?>(
+                "tags",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("read_memory")))
+        {
+            throw new BemInvalidDataException("Invalid value given for constant");
+        }
+        _ = this.DisplayName;
+        _ = this.FunctionName;
+        _ = this.Tags;
+    }
+
+    public UpdateFunctionReadMemory()
+    {
+        this.Type = JsonSerializer.SerializeToElement("read_memory");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public UpdateFunctionReadMemory(UpdateFunctionReadMemory updateFunctionReadMemory)
+        : base(updateFunctionReadMemory) { }
+#pragma warning restore CS8618
+
+    public UpdateFunctionReadMemory(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.Type = JsonSerializer.SerializeToElement("read_memory");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    UpdateFunctionReadMemory(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="UpdateFunctionReadMemoryFromRaw.FromRawUnchecked"/>
+    public static UpdateFunctionReadMemory FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class UpdateFunctionReadMemoryFromRaw : IFromRawJson<UpdateFunctionReadMemory>
+{
+    /// <inheritdoc/>
+    public UpdateFunctionReadMemory FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => UpdateFunctionReadMemory.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// A function that saves an Extract output as a Structured Memory entry.
+/// </summary>
+[JsonConverter(
+    typeof(JsonModelConverter<UpdateFunctionWriteMemory, UpdateFunctionWriteMemoryFromRaw>)
+)]
+public sealed record class UpdateFunctionWriteMemory : JsonModel
+{
+    public JsonElement Type
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("type");
+        }
+        init { this._rawData.Set("type", value); }
+    }
+
+    /// <summary>
+    /// Display name of function. Human-readable name to help you identify the function.
+    /// </summary>
+    public string? DisplayName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("displayName");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("displayName", value);
+        }
+    }
+
+    /// <summary>
+    /// Name of function. Must be UNIQUE on a per-environment basis.
+    /// </summary>
+    public string? FunctionName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("functionName");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("functionName", value);
+        }
+    }
+
+    /// <summary>
+    /// Array of tags to categorize and organize functions.
+    /// </summary>
+    public IReadOnlyList<string>? Tags
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("tags");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<string>?>(
+                "tags",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// The kind and kind version the function saves entries under. Omit it to keep
+    /// the current ones.
+    /// </summary>
+    public WriteMemoryConfig? WriteMemoryConfig
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<WriteMemoryConfig>("writeMemoryConfig");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("writeMemoryConfig", value);
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("write_memory")))
+        {
+            throw new BemInvalidDataException("Invalid value given for constant");
+        }
+        _ = this.DisplayName;
+        _ = this.FunctionName;
+        _ = this.Tags;
+        this.WriteMemoryConfig?.Validate();
+    }
+
+    public UpdateFunctionWriteMemory()
+    {
+        this.Type = JsonSerializer.SerializeToElement("write_memory");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public UpdateFunctionWriteMemory(UpdateFunctionWriteMemory updateFunctionWriteMemory)
+        : base(updateFunctionWriteMemory) { }
+#pragma warning restore CS8618
+
+    public UpdateFunctionWriteMemory(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.Type = JsonSerializer.SerializeToElement("write_memory");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    UpdateFunctionWriteMemory(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="UpdateFunctionWriteMemoryFromRaw.FromRawUnchecked"/>
+    public static UpdateFunctionWriteMemory FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class UpdateFunctionWriteMemoryFromRaw : IFromRawJson<UpdateFunctionWriteMemory>
+{
+    /// <inheritdoc/>
+    public UpdateFunctionWriteMemory FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => UpdateFunctionWriteMemory.FromRawUnchecked(rawData);
 }

@@ -172,6 +172,7 @@ public class TypeTest : TestBase
     [InlineData(Subscriptions::Type.PayloadShaping)]
     [InlineData(Subscriptions::Type.Enrich)]
     [InlineData(Subscriptions::Type.CollectionProcessing)]
+    [InlineData(Subscriptions::Type.WriteMemory)]
     public void Validation_Works(Subscriptions::Type rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -203,6 +204,7 @@ public class TypeTest : TestBase
     [InlineData(Subscriptions::Type.PayloadShaping)]
     [InlineData(Subscriptions::Type.Enrich)]
     [InlineData(Subscriptions::Type.CollectionProcessing)]
+    [InlineData(Subscriptions::Type.WriteMemory)]
     public void SerializationRoundtrip_Works(Subscriptions::Type rawValue)
     {
         // force implicit conversion because Theory can't do that for us

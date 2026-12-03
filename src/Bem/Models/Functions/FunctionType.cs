@@ -23,6 +23,8 @@ public enum FunctionType
     Enrich,
     Parse,
     Render,
+    ReadMemory,
+    WriteMemory,
 }
 
 sealed class FunctionTypeConverter : JsonConverter<FunctionType>
@@ -47,6 +49,8 @@ sealed class FunctionTypeConverter : JsonConverter<FunctionType>
             "enrich" => FunctionType.Enrich,
             "parse" => FunctionType.Parse,
             "render" => FunctionType.Render,
+            "read_memory" => FunctionType.ReadMemory,
+            "write_memory" => FunctionType.WriteMemory,
             _ => (FunctionType)(-1),
         };
     }
@@ -73,6 +77,8 @@ sealed class FunctionTypeConverter : JsonConverter<FunctionType>
                 FunctionType.Enrich => "enrich",
                 FunctionType.Parse => "parse",
                 FunctionType.Render => "render",
+                FunctionType.ReadMemory => "read_memory",
+                FunctionType.WriteMemory => "write_memory",
                 _ => throw new BemInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

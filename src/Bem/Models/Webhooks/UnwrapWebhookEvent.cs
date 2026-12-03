@@ -50,6 +50,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (x) => x.EventID,
                 payloadShaping: (x) => x.EventID,
                 send: (x) => x.EventID,
+                writeMemory: (x) => x.EventID,
                 evaluation: (x) => x.EventID,
                 collectionProcessing: (x) => x.EventID,
                 error: (x) => x.EventID
@@ -71,6 +72,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (x) => x.FunctionID,
                 payloadShaping: (x) => x.FunctionID,
                 send: (x) => x.FunctionID,
+                writeMemory: (x) => x.FunctionID,
                 evaluation: (x) => x.FunctionID,
                 collectionProcessing: (_) => null,
                 error: (x) => x.FunctionID
@@ -92,6 +94,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (x) => x.FunctionName,
                 payloadShaping: (x) => x.FunctionName,
                 send: (x) => x.FunctionName,
+                writeMemory: (x) => x.FunctionName,
                 evaluation: (x) => x.FunctionName,
                 collectionProcessing: (_) => null,
                 error: (x) => x.FunctionName
@@ -113,6 +116,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (_) => null,
                 send: (_) => null,
+                writeMemory: (_) => null,
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 error: (_) => null
@@ -134,6 +138,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (_) => null,
                 send: (_) => null,
+                writeMemory: (_) => null,
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 error: (_) => null
@@ -155,6 +160,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (x) => x.ReferenceID,
                 payloadShaping: (x) => x.ReferenceID,
                 send: (x) => x.ReferenceID,
+                writeMemory: (x) => x.ReferenceID,
                 evaluation: (x) => x.ReferenceID,
                 collectionProcessing: (x) => x.ReferenceID,
                 error: (x) => x.ReferenceID
@@ -176,6 +182,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (x) => x.TransformedContent,
                 send: (_) => null,
+                writeMemory: (_) => null,
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 error: (_) => null
@@ -197,6 +204,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (_) => null,
                 send: (_) => null,
+                writeMemory: (_) => null,
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 error: (_) => null
@@ -218,6 +226,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (x) => x.CallID,
                 payloadShaping: (x) => x.CallID,
                 send: (x) => x.CallID,
+                writeMemory: (x) => x.CallID,
                 evaluation: (x) => x.CallID,
                 collectionProcessing: (_) => null,
                 error: (x) => x.CallID
@@ -239,6 +248,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (x) => x.CreatedAt,
                 payloadShaping: (x) => x.CreatedAt,
                 send: (x) => x.CreatedAt,
+                writeMemory: (x) => x.CreatedAt,
                 evaluation: (x) => x.CreatedAt,
                 collectionProcessing: (x) => x.CreatedAt,
                 error: (x) => x.CreatedAt
@@ -260,6 +270,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (_) => null,
                 send: (_) => null,
+                writeMemory: (_) => null,
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 error: (_) => null
@@ -281,6 +292,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (_) => null,
                 send: (_) => null,
+                writeMemory: (_) => null,
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 error: (_) => null
@@ -302,6 +314,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (x) => x.FunctionCallID,
                 payloadShaping: (x) => x.FunctionCallID,
                 send: (x) => x.FunctionCallID,
+                writeMemory: (x) => x.FunctionCallID,
                 evaluation: (x) => x.FunctionCallID,
                 collectionProcessing: (_) => null,
                 error: (x) => x.FunctionCallID
@@ -323,6 +336,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (x) => x.FunctionCallTryNumber,
                 payloadShaping: (x) => x.FunctionCallTryNumber,
                 send: (x) => x.FunctionCallTryNumber,
+                writeMemory: (x) => x.FunctionCallTryNumber,
                 evaluation: (x) => x.FunctionCallTryNumber,
                 collectionProcessing: (x) => x.FunctionCallTryNumber,
                 error: (x) => x.FunctionCallTryNumber
@@ -344,6 +358,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (x) => x.FunctionVersionNum,
                 payloadShaping: (x) => x.FunctionVersionNum,
                 send: (x) => x.FunctionVersionNum,
+                writeMemory: (x) => x.FunctionVersionNum,
                 evaluation: (x) => x.FunctionVersionNum,
                 collectionProcessing: (_) => null,
                 error: (x) => x.FunctionVersionNum
@@ -365,6 +380,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (x) => x.InboundEmail,
                 payloadShaping: (x) => x.InboundEmail,
                 send: (x) => x.InboundEmail,
+                writeMemory: (x) => x.InboundEmail,
                 evaluation: (x) => x.InboundEmail,
                 collectionProcessing: (x) => x.InboundEmail,
                 error: (x) => x.InboundEmail
@@ -386,6 +402,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (_) => null,
                 send: (_) => null,
+                writeMemory: (_) => null,
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 error: (_) => null
@@ -407,6 +424,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (_) => null,
                 send: (_) => null,
+                writeMemory: (_) => null,
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 error: (_) => null
@@ -428,6 +446,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (_) => null,
                 send: (_) => null,
+                writeMemory: (_) => null,
                 evaluation: (_) => null,
                 collectionProcessing: (_) => null,
                 error: (_) => null
@@ -449,6 +468,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (x) => x.WorkflowID,
                 payloadShaping: (x) => x.WorkflowID,
                 send: (x) => x.WorkflowID,
+                writeMemory: (x) => x.WorkflowID,
                 evaluation: (x) => x.WorkflowID,
                 collectionProcessing: (_) => null,
                 error: (x) => x.WorkflowID
@@ -470,6 +490,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (x) => x.WorkflowName,
                 payloadShaping: (x) => x.WorkflowName,
                 send: (x) => x.WorkflowName,
+                writeMemory: (x) => x.WorkflowName,
                 evaluation: (x) => x.WorkflowName,
                 collectionProcessing: (_) => null,
                 error: (x) => x.WorkflowName
@@ -491,6 +512,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (x) => x.WorkflowVersionNum,
                 payloadShaping: (x) => x.WorkflowVersionNum,
                 send: (x) => x.WorkflowVersionNum,
+                writeMemory: (x) => x.WorkflowVersionNum,
                 evaluation: (x) => x.WorkflowVersionNum,
                 collectionProcessing: (_) => null,
                 error: (x) => x.WorkflowVersionNum
@@ -512,6 +534,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 enrich: (_) => null,
                 payloadShaping: (_) => null,
                 send: (_) => null,
+                writeMemory: (_) => null,
                 evaluation: (x) => x.ErrorMessage,
                 collectionProcessing: (x) => x.ErrorMessage,
                 error: (_) => null
@@ -568,6 +591,12 @@ public record class UnwrapWebhookEvent : ModelBase
     }
 
     public UnwrapWebhookEvent(SendWebhookEvent value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public UnwrapWebhookEvent(WriteMemoryWebhookEvent value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -787,6 +816,27 @@ public record class UnwrapWebhookEvent : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="WriteMemoryWebhookEvent"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickWriteMemory(out var value)) {
+    ///     // `value` is of type `WriteMemoryWebhookEvent`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickWriteMemory([NotNullWhen(true)] out WriteMemoryWebhookEvent? value)
+    {
+        value = this.Value as WriteMemoryWebhookEvent;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="EvaluationWebhookEvent"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -873,6 +923,7 @@ public record class UnwrapWebhookEvent : ModelBase
     ///     (EnrichWebhookEvent value) =&gt; {...},
     ///     (PayloadShapingWebhookEvent value) =&gt; {...},
     ///     (SendWebhookEvent value) =&gt; {...},
+    ///     (WriteMemoryWebhookEvent value) =&gt; {...},
     ///     (EvaluationWebhookEvent value) =&gt; {...},
     ///     (CollectionProcessingWebhookEvent value) =&gt; {...},
     ///     (ErrorEvent value) =&gt; {...}
@@ -890,6 +941,7 @@ public record class UnwrapWebhookEvent : ModelBase
         Action<EnrichWebhookEvent> enrich,
         Action<PayloadShapingWebhookEvent> payloadShaping,
         Action<SendWebhookEvent> send,
+        Action<WriteMemoryWebhookEvent> writeMemory,
         Action<EvaluationWebhookEvent> evaluation,
         Action<CollectionProcessingWebhookEvent> collectionProcessing,
         Action<ErrorEvent> error
@@ -923,6 +975,9 @@ public record class UnwrapWebhookEvent : ModelBase
                 break;
             case SendWebhookEvent value:
                 send(value);
+                break;
+            case WriteMemoryWebhookEvent value:
+                writeMemory(value);
                 break;
             case EvaluationWebhookEvent value:
                 evaluation(value);
@@ -964,6 +1019,7 @@ public record class UnwrapWebhookEvent : ModelBase
     ///     (EnrichWebhookEvent value) =&gt; {...},
     ///     (PayloadShapingWebhookEvent value) =&gt; {...},
     ///     (SendWebhookEvent value) =&gt; {...},
+    ///     (WriteMemoryWebhookEvent value) =&gt; {...},
     ///     (EvaluationWebhookEvent value) =&gt; {...},
     ///     (CollectionProcessingWebhookEvent value) =&gt; {...},
     ///     (ErrorEvent value) =&gt; {...}
@@ -981,6 +1037,7 @@ public record class UnwrapWebhookEvent : ModelBase
         Func<EnrichWebhookEvent, T> enrich,
         Func<PayloadShapingWebhookEvent, T> payloadShaping,
         Func<SendWebhookEvent, T> send,
+        Func<WriteMemoryWebhookEvent, T> writeMemory,
         Func<EvaluationWebhookEvent, T> evaluation,
         Func<CollectionProcessingWebhookEvent, T> collectionProcessing,
         Func<ErrorEvent, T> error
@@ -997,6 +1054,7 @@ public record class UnwrapWebhookEvent : ModelBase
             EnrichWebhookEvent value => enrich(value),
             PayloadShapingWebhookEvent value => payloadShaping(value),
             SendWebhookEvent value => send(value),
+            WriteMemoryWebhookEvent value => writeMemory(value),
             EvaluationWebhookEvent value => evaluation(value),
             CollectionProcessingWebhookEvent value => collectionProcessing(value),
             ErrorEvent value => error(value),
@@ -1025,6 +1083,8 @@ public record class UnwrapWebhookEvent : ModelBase
         new(value);
 
     public static implicit operator UnwrapWebhookEvent(SendWebhookEvent value) => new(value);
+
+    public static implicit operator UnwrapWebhookEvent(WriteMemoryWebhookEvent value) => new(value);
 
     public static implicit operator UnwrapWebhookEvent(EvaluationWebhookEvent value) => new(value);
 
@@ -1061,6 +1121,7 @@ public record class UnwrapWebhookEvent : ModelBase
             (enrich) => enrich.Validate(),
             (payloadShaping) => payloadShaping.Validate(),
             (send) => send.Validate(),
+            (writeMemory) => writeMemory.Validate(),
             (evaluation) => evaluation.Validate(),
             (collectionProcessing) => collectionProcessing.Validate(),
             (error) => error.Validate()
@@ -1096,9 +1157,10 @@ public record class UnwrapWebhookEvent : ModelBase
             EnrichWebhookEvent _ => 6,
             PayloadShapingWebhookEvent _ => 7,
             SendWebhookEvent _ => 8,
-            EvaluationWebhookEvent _ => 9,
-            CollectionProcessingWebhookEvent _ => 10,
-            ErrorEvent _ => 11,
+            WriteMemoryWebhookEvent _ => 9,
+            EvaluationWebhookEvent _ => 10,
+            CollectionProcessingWebhookEvent _ => 11,
+            ErrorEvent _ => 12,
             _ => -1,
         };
     }
@@ -1290,6 +1352,26 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 try
                 {
                     var deserialized = JsonSerializer.Deserialize<SendWebhookEvent>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "write_memory":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<WriteMemoryWebhookEvent>(
                         element,
                         options
                     );

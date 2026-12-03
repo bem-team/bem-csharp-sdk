@@ -39,7 +39,8 @@ public sealed record class SubscriptionV3 : JsonModel
     }
 
     /// <summary>
-    /// Type of subscription.
+    /// Type of subscription. A `write_memory` subscription must target a Write Memory
+    /// function, and it receives that function's `write_memory` events.
     /// </summary>
     public required ApiEnum<string, SubscriptionV3Type> Type
     {
@@ -293,7 +294,8 @@ class SubscriptionV3FromRaw : IFromRawJson<SubscriptionV3>
 }
 
 /// <summary>
-/// Type of subscription.
+/// Type of subscription. A `write_memory` subscription must target a Write Memory
+/// function, and it receives that function's `write_memory` events.
 /// </summary>
 [JsonConverter(typeof(SubscriptionV3TypeConverter))]
 public enum SubscriptionV3Type
@@ -309,6 +311,7 @@ public enum SubscriptionV3Type
     PayloadShaping,
     Enrich,
     CollectionProcessing,
+    WriteMemory,
 }
 
 sealed class SubscriptionV3TypeConverter : JsonConverter<SubscriptionV3Type>
@@ -332,6 +335,7 @@ sealed class SubscriptionV3TypeConverter : JsonConverter<SubscriptionV3Type>
             "payload_shaping" => SubscriptionV3Type.PayloadShaping,
             "enrich" => SubscriptionV3Type.Enrich,
             "collection_processing" => SubscriptionV3Type.CollectionProcessing,
+            "write_memory" => SubscriptionV3Type.WriteMemory,
             _ => (SubscriptionV3Type)(-1),
         };
     }
@@ -357,6 +361,7 @@ sealed class SubscriptionV3TypeConverter : JsonConverter<SubscriptionV3Type>
                 SubscriptionV3Type.PayloadShaping => "payload_shaping",
                 SubscriptionV3Type.Enrich => "enrich",
                 SubscriptionV3Type.CollectionProcessing => "collection_processing",
+                SubscriptionV3Type.WriteMemory => "write_memory",
                 _ => throw new BemInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

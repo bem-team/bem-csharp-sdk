@@ -156,7 +156,8 @@ public record class SubscriptionUpdateParams : ParamsBase
     }
 
     /// <summary>
-    /// Type of subscription.
+    /// Type of subscription. A `write_memory` subscription must target a Write Memory
+    /// function, and it receives that function's `write_memory` events.
     /// </summary>
     public ApiEnum<string, SubscriptionUpdateParamsType>? Type
     {
@@ -321,7 +322,8 @@ public record class SubscriptionUpdateParams : ParamsBase
 }
 
 /// <summary>
-/// Type of subscription.
+/// Type of subscription. A `write_memory` subscription must target a Write Memory
+/// function, and it receives that function's `write_memory` events.
 /// </summary>
 [JsonConverter(typeof(SubscriptionUpdateParamsTypeConverter))]
 public enum SubscriptionUpdateParamsType
@@ -337,6 +339,7 @@ public enum SubscriptionUpdateParamsType
     PayloadShaping,
     Enrich,
     CollectionProcessing,
+    WriteMemory,
 }
 
 sealed class SubscriptionUpdateParamsTypeConverter : JsonConverter<SubscriptionUpdateParamsType>
@@ -360,6 +363,7 @@ sealed class SubscriptionUpdateParamsTypeConverter : JsonConverter<SubscriptionU
             "payload_shaping" => SubscriptionUpdateParamsType.PayloadShaping,
             "enrich" => SubscriptionUpdateParamsType.Enrich,
             "collection_processing" => SubscriptionUpdateParamsType.CollectionProcessing,
+            "write_memory" => SubscriptionUpdateParamsType.WriteMemory,
             _ => (SubscriptionUpdateParamsType)(-1),
         };
     }
@@ -385,6 +389,7 @@ sealed class SubscriptionUpdateParamsTypeConverter : JsonConverter<SubscriptionU
                 SubscriptionUpdateParamsType.PayloadShaping => "payload_shaping",
                 SubscriptionUpdateParamsType.Enrich => "enrich",
                 SubscriptionUpdateParamsType.CollectionProcessing => "collection_processing",
+                SubscriptionUpdateParamsType.WriteMemory => "write_memory",
                 _ => throw new BemInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

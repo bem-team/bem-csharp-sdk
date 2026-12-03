@@ -20,6 +20,8 @@ public class FunctionTypeTest : TestBase
     [InlineData(FunctionType.Enrich)]
     [InlineData(FunctionType.Parse)]
     [InlineData(FunctionType.Render)]
+    [InlineData(FunctionType.ReadMemory)]
+    [InlineData(FunctionType.WriteMemory)]
     public void Validation_Works(FunctionType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -52,6 +54,8 @@ public class FunctionTypeTest : TestBase
     [InlineData(FunctionType.Enrich)]
     [InlineData(FunctionType.Parse)]
     [InlineData(FunctionType.Render)]
+    [InlineData(FunctionType.ReadMemory)]
+    [InlineData(FunctionType.WriteMemory)]
     public void SerializationRoundtrip_Works(FunctionType rawValue)
     {
         // force implicit conversion because Theory can't do that for us

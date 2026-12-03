@@ -4,8 +4,8 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Bem.Core;
 using Bem.Models.Eval.Score;
-using Bem.Models.Workflows;
-using Outputs = Bem.Models.Outputs;
+using Bem.Models.Outputs;
+using Workflows = Bem.Models.Workflows;
 
 namespace Bem.Tests.Models.Workflows;
 
@@ -14,7 +14,7 @@ public class WorkflowCallParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var parameters = new WorkflowCallParams
+        var parameters = new Workflows::WorkflowCallParams
         {
             WorkflowName = "workflowName",
             Input = new()
@@ -26,26 +26,23 @@ public class WorkflowCallParamsTest : TestBase
                         new()
                         {
                             InputContent = "inputContent",
-                            InputType = Outputs::InputType.Csv,
+                            InputType = InputType.Csv,
                             ItemReferenceID = "itemReferenceID",
                             Tag = "tag",
                         },
                     ],
                 },
-                SingleFile = new()
-                {
-                    InputContent = "inputContent",
-                    InputType = Outputs::InputType.Csv,
-                },
+                SingleFile = new() { InputContent = "inputContent", InputType = InputType.Csv },
             },
             Wait = true,
             Bucket = "bucket",
             CallReferenceID = "callReferenceID",
+            Memory = new() { Read = ["string"], Write = "write" },
             Metadata = JsonSerializer.Deserialize<JsonElement>("{}"),
         };
 
         string expectedWorkflowName = "workflowName";
-        Input expectedInput = new()
+        Workflows::Input expectedInput = new()
         {
             BatchFiles = new()
             {
@@ -54,21 +51,18 @@ public class WorkflowCallParamsTest : TestBase
                     new()
                     {
                         InputContent = "inputContent",
-                        InputType = Outputs::InputType.Csv,
+                        InputType = InputType.Csv,
                         ItemReferenceID = "itemReferenceID",
                         Tag = "tag",
                     },
                 ],
             },
-            SingleFile = new()
-            {
-                InputContent = "inputContent",
-                InputType = Outputs::InputType.Csv,
-            },
+            SingleFile = new() { InputContent = "inputContent", InputType = InputType.Csv },
         };
         bool expectedWait = true;
         string expectedBucket = "bucket";
         string expectedCallReferenceID = "callReferenceID";
+        Workflows::Memory expectedMemory = new() { Read = ["string"], Write = "write" };
         JsonElement expectedMetadata = JsonSerializer.Deserialize<JsonElement>("{}");
 
         Assert.Equal(expectedWorkflowName, parameters.WorkflowName);
@@ -76,6 +70,7 @@ public class WorkflowCallParamsTest : TestBase
         Assert.Equal(expectedWait, parameters.Wait);
         Assert.Equal(expectedBucket, parameters.Bucket);
         Assert.Equal(expectedCallReferenceID, parameters.CallReferenceID);
+        Assert.Equal(expectedMemory, parameters.Memory);
         Assert.NotNull(parameters.Metadata);
         Assert.True(JsonElement.DeepEquals(expectedMetadata, parameters.Metadata.Value));
     }
@@ -83,7 +78,7 @@ public class WorkflowCallParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
-        var parameters = new WorkflowCallParams
+        var parameters = new Workflows::WorkflowCallParams
         {
             WorkflowName = "workflowName",
             Input = new()
@@ -95,17 +90,13 @@ public class WorkflowCallParamsTest : TestBase
                         new()
                         {
                             InputContent = "inputContent",
-                            InputType = Outputs::InputType.Csv,
+                            InputType = InputType.Csv,
                             ItemReferenceID = "itemReferenceID",
                             Tag = "tag",
                         },
                     ],
                 },
-                SingleFile = new()
-                {
-                    InputContent = "inputContent",
-                    InputType = Outputs::InputType.Csv,
-                },
+                SingleFile = new() { InputContent = "inputContent", InputType = InputType.Csv },
             },
         };
 
@@ -115,6 +106,8 @@ public class WorkflowCallParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("bucket"));
         Assert.Null(parameters.CallReferenceID);
         Assert.False(parameters.RawBodyData.ContainsKey("callReferenceID"));
+        Assert.Null(parameters.Memory);
+        Assert.False(parameters.RawBodyData.ContainsKey("memory"));
         Assert.Null(parameters.Metadata);
         Assert.False(parameters.RawBodyData.ContainsKey("metadata"));
     }
@@ -122,7 +115,7 @@ public class WorkflowCallParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
     {
-        var parameters = new WorkflowCallParams
+        var parameters = new Workflows::WorkflowCallParams
         {
             WorkflowName = "workflowName",
             Input = new()
@@ -134,23 +127,20 @@ public class WorkflowCallParamsTest : TestBase
                         new()
                         {
                             InputContent = "inputContent",
-                            InputType = Outputs::InputType.Csv,
+                            InputType = InputType.Csv,
                             ItemReferenceID = "itemReferenceID",
                             Tag = "tag",
                         },
                     ],
                 },
-                SingleFile = new()
-                {
-                    InputContent = "inputContent",
-                    InputType = Outputs::InputType.Csv,
-                },
+                SingleFile = new() { InputContent = "inputContent", InputType = InputType.Csv },
             },
 
             // Null should be interpreted as omitted for these properties
             Wait = null,
             Bucket = null,
             CallReferenceID = null,
+            Memory = null,
             Metadata = null,
         };
 
@@ -160,6 +150,8 @@ public class WorkflowCallParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("bucket"));
         Assert.Null(parameters.CallReferenceID);
         Assert.False(parameters.RawBodyData.ContainsKey("callReferenceID"));
+        Assert.Null(parameters.Memory);
+        Assert.False(parameters.RawBodyData.ContainsKey("memory"));
         Assert.Null(parameters.Metadata);
         Assert.False(parameters.RawBodyData.ContainsKey("metadata"));
     }
@@ -167,7 +159,7 @@ public class WorkflowCallParamsTest : TestBase
     [Fact]
     public void Url_Works()
     {
-        WorkflowCallParams parameters = new()
+        Workflows::WorkflowCallParams parameters = new()
         {
             WorkflowName = "workflowName",
             Input = new()
@@ -179,17 +171,13 @@ public class WorkflowCallParamsTest : TestBase
                         new()
                         {
                             InputContent = "inputContent",
-                            InputType = Outputs::InputType.Csv,
+                            InputType = InputType.Csv,
                             ItemReferenceID = "itemReferenceID",
                             Tag = "tag",
                         },
                     ],
                 },
-                SingleFile = new()
-                {
-                    InputContent = "inputContent",
-                    InputType = Outputs::InputType.Csv,
-                },
+                SingleFile = new() { InputContent = "inputContent", InputType = InputType.Csv },
             },
             Wait = true,
         };
@@ -207,7 +195,7 @@ public class WorkflowCallParamsTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var parameters = new WorkflowCallParams
+        var parameters = new Workflows::WorkflowCallParams
         {
             WorkflowName = "workflowName",
             Input = new()
@@ -219,25 +207,22 @@ public class WorkflowCallParamsTest : TestBase
                         new()
                         {
                             InputContent = "inputContent",
-                            InputType = Outputs::InputType.Csv,
+                            InputType = InputType.Csv,
                             ItemReferenceID = "itemReferenceID",
                             Tag = "tag",
                         },
                     ],
                 },
-                SingleFile = new()
-                {
-                    InputContent = "inputContent",
-                    InputType = Outputs::InputType.Csv,
-                },
+                SingleFile = new() { InputContent = "inputContent", InputType = InputType.Csv },
             },
             Wait = true,
             Bucket = "bucket",
             CallReferenceID = "callReferenceID",
+            Memory = new() { Read = ["string"], Write = "write" },
             Metadata = JsonSerializer.Deserialize<JsonElement>("{}"),
         };
 
-        WorkflowCallParams copied = new(parameters);
+        Workflows::WorkflowCallParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
     }
@@ -245,16 +230,12 @@ public class WorkflowCallParamsTest : TestBase
     [Fact]
     public async Task BodyContent_SendsApplicationJson()
     {
-        var parameters = new WorkflowCallParams
+        var parameters = new Workflows::WorkflowCallParams
         {
             WorkflowName = "workflowName",
             Input = new()
             {
-                SingleFile = new()
-                {
-                    InputContent = "inputContent",
-                    InputType = Outputs::InputType.Csv,
-                },
+                SingleFile = new() { InputContent = "inputContent", InputType = InputType.Csv },
             },
             Bucket = "bucket",
         };
@@ -287,7 +268,7 @@ public class InputTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new Input
+        var model = new Workflows::Input
         {
             BatchFiles = new()
             {
@@ -296,27 +277,23 @@ public class InputTest : TestBase
                     new()
                     {
                         InputContent = "inputContent",
-                        InputType = Outputs::InputType.Csv,
+                        InputType = InputType.Csv,
                         ItemReferenceID = "itemReferenceID",
                         Tag = "tag",
                     },
                 ],
             },
-            SingleFile = new()
-            {
-                InputContent = "inputContent",
-                InputType = Outputs::InputType.Csv,
-            },
+            SingleFile = new() { InputContent = "inputContent", InputType = InputType.Csv },
         };
 
-        BatchFiles expectedBatchFiles = new()
+        Workflows::BatchFiles expectedBatchFiles = new()
         {
             Inputs =
             [
                 new()
                 {
                     InputContent = "inputContent",
-                    InputType = Outputs::InputType.Csv,
+                    InputType = InputType.Csv,
                     ItemReferenceID = "itemReferenceID",
                     Tag = "tag",
                 },
@@ -325,7 +302,7 @@ public class InputTest : TestBase
         FileInput expectedSingleFile = new()
         {
             InputContent = "inputContent",
-            InputType = Outputs::InputType.Csv,
+            InputType = InputType.Csv,
         };
 
         Assert.Equal(expectedBatchFiles, model.BatchFiles);
@@ -335,7 +312,7 @@ public class InputTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new Input
+        var model = new Workflows::Input
         {
             BatchFiles = new()
             {
@@ -344,21 +321,20 @@ public class InputTest : TestBase
                     new()
                     {
                         InputContent = "inputContent",
-                        InputType = Outputs::InputType.Csv,
+                        InputType = InputType.Csv,
                         ItemReferenceID = "itemReferenceID",
                         Tag = "tag",
                     },
                 ],
             },
-            SingleFile = new()
-            {
-                InputContent = "inputContent",
-                InputType = Outputs::InputType.Csv,
-            },
+            SingleFile = new() { InputContent = "inputContent", InputType = InputType.Csv },
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Input>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Workflows::Input>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -366,7 +342,7 @@ public class InputTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new Input
+        var model = new Workflows::Input
         {
             BatchFiles = new()
             {
@@ -375,31 +351,30 @@ public class InputTest : TestBase
                     new()
                     {
                         InputContent = "inputContent",
-                        InputType = Outputs::InputType.Csv,
+                        InputType = InputType.Csv,
                         ItemReferenceID = "itemReferenceID",
                         Tag = "tag",
                     },
                 ],
             },
-            SingleFile = new()
-            {
-                InputContent = "inputContent",
-                InputType = Outputs::InputType.Csv,
-            },
+            SingleFile = new() { InputContent = "inputContent", InputType = InputType.Csv },
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Input>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Workflows::Input>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
-        BatchFiles expectedBatchFiles = new()
+        Workflows::BatchFiles expectedBatchFiles = new()
         {
             Inputs =
             [
                 new()
                 {
                     InputContent = "inputContent",
-                    InputType = Outputs::InputType.Csv,
+                    InputType = InputType.Csv,
                     ItemReferenceID = "itemReferenceID",
                     Tag = "tag",
                 },
@@ -408,7 +383,7 @@ public class InputTest : TestBase
         FileInput expectedSingleFile = new()
         {
             InputContent = "inputContent",
-            InputType = Outputs::InputType.Csv,
+            InputType = InputType.Csv,
         };
 
         Assert.Equal(expectedBatchFiles, deserialized.BatchFiles);
@@ -418,7 +393,7 @@ public class InputTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new Input
+        var model = new Workflows::Input
         {
             BatchFiles = new()
             {
@@ -427,17 +402,13 @@ public class InputTest : TestBase
                     new()
                     {
                         InputContent = "inputContent",
-                        InputType = Outputs::InputType.Csv,
+                        InputType = InputType.Csv,
                         ItemReferenceID = "itemReferenceID",
                         Tag = "tag",
                     },
                 ],
             },
-            SingleFile = new()
-            {
-                InputContent = "inputContent",
-                InputType = Outputs::InputType.Csv,
-            },
+            SingleFile = new() { InputContent = "inputContent", InputType = InputType.Csv },
         };
 
         model.Validate();
@@ -446,7 +417,7 @@ public class InputTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Input { };
+        var model = new Workflows::Input { };
 
         Assert.Null(model.BatchFiles);
         Assert.False(model.RawData.ContainsKey("batchFiles"));
@@ -457,7 +428,7 @@ public class InputTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Input { };
+        var model = new Workflows::Input { };
 
         model.Validate();
     }
@@ -465,7 +436,7 @@ public class InputTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new Input
+        var model = new Workflows::Input
         {
             // Null should be interpreted as omitted for these properties
             BatchFiles = null,
@@ -481,7 +452,7 @@ public class InputTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Input
+        var model = new Workflows::Input
         {
             // Null should be interpreted as omitted for these properties
             BatchFiles = null,
@@ -494,7 +465,7 @@ public class InputTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new Input
+        var model = new Workflows::Input
         {
             BatchFiles = new()
             {
@@ -503,20 +474,16 @@ public class InputTest : TestBase
                     new()
                     {
                         InputContent = "inputContent",
-                        InputType = Outputs::InputType.Csv,
+                        InputType = InputType.Csv,
                         ItemReferenceID = "itemReferenceID",
                         Tag = "tag",
                     },
                 ],
             },
-            SingleFile = new()
-            {
-                InputContent = "inputContent",
-                InputType = Outputs::InputType.Csv,
-            },
+            SingleFile = new() { InputContent = "inputContent", InputType = InputType.Csv },
         };
 
-        Input copied = new(model);
+        Workflows::Input copied = new(model);
 
         Assert.Equal(model, copied);
     }
@@ -527,26 +494,26 @@ public class BatchFilesTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new BatchFiles
+        var model = new Workflows::BatchFiles
         {
             Inputs =
             [
                 new()
                 {
                     InputContent = "inputContent",
-                    InputType = Outputs::InputType.Csv,
+                    InputType = InputType.Csv,
                     ItemReferenceID = "itemReferenceID",
                     Tag = "tag",
                 },
             ],
         };
 
-        List<BatchFilesInput> expectedInputs =
+        List<Workflows::BatchFilesInput> expectedInputs =
         [
             new()
             {
                 InputContent = "inputContent",
-                InputType = Outputs::InputType.Csv,
+                InputType = InputType.Csv,
                 ItemReferenceID = "itemReferenceID",
                 Tag = "tag",
             },
@@ -563,14 +530,14 @@ public class BatchFilesTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new BatchFiles
+        var model = new Workflows::BatchFiles
         {
             Inputs =
             [
                 new()
                 {
                     InputContent = "inputContent",
-                    InputType = Outputs::InputType.Csv,
+                    InputType = InputType.Csv,
                     ItemReferenceID = "itemReferenceID",
                     Tag = "tag",
                 },
@@ -578,7 +545,7 @@ public class BatchFilesTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BatchFiles>(
+        var deserialized = JsonSerializer.Deserialize<Workflows::BatchFiles>(
             json,
             ModelBase.SerializerOptions
         );
@@ -589,14 +556,14 @@ public class BatchFilesTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new BatchFiles
+        var model = new Workflows::BatchFiles
         {
             Inputs =
             [
                 new()
                 {
                     InputContent = "inputContent",
-                    InputType = Outputs::InputType.Csv,
+                    InputType = InputType.Csv,
                     ItemReferenceID = "itemReferenceID",
                     Tag = "tag",
                 },
@@ -604,18 +571,18 @@ public class BatchFilesTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BatchFiles>(
+        var deserialized = JsonSerializer.Deserialize<Workflows::BatchFiles>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        List<BatchFilesInput> expectedInputs =
+        List<Workflows::BatchFilesInput> expectedInputs =
         [
             new()
             {
                 InputContent = "inputContent",
-                InputType = Outputs::InputType.Csv,
+                InputType = InputType.Csv,
                 ItemReferenceID = "itemReferenceID",
                 Tag = "tag",
             },
@@ -632,14 +599,14 @@ public class BatchFilesTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new BatchFiles
+        var model = new Workflows::BatchFiles
         {
             Inputs =
             [
                 new()
                 {
                     InputContent = "inputContent",
-                    InputType = Outputs::InputType.Csv,
+                    InputType = InputType.Csv,
                     ItemReferenceID = "itemReferenceID",
                     Tag = "tag",
                 },
@@ -652,7 +619,7 @@ public class BatchFilesTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new BatchFiles { };
+        var model = new Workflows::BatchFiles { };
 
         Assert.Null(model.Inputs);
         Assert.False(model.RawData.ContainsKey("inputs"));
@@ -661,7 +628,7 @@ public class BatchFilesTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new BatchFiles { };
+        var model = new Workflows::BatchFiles { };
 
         model.Validate();
     }
@@ -669,7 +636,7 @@ public class BatchFilesTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new BatchFiles
+        var model = new Workflows::BatchFiles
         {
             // Null should be interpreted as omitted for these properties
             Inputs = null,
@@ -682,7 +649,7 @@ public class BatchFilesTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new BatchFiles
+        var model = new Workflows::BatchFiles
         {
             // Null should be interpreted as omitted for these properties
             Inputs = null,
@@ -694,21 +661,21 @@ public class BatchFilesTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new BatchFiles
+        var model = new Workflows::BatchFiles
         {
             Inputs =
             [
                 new()
                 {
                     InputContent = "inputContent",
-                    InputType = Outputs::InputType.Csv,
+                    InputType = InputType.Csv,
                     ItemReferenceID = "itemReferenceID",
                     Tag = "tag",
                 },
             ],
         };
 
-        BatchFiles copied = new(model);
+        Workflows::BatchFiles copied = new(model);
 
         Assert.Equal(model, copied);
     }
@@ -719,16 +686,16 @@ public class BatchFilesInputTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new BatchFilesInput
+        var model = new Workflows::BatchFilesInput
         {
             InputContent = "inputContent",
-            InputType = Outputs::InputType.Csv,
+            InputType = InputType.Csv,
             ItemReferenceID = "itemReferenceID",
             Tag = "tag",
         };
 
         string expectedInputContent = "inputContent";
-        ApiEnum<string, Outputs::InputType> expectedInputType = Outputs::InputType.Csv;
+        ApiEnum<string, InputType> expectedInputType = InputType.Csv;
         string expectedItemReferenceID = "itemReferenceID";
         string expectedTag = "tag";
 
@@ -741,16 +708,16 @@ public class BatchFilesInputTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new BatchFilesInput
+        var model = new Workflows::BatchFilesInput
         {
             InputContent = "inputContent",
-            InputType = Outputs::InputType.Csv,
+            InputType = InputType.Csv,
             ItemReferenceID = "itemReferenceID",
             Tag = "tag",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BatchFilesInput>(
+        var deserialized = JsonSerializer.Deserialize<Workflows::BatchFilesInput>(
             json,
             ModelBase.SerializerOptions
         );
@@ -761,23 +728,23 @@ public class BatchFilesInputTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new BatchFilesInput
+        var model = new Workflows::BatchFilesInput
         {
             InputContent = "inputContent",
-            InputType = Outputs::InputType.Csv,
+            InputType = InputType.Csv,
             ItemReferenceID = "itemReferenceID",
             Tag = "tag",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BatchFilesInput>(
+        var deserialized = JsonSerializer.Deserialize<Workflows::BatchFilesInput>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
         string expectedInputContent = "inputContent";
-        ApiEnum<string, Outputs::InputType> expectedInputType = Outputs::InputType.Csv;
+        ApiEnum<string, InputType> expectedInputType = InputType.Csv;
         string expectedItemReferenceID = "itemReferenceID";
         string expectedTag = "tag";
 
@@ -790,10 +757,10 @@ public class BatchFilesInputTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new BatchFilesInput
+        var model = new Workflows::BatchFilesInput
         {
             InputContent = "inputContent",
-            InputType = Outputs::InputType.Csv,
+            InputType = InputType.Csv,
             ItemReferenceID = "itemReferenceID",
             Tag = "tag",
         };
@@ -804,10 +771,10 @@ public class BatchFilesInputTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new BatchFilesInput
+        var model = new Workflows::BatchFilesInput
         {
             InputContent = "inputContent",
-            InputType = Outputs::InputType.Csv,
+            InputType = InputType.Csv,
         };
 
         Assert.Null(model.ItemReferenceID);
@@ -819,10 +786,10 @@ public class BatchFilesInputTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
-        var model = new BatchFilesInput
+        var model = new Workflows::BatchFilesInput
         {
             InputContent = "inputContent",
-            InputType = Outputs::InputType.Csv,
+            InputType = InputType.Csv,
         };
 
         model.Validate();
@@ -831,10 +798,10 @@ public class BatchFilesInputTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
-        var model = new BatchFilesInput
+        var model = new Workflows::BatchFilesInput
         {
             InputContent = "inputContent",
-            InputType = Outputs::InputType.Csv,
+            InputType = InputType.Csv,
 
             // Null should be interpreted as omitted for these properties
             ItemReferenceID = null,
@@ -850,10 +817,10 @@ public class BatchFilesInputTest : TestBase
     [Fact]
     public void OptionalNonNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new BatchFilesInput
+        var model = new Workflows::BatchFilesInput
         {
             InputContent = "inputContent",
-            InputType = Outputs::InputType.Csv,
+            InputType = InputType.Csv,
 
             // Null should be interpreted as omitted for these properties
             ItemReferenceID = null,
@@ -866,15 +833,139 @@ public class BatchFilesInputTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new BatchFilesInput
+        var model = new Workflows::BatchFilesInput
         {
             InputContent = "inputContent",
-            InputType = Outputs::InputType.Csv,
+            InputType = InputType.Csv,
             ItemReferenceID = "itemReferenceID",
             Tag = "tag",
         };
 
-        BatchFilesInput copied = new(model);
+        Workflows::BatchFilesInput copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class MemoryTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new Workflows::Memory { Read = ["string"], Write = "write" };
+
+        List<string> expectedRead = ["string"];
+        string expectedWrite = "write";
+
+        Assert.NotNull(model.Read);
+        Assert.Equal(expectedRead.Count, model.Read.Count);
+        for (int i = 0; i < expectedRead.Count; i++)
+        {
+            Assert.Equal(expectedRead[i], model.Read[i]);
+        }
+        Assert.Equal(expectedWrite, model.Write);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new Workflows::Memory { Read = ["string"], Write = "write" };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Workflows::Memory>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new Workflows::Memory { Read = ["string"], Write = "write" };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Workflows::Memory>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        List<string> expectedRead = ["string"];
+        string expectedWrite = "write";
+
+        Assert.NotNull(deserialized.Read);
+        Assert.Equal(expectedRead.Count, deserialized.Read.Count);
+        for (int i = 0; i < expectedRead.Count; i++)
+        {
+            Assert.Equal(expectedRead[i], deserialized.Read[i]);
+        }
+        Assert.Equal(expectedWrite, deserialized.Write);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new Workflows::Memory { Read = ["string"], Write = "write" };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Workflows::Memory { };
+
+        Assert.Null(model.Read);
+        Assert.False(model.RawData.ContainsKey("read"));
+        Assert.Null(model.Write);
+        Assert.False(model.RawData.ContainsKey("write"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new Workflows::Memory { };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new Workflows::Memory
+        {
+            // Null should be interpreted as omitted for these properties
+            Read = null,
+            Write = null,
+        };
+
+        Assert.Null(model.Read);
+        Assert.False(model.RawData.ContainsKey("read"));
+        Assert.Null(model.Write);
+        Assert.False(model.RawData.ContainsKey("write"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Workflows::Memory
+        {
+            // Null should be interpreted as omitted for these properties
+            Read = null,
+            Write = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new Workflows::Memory { Read = ["string"], Write = "write" };
+
+        Workflows::Memory copied = new(model);
 
         Assert.Equal(model, copied);
     }

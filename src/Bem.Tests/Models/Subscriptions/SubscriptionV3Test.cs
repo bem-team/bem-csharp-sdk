@@ -303,6 +303,7 @@ public class SubscriptionV3TypeTest : TestBase
     [InlineData(SubscriptionV3Type.PayloadShaping)]
     [InlineData(SubscriptionV3Type.Enrich)]
     [InlineData(SubscriptionV3Type.CollectionProcessing)]
+    [InlineData(SubscriptionV3Type.WriteMemory)]
     public void Validation_Works(SubscriptionV3Type rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -334,6 +335,7 @@ public class SubscriptionV3TypeTest : TestBase
     [InlineData(SubscriptionV3Type.PayloadShaping)]
     [InlineData(SubscriptionV3Type.Enrich)]
     [InlineData(SubscriptionV3Type.CollectionProcessing)]
+    [InlineData(SubscriptionV3Type.WriteMemory)]
     public void SerializationRoundtrip_Works(SubscriptionV3Type rawValue)
     {
         // force implicit conversion because Theory can't do that for us

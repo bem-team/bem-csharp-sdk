@@ -175,6 +175,31 @@ public record class WorkflowCallParams : ParamsBase
     }
 
     /// <summary>
+    /// Structured Memory input: the selectors the workflow's Read Memory node reads
+    /// (`read`) and the entry its Write Memory node saves (`write`). Required when
+    /// the workflow has either node, and refused when it has neither.
+    /// </summary>
+    public global::Bem.Models.Workflows.Memory? Memory
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<global::Bem.Models.Workflows.Memory>(
+                "memory"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawBodyData.Set("memory", value);
+        }
+    }
+
+    /// <summary>
     /// Arbitrary JSON object attached to this call. Stored on the call record and
     /// injected into `transformedContent` under the reserved `_metadata` key (alongside
     /// `referenceID`). Must be a JSON object. Maximum size: 4 KB.
@@ -625,4 +650,109 @@ class BatchFilesInputFromRaw : IFromRawJson<BatchFilesInput>
     /// <inheritdoc/>
     public BatchFilesInput FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         BatchFilesInput.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// Structured Memory input: the selectors the workflow's Read Memory node reads (`read`)
+/// and the entry its Write Memory node saves (`write`). Required when the workflow
+/// has either node, and refused when it has neither.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<global::Bem.Models.Workflows.Memory, MemoryFromRaw>))]
+public sealed record class Memory : JsonModel
+{
+    /// <summary>
+    /// 1 to 10 selectors. Together they must resolve to at most 20 entries, or the
+    /// call returns `400` with `MEMORY_READ_LIMIT_EXCEEDED`. Every bucket and kind
+    /// they name must exist.
+    ///
+    /// <para>A call with a Read Memory node refuses video and `xlsx` input. When
+    /// a selected entry holds a file, the call input must be one PDF or one image.</para>
+    /// </summary>
+    public IReadOnlyList<string>? Read
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("read");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<string>?>(
+                "read",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// The one entry the call's Write Memory node saves. The bucket must exist when
+    /// the call is made. The save fails if a live entry of the function's kind already
+    /// has the key in the bucket.
+    /// </summary>
+    public string? Write
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("write");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("write", value);
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.Read;
+        _ = this.Write;
+    }
+
+    public Memory() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public Memory(global::Bem.Models.Workflows.Memory memory)
+        : base(memory) { }
+#pragma warning restore CS8618
+
+    public Memory(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    Memory(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="MemoryFromRaw.FromRawUnchecked"/>
+    public static global::Bem.Models.Workflows.Memory FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class MemoryFromRaw : IFromRawJson<global::Bem.Models.Workflows.Memory>
+{
+    /// <inheritdoc/>
+    public global::Bem.Models.Workflows.Memory FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => global::Bem.Models.Workflows.Memory.FromRawUnchecked(rawData);
 }

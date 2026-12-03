@@ -4,6 +4,7 @@ using Bem.Models.Collections.Items;
 using Bem.Models.Connectors;
 using Bem.Models.Fs;
 using Bem.Models.Functions;
+using Bem.Models.StructuredMemory;
 using Bem.Models.Subscriptions;
 using Calls = Bem.Models.Calls;
 using Entities = Bem.Models.Entities;
@@ -86,6 +87,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Outputs::DeliveryStatus>(),
             new ApiEnumConverter<string, Outputs::SendEventType>(),
             new ApiEnumConverter<string, Outputs::RenderEventType>(),
+            new ApiEnumConverter<string, Outputs::WriteMemoryEventType>(),
             new ApiEnumConverter<string, Outputs::InputType>(),
             new ApiEnumConverter<string, Outputs::SortOrder>(),
             new ApiEnumConverter<string, Workflows::Operation>(),
@@ -108,6 +110,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Webhooks::PayloadShapingWebhookEventEventType>(),
             new ApiEnumConverter<string, Webhooks::DeliveryStatus>(),
             new ApiEnumConverter<string, Webhooks::SendWebhookEventEventType>(),
+            new ApiEnumConverter<string, Webhooks::WriteMemoryWebhookEventEventType>(),
             new ApiEnumConverter<string, Webhooks::Status>(),
             new ApiEnumConverter<string, Webhooks::EvaluationWebhookEventEventType>(),
             new ApiEnumConverter<string, Webhooks::Operation>(),
@@ -134,6 +137,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Entities::EntityBulkValidateParamsStatus>(),
             new ApiEnumConverter<string, Entities::Direction>(),
             new ApiEnumConverter<string, Synonyms::Source>(),
+            new ApiEnumConverter<string, MemoryEntryFileType>(),
         },
     };
 

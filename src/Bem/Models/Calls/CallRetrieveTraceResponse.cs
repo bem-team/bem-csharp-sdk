@@ -157,6 +157,28 @@ public sealed record class Trace : JsonModel
         }
     }
 
+    /// <summary>
+    /// What the call read from Structured Memory. Present only for a call of a workflow
+    /// with a Read Memory node.
+    /// </summary>
+    public CallReadCapture? ReadCapture
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<CallReadCapture>("readCapture");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("readCapture", value);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -165,6 +187,7 @@ public sealed record class Trace : JsonModel
         {
             item.Validate();
         }
+        this.ReadCapture?.Validate();
     }
 
     public Trace() { }

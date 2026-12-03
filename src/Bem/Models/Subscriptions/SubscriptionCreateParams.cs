@@ -40,7 +40,8 @@ public record class SubscriptionCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Type of subscription.
+    /// Type of subscription. A `write_memory` subscription must target a Write Memory
+    /// function, and it receives that function's `write_memory` events.
     /// </summary>
     public required ApiEnum<string, global::Bem.Models.Subscriptions.Type> Type
     {
@@ -355,7 +356,8 @@ public record class SubscriptionCreateParams : ParamsBase
 }
 
 /// <summary>
-/// Type of subscription.
+/// Type of subscription. A `write_memory` subscription must target a Write Memory
+/// function, and it receives that function's `write_memory` events.
 /// </summary>
 [JsonConverter(typeof(TypeConverter))]
 public enum Type
@@ -371,6 +373,7 @@ public enum Type
     PayloadShaping,
     Enrich,
     CollectionProcessing,
+    WriteMemory,
 }
 
 sealed class TypeConverter : JsonConverter<global::Bem.Models.Subscriptions.Type>
@@ -394,6 +397,7 @@ sealed class TypeConverter : JsonConverter<global::Bem.Models.Subscriptions.Type
             "payload_shaping" => global::Bem.Models.Subscriptions.Type.PayloadShaping,
             "enrich" => global::Bem.Models.Subscriptions.Type.Enrich,
             "collection_processing" => global::Bem.Models.Subscriptions.Type.CollectionProcessing,
+            "write_memory" => global::Bem.Models.Subscriptions.Type.WriteMemory,
             _ => (global::Bem.Models.Subscriptions.Type)(-1),
         };
     }
@@ -420,6 +424,7 @@ sealed class TypeConverter : JsonConverter<global::Bem.Models.Subscriptions.Type
                 global::Bem.Models.Subscriptions.Type.Enrich => "enrich",
                 global::Bem.Models.Subscriptions.Type.CollectionProcessing =>
                     "collection_processing",
+                global::Bem.Models.Subscriptions.Type.WriteMemory => "write_memory",
                 _ => throw new BemInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

@@ -4,6 +4,7 @@ using System.Text.Json;
 using Bem.Core;
 using Bem.Exceptions;
 using Bem.Models.Outputs;
+using Bem.Models.StructuredMemory;
 using Errors = Bem.Models.Errors;
 using Functions = Bem.Models.Functions;
 
@@ -672,6 +673,52 @@ public class EventTest : TestBase
             CallID = "callID",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EventType = RenderEventType.Render,
+            FunctionCallID = "functionCallID",
+            FunctionCallTryNumber = 0,
+            FunctionVersionNum = 0,
+            InboundEmail = new()
+            {
+                From = "from",
+                Subject = "subject",
+                To = "to",
+                DeliveredTo = "deliveredTo",
+            },
+            Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            WorkflowID = "workflowID",
+            WorkflowName = "workflowName",
+            WorkflowVersionNum = 0,
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void WriteMemoryValidationWorks()
+    {
+        Event value = new WriteMemory()
+        {
+            Entry = new()
+            {
+                ID = "id",
+                Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                BucketKey = "bucketKey",
+                Key = "key",
+                KindName = "kindName",
+                KindVersionNum = 0,
+                File = new()
+                {
+                    InputType = MemoryEntryFileType.Pdf,
+                    DownloadUrl = "https://example.com",
+                    Name = "name",
+                },
+                ProducingCallID = "producingCallID",
+            },
+            EventID = "eventID",
+            FunctionID = "functionID",
+            FunctionName = "functionName",
+            ReferenceID = "referenceID",
+            CallID = "callID",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EventType = WriteMemoryEventType.WriteMemory,
             FunctionCallID = "functionCallID",
             FunctionCallTryNumber = 0,
             FunctionVersionNum = 0,
@@ -1396,6 +1443,55 @@ public class EventTest : TestBase
             CallID = "callID",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EventType = RenderEventType.Render,
+            FunctionCallID = "functionCallID",
+            FunctionCallTryNumber = 0,
+            FunctionVersionNum = 0,
+            InboundEmail = new()
+            {
+                From = "from",
+                Subject = "subject",
+                To = "to",
+                DeliveredTo = "deliveredTo",
+            },
+            Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            WorkflowID = "workflowID",
+            WorkflowName = "workflowName",
+            WorkflowVersionNum = 0,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Event>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void WriteMemorySerializationRoundtripWorks()
+    {
+        Event value = new WriteMemory()
+        {
+            Entry = new()
+            {
+                ID = "id",
+                Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                BucketKey = "bucketKey",
+                Key = "key",
+                KindName = "kindName",
+                KindVersionNum = 0,
+                File = new()
+                {
+                    InputType = MemoryEntryFileType.Pdf,
+                    DownloadUrl = "https://example.com",
+                    Name = "name",
+                },
+                ProducingCallID = "producingCallID",
+            },
+            EventID = "eventID",
+            FunctionID = "functionID",
+            FunctionName = "functionName",
+            ReferenceID = "referenceID",
+            CallID = "callID",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EventType = WriteMemoryEventType.WriteMemory,
             FunctionCallID = "functionCallID",
             FunctionCallTryNumber = 0,
             FunctionVersionNum = 0,
@@ -16580,6 +16676,716 @@ public class RenderMetadataTest : TestBase
         var model = new RenderMetadata { DurationFunctionToEventSeconds = 0 };
 
         RenderMetadata copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class WriteMemoryTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new WriteMemory
+        {
+            Entry = new()
+            {
+                ID = "id",
+                Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                BucketKey = "bucketKey",
+                Key = "key",
+                KindName = "kindName",
+                KindVersionNum = 0,
+                File = new()
+                {
+                    InputType = MemoryEntryFileType.Pdf,
+                    DownloadUrl = "https://example.com",
+                    Name = "name",
+                },
+                ProducingCallID = "producingCallID",
+            },
+            EventID = "eventID",
+            FunctionID = "functionID",
+            FunctionName = "functionName",
+            ReferenceID = "referenceID",
+            CallID = "callID",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EventType = WriteMemoryEventType.WriteMemory,
+            FunctionCallID = "functionCallID",
+            FunctionCallTryNumber = 0,
+            FunctionVersionNum = 0,
+            InboundEmail = new()
+            {
+                From = "from",
+                Subject = "subject",
+                To = "to",
+                DeliveredTo = "deliveredTo",
+            },
+            Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            WorkflowID = "workflowID",
+            WorkflowName = "workflowName",
+            WorkflowVersionNum = 0,
+        };
+
+        MemoryEntrySnapshot expectedEntry = new()
+        {
+            ID = "id",
+            Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+            BucketKey = "bucketKey",
+            Key = "key",
+            KindName = "kindName",
+            KindVersionNum = 0,
+            File = new()
+            {
+                InputType = MemoryEntryFileType.Pdf,
+                DownloadUrl = "https://example.com",
+                Name = "name",
+            },
+            ProducingCallID = "producingCallID",
+        };
+        string expectedEventID = "eventID";
+        string expectedFunctionID = "functionID";
+        string expectedFunctionName = "functionName";
+        string expectedReferenceID = "referenceID";
+        string expectedCallID = "callID";
+        DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, WriteMemoryEventType> expectedEventType = WriteMemoryEventType.WriteMemory;
+        string expectedFunctionCallID = "functionCallID";
+        long expectedFunctionCallTryNumber = 0;
+        long expectedFunctionVersionNum = 0;
+        Errors::InboundEmailEvent expectedInboundEmail = new()
+        {
+            From = "from",
+            Subject = "subject",
+            To = "to",
+            DeliveredTo = "deliveredTo",
+        };
+        WriteMemoryMetadata expectedMetadata = new() { DurationFunctionToEventSeconds = 0 };
+        string expectedWorkflowID = "workflowID";
+        string expectedWorkflowName = "workflowName";
+        long expectedWorkflowVersionNum = 0;
+
+        Assert.Equal(expectedEntry, model.Entry);
+        Assert.Equal(expectedEventID, model.EventID);
+        Assert.Equal(expectedFunctionID, model.FunctionID);
+        Assert.Equal(expectedFunctionName, model.FunctionName);
+        Assert.Equal(expectedReferenceID, model.ReferenceID);
+        Assert.Equal(expectedCallID, model.CallID);
+        Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedEventType, model.EventType);
+        Assert.Equal(expectedFunctionCallID, model.FunctionCallID);
+        Assert.Equal(expectedFunctionCallTryNumber, model.FunctionCallTryNumber);
+        Assert.Equal(expectedFunctionVersionNum, model.FunctionVersionNum);
+        Assert.Equal(expectedInboundEmail, model.InboundEmail);
+        Assert.Equal(expectedMetadata, model.Metadata);
+        Assert.Equal(expectedWorkflowID, model.WorkflowID);
+        Assert.Equal(expectedWorkflowName, model.WorkflowName);
+        Assert.Equal(expectedWorkflowVersionNum, model.WorkflowVersionNum);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new WriteMemory
+        {
+            Entry = new()
+            {
+                ID = "id",
+                Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                BucketKey = "bucketKey",
+                Key = "key",
+                KindName = "kindName",
+                KindVersionNum = 0,
+                File = new()
+                {
+                    InputType = MemoryEntryFileType.Pdf,
+                    DownloadUrl = "https://example.com",
+                    Name = "name",
+                },
+                ProducingCallID = "producingCallID",
+            },
+            EventID = "eventID",
+            FunctionID = "functionID",
+            FunctionName = "functionName",
+            ReferenceID = "referenceID",
+            CallID = "callID",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EventType = WriteMemoryEventType.WriteMemory,
+            FunctionCallID = "functionCallID",
+            FunctionCallTryNumber = 0,
+            FunctionVersionNum = 0,
+            InboundEmail = new()
+            {
+                From = "from",
+                Subject = "subject",
+                To = "to",
+                DeliveredTo = "deliveredTo",
+            },
+            Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            WorkflowID = "workflowID",
+            WorkflowName = "workflowName",
+            WorkflowVersionNum = 0,
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<WriteMemory>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new WriteMemory
+        {
+            Entry = new()
+            {
+                ID = "id",
+                Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                BucketKey = "bucketKey",
+                Key = "key",
+                KindName = "kindName",
+                KindVersionNum = 0,
+                File = new()
+                {
+                    InputType = MemoryEntryFileType.Pdf,
+                    DownloadUrl = "https://example.com",
+                    Name = "name",
+                },
+                ProducingCallID = "producingCallID",
+            },
+            EventID = "eventID",
+            FunctionID = "functionID",
+            FunctionName = "functionName",
+            ReferenceID = "referenceID",
+            CallID = "callID",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EventType = WriteMemoryEventType.WriteMemory,
+            FunctionCallID = "functionCallID",
+            FunctionCallTryNumber = 0,
+            FunctionVersionNum = 0,
+            InboundEmail = new()
+            {
+                From = "from",
+                Subject = "subject",
+                To = "to",
+                DeliveredTo = "deliveredTo",
+            },
+            Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            WorkflowID = "workflowID",
+            WorkflowName = "workflowName",
+            WorkflowVersionNum = 0,
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<WriteMemory>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        MemoryEntrySnapshot expectedEntry = new()
+        {
+            ID = "id",
+            Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+            BucketKey = "bucketKey",
+            Key = "key",
+            KindName = "kindName",
+            KindVersionNum = 0,
+            File = new()
+            {
+                InputType = MemoryEntryFileType.Pdf,
+                DownloadUrl = "https://example.com",
+                Name = "name",
+            },
+            ProducingCallID = "producingCallID",
+        };
+        string expectedEventID = "eventID";
+        string expectedFunctionID = "functionID";
+        string expectedFunctionName = "functionName";
+        string expectedReferenceID = "referenceID";
+        string expectedCallID = "callID";
+        DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, WriteMemoryEventType> expectedEventType = WriteMemoryEventType.WriteMemory;
+        string expectedFunctionCallID = "functionCallID";
+        long expectedFunctionCallTryNumber = 0;
+        long expectedFunctionVersionNum = 0;
+        Errors::InboundEmailEvent expectedInboundEmail = new()
+        {
+            From = "from",
+            Subject = "subject",
+            To = "to",
+            DeliveredTo = "deliveredTo",
+        };
+        WriteMemoryMetadata expectedMetadata = new() { DurationFunctionToEventSeconds = 0 };
+        string expectedWorkflowID = "workflowID";
+        string expectedWorkflowName = "workflowName";
+        long expectedWorkflowVersionNum = 0;
+
+        Assert.Equal(expectedEntry, deserialized.Entry);
+        Assert.Equal(expectedEventID, deserialized.EventID);
+        Assert.Equal(expectedFunctionID, deserialized.FunctionID);
+        Assert.Equal(expectedFunctionName, deserialized.FunctionName);
+        Assert.Equal(expectedReferenceID, deserialized.ReferenceID);
+        Assert.Equal(expectedCallID, deserialized.CallID);
+        Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedEventType, deserialized.EventType);
+        Assert.Equal(expectedFunctionCallID, deserialized.FunctionCallID);
+        Assert.Equal(expectedFunctionCallTryNumber, deserialized.FunctionCallTryNumber);
+        Assert.Equal(expectedFunctionVersionNum, deserialized.FunctionVersionNum);
+        Assert.Equal(expectedInboundEmail, deserialized.InboundEmail);
+        Assert.Equal(expectedMetadata, deserialized.Metadata);
+        Assert.Equal(expectedWorkflowID, deserialized.WorkflowID);
+        Assert.Equal(expectedWorkflowName, deserialized.WorkflowName);
+        Assert.Equal(expectedWorkflowVersionNum, deserialized.WorkflowVersionNum);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new WriteMemory
+        {
+            Entry = new()
+            {
+                ID = "id",
+                Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                BucketKey = "bucketKey",
+                Key = "key",
+                KindName = "kindName",
+                KindVersionNum = 0,
+                File = new()
+                {
+                    InputType = MemoryEntryFileType.Pdf,
+                    DownloadUrl = "https://example.com",
+                    Name = "name",
+                },
+                ProducingCallID = "producingCallID",
+            },
+            EventID = "eventID",
+            FunctionID = "functionID",
+            FunctionName = "functionName",
+            ReferenceID = "referenceID",
+            CallID = "callID",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EventType = WriteMemoryEventType.WriteMemory,
+            FunctionCallID = "functionCallID",
+            FunctionCallTryNumber = 0,
+            FunctionVersionNum = 0,
+            InboundEmail = new()
+            {
+                From = "from",
+                Subject = "subject",
+                To = "to",
+                DeliveredTo = "deliveredTo",
+            },
+            Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            WorkflowID = "workflowID",
+            WorkflowName = "workflowName",
+            WorkflowVersionNum = 0,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new WriteMemory
+        {
+            Entry = new()
+            {
+                ID = "id",
+                Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                BucketKey = "bucketKey",
+                Key = "key",
+                KindName = "kindName",
+                KindVersionNum = 0,
+                File = new()
+                {
+                    InputType = MemoryEntryFileType.Pdf,
+                    DownloadUrl = "https://example.com",
+                    Name = "name",
+                },
+                ProducingCallID = "producingCallID",
+            },
+            EventID = "eventID",
+            FunctionID = "functionID",
+            FunctionName = "functionName",
+            ReferenceID = "referenceID",
+        };
+
+        Assert.Null(model.CallID);
+        Assert.False(model.RawData.ContainsKey("callID"));
+        Assert.Null(model.CreatedAt);
+        Assert.False(model.RawData.ContainsKey("createdAt"));
+        Assert.Null(model.EventType);
+        Assert.False(model.RawData.ContainsKey("eventType"));
+        Assert.Null(model.FunctionCallID);
+        Assert.False(model.RawData.ContainsKey("functionCallID"));
+        Assert.Null(model.FunctionCallTryNumber);
+        Assert.False(model.RawData.ContainsKey("functionCallTryNumber"));
+        Assert.Null(model.FunctionVersionNum);
+        Assert.False(model.RawData.ContainsKey("functionVersionNum"));
+        Assert.Null(model.InboundEmail);
+        Assert.False(model.RawData.ContainsKey("inboundEmail"));
+        Assert.Null(model.Metadata);
+        Assert.False(model.RawData.ContainsKey("metadata"));
+        Assert.Null(model.WorkflowID);
+        Assert.False(model.RawData.ContainsKey("workflowID"));
+        Assert.Null(model.WorkflowName);
+        Assert.False(model.RawData.ContainsKey("workflowName"));
+        Assert.Null(model.WorkflowVersionNum);
+        Assert.False(model.RawData.ContainsKey("workflowVersionNum"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new WriteMemory
+        {
+            Entry = new()
+            {
+                ID = "id",
+                Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                BucketKey = "bucketKey",
+                Key = "key",
+                KindName = "kindName",
+                KindVersionNum = 0,
+                File = new()
+                {
+                    InputType = MemoryEntryFileType.Pdf,
+                    DownloadUrl = "https://example.com",
+                    Name = "name",
+                },
+                ProducingCallID = "producingCallID",
+            },
+            EventID = "eventID",
+            FunctionID = "functionID",
+            FunctionName = "functionName",
+            ReferenceID = "referenceID",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new WriteMemory
+        {
+            Entry = new()
+            {
+                ID = "id",
+                Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                BucketKey = "bucketKey",
+                Key = "key",
+                KindName = "kindName",
+                KindVersionNum = 0,
+                File = new()
+                {
+                    InputType = MemoryEntryFileType.Pdf,
+                    DownloadUrl = "https://example.com",
+                    Name = "name",
+                },
+                ProducingCallID = "producingCallID",
+            },
+            EventID = "eventID",
+            FunctionID = "functionID",
+            FunctionName = "functionName",
+            ReferenceID = "referenceID",
+
+            // Null should be interpreted as omitted for these properties
+            CallID = null,
+            CreatedAt = null,
+            EventType = null,
+            FunctionCallID = null,
+            FunctionCallTryNumber = null,
+            FunctionVersionNum = null,
+            InboundEmail = null,
+            Metadata = null,
+            WorkflowID = null,
+            WorkflowName = null,
+            WorkflowVersionNum = null,
+        };
+
+        Assert.Null(model.CallID);
+        Assert.False(model.RawData.ContainsKey("callID"));
+        Assert.Null(model.CreatedAt);
+        Assert.False(model.RawData.ContainsKey("createdAt"));
+        Assert.Null(model.EventType);
+        Assert.False(model.RawData.ContainsKey("eventType"));
+        Assert.Null(model.FunctionCallID);
+        Assert.False(model.RawData.ContainsKey("functionCallID"));
+        Assert.Null(model.FunctionCallTryNumber);
+        Assert.False(model.RawData.ContainsKey("functionCallTryNumber"));
+        Assert.Null(model.FunctionVersionNum);
+        Assert.False(model.RawData.ContainsKey("functionVersionNum"));
+        Assert.Null(model.InboundEmail);
+        Assert.False(model.RawData.ContainsKey("inboundEmail"));
+        Assert.Null(model.Metadata);
+        Assert.False(model.RawData.ContainsKey("metadata"));
+        Assert.Null(model.WorkflowID);
+        Assert.False(model.RawData.ContainsKey("workflowID"));
+        Assert.Null(model.WorkflowName);
+        Assert.False(model.RawData.ContainsKey("workflowName"));
+        Assert.Null(model.WorkflowVersionNum);
+        Assert.False(model.RawData.ContainsKey("workflowVersionNum"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new WriteMemory
+        {
+            Entry = new()
+            {
+                ID = "id",
+                Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                BucketKey = "bucketKey",
+                Key = "key",
+                KindName = "kindName",
+                KindVersionNum = 0,
+                File = new()
+                {
+                    InputType = MemoryEntryFileType.Pdf,
+                    DownloadUrl = "https://example.com",
+                    Name = "name",
+                },
+                ProducingCallID = "producingCallID",
+            },
+            EventID = "eventID",
+            FunctionID = "functionID",
+            FunctionName = "functionName",
+            ReferenceID = "referenceID",
+
+            // Null should be interpreted as omitted for these properties
+            CallID = null,
+            CreatedAt = null,
+            EventType = null,
+            FunctionCallID = null,
+            FunctionCallTryNumber = null,
+            FunctionVersionNum = null,
+            InboundEmail = null,
+            Metadata = null,
+            WorkflowID = null,
+            WorkflowName = null,
+            WorkflowVersionNum = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new WriteMemory
+        {
+            Entry = new()
+            {
+                ID = "id",
+                Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                BucketKey = "bucketKey",
+                Key = "key",
+                KindName = "kindName",
+                KindVersionNum = 0,
+                File = new()
+                {
+                    InputType = MemoryEntryFileType.Pdf,
+                    DownloadUrl = "https://example.com",
+                    Name = "name",
+                },
+                ProducingCallID = "producingCallID",
+            },
+            EventID = "eventID",
+            FunctionID = "functionID",
+            FunctionName = "functionName",
+            ReferenceID = "referenceID",
+            CallID = "callID",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EventType = WriteMemoryEventType.WriteMemory,
+            FunctionCallID = "functionCallID",
+            FunctionCallTryNumber = 0,
+            FunctionVersionNum = 0,
+            InboundEmail = new()
+            {
+                From = "from",
+                Subject = "subject",
+                To = "to",
+                DeliveredTo = "deliveredTo",
+            },
+            Metadata = new() { DurationFunctionToEventSeconds = 0 },
+            WorkflowID = "workflowID",
+            WorkflowName = "workflowName",
+            WorkflowVersionNum = 0,
+        };
+
+        WriteMemory copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class WriteMemoryEventTypeTest : TestBase
+{
+    [Theory]
+    [InlineData(WriteMemoryEventType.WriteMemory)]
+    public void Validation_Works(WriteMemoryEventType rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, WriteMemoryEventType> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, WriteMemoryEventType>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(value);
+        Assert.Throws<BemInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(WriteMemoryEventType.WriteMemory)]
+    public void SerializationRoundtrip_Works(WriteMemoryEventType rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, WriteMemoryEventType> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, WriteMemoryEventType>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, WriteMemoryEventType>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, WriteMemoryEventType>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class WriteMemoryMetadataTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new WriteMemoryMetadata { DurationFunctionToEventSeconds = 0 };
+
+        double expectedDurationFunctionToEventSeconds = 0;
+
+        Assert.Equal(expectedDurationFunctionToEventSeconds, model.DurationFunctionToEventSeconds);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new WriteMemoryMetadata { DurationFunctionToEventSeconds = 0 };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<WriteMemoryMetadata>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new WriteMemoryMetadata { DurationFunctionToEventSeconds = 0 };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<WriteMemoryMetadata>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        double expectedDurationFunctionToEventSeconds = 0;
+
+        Assert.Equal(
+            expectedDurationFunctionToEventSeconds,
+            deserialized.DurationFunctionToEventSeconds
+        );
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new WriteMemoryMetadata { DurationFunctionToEventSeconds = 0 };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new WriteMemoryMetadata { };
+
+        Assert.Null(model.DurationFunctionToEventSeconds);
+        Assert.False(model.RawData.ContainsKey("durationFunctionToEventSeconds"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new WriteMemoryMetadata { };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new WriteMemoryMetadata
+        {
+            // Null should be interpreted as omitted for these properties
+            DurationFunctionToEventSeconds = null,
+        };
+
+        Assert.Null(model.DurationFunctionToEventSeconds);
+        Assert.False(model.RawData.ContainsKey("durationFunctionToEventSeconds"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new WriteMemoryMetadata
+        {
+            // Null should be interpreted as omitted for these properties
+            DurationFunctionToEventSeconds = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new WriteMemoryMetadata { DurationFunctionToEventSeconds = 0 };
+
+        WriteMemoryMetadata copied = new(model);
 
         Assert.Equal(model, copied);
     }

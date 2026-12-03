@@ -186,6 +186,12 @@ public sealed class BemClient : IBemClient
         get { return _knowledgeGraph.Value; }
     }
 
+    readonly Lazy<IStructuredMemoryService> _structuredMemory;
+    public IStructuredMemoryService StructuredMemory
+    {
+        get { return _structuredMemory.Value; }
+    }
+
     public void Dispose() => this.HttpClient.Dispose();
 
     public BemClient()
@@ -212,6 +218,7 @@ public sealed class BemClient : IBemClient
         _entities = new(() => new EntityService(this));
         _entityTypes = new(() => new EntityTypeService(this));
         _knowledgeGraph = new(() => new KnowledgeGraphService(this));
+        _structuredMemory = new(() => new StructuredMemoryService(this));
     }
 
     public BemClient(ClientOptions options)
@@ -399,6 +406,12 @@ public sealed class BemClientWithRawResponse : IBemClientWithRawResponse
     public IKnowledgeGraphServiceWithRawResponse KnowledgeGraph
     {
         get { return _knowledgeGraph.Value; }
+    }
+
+    readonly Lazy<IStructuredMemoryServiceWithRawResponse> _structuredMemory;
+    public IStructuredMemoryServiceWithRawResponse StructuredMemory
+    {
+        get { return _structuredMemory.Value; }
     }
 
     /// <inheritdoc/>
@@ -618,6 +631,7 @@ public sealed class BemClientWithRawResponse : IBemClientWithRawResponse
         _entities = new(() => new EntityServiceWithRawResponse(this));
         _entityTypes = new(() => new EntityTypeServiceWithRawResponse(this));
         _knowledgeGraph = new(() => new KnowledgeGraphServiceWithRawResponse(this));
+        _structuredMemory = new(() => new StructuredMemoryServiceWithRawResponse(this));
     }
 
     public BemClientWithRawResponse(ClientOptions options)

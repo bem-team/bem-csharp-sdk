@@ -91,6 +91,8 @@ public interface IBemClient : IDisposable
     IEntityTypeService EntityTypes { get; }
 
     IKnowledgeGraphService KnowledgeGraph { get; }
+
+    IStructuredMemoryService StructuredMemory { get; }
 }
 
 /// <summary>
@@ -162,6 +164,8 @@ public interface IBemClientWithRawResponse : IDisposable
     IEntityTypeServiceWithRawResponse EntityTypes { get; }
 
     IKnowledgeGraphServiceWithRawResponse KnowledgeGraph { get; }
+
+    IStructuredMemoryServiceWithRawResponse StructuredMemory { get; }
 
     /// <summary>
     /// Sends a request to the Bem REST API.

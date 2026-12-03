@@ -30,8 +30,9 @@ namespace Bem.Services;
 /// | | `join` | [Join event](/api/v3/webhooks/events/join) | `JoinEvent` | | `enrich`
 /// | [Enrich event](/api/v3/webhooks/events/enrich) | `EnrichEvent` | | `payload_shaping`
 /// | [Payload shaping event](/api/v3/webhooks/events/payload-shaping) | `PayloadShapingEvent`
-/// | | `send` | [Send event](/api/v3/webhooks/events/send) | `SendEvent` | | `evaluation`
-/// | [Evaluation event](/api/v3/webhooks/events/evaluation) | `EvaluationEvent`
+/// | | `send` | [Send event](/api/v3/webhooks/events/send) | `SendEvent` | | `write_memory`
+/// | [Write memory event](/api/v3/webhooks/events/write-memory) | `WriteMemoryEvent`
+/// | | `evaluation` | [Evaluation event](/api/v3/webhooks/events/evaluation) | `EvaluationEvent`
 /// | | `collection_processing` | [Collection processing event](/api/v3/webhooks/events/collection-processing)
 /// | `collectionProcessingEvent` | | `error` | [Error event](/api/v3/webhooks/events/error)
 /// | `ErrorEvent` |</para>

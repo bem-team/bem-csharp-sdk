@@ -5,6 +5,7 @@ using Bem.Core;
 using Bem.Exceptions;
 using Bem.Models.Calls;
 using Bem.Models.Functions;
+using Bem.Models.StructuredMemory;
 
 namespace Bem.Tests.Models.Calls;
 
@@ -54,6 +55,29 @@ public class CallRetrieveTraceResponseTest : TestBase
                         WorkflowNodeName = "workflowNodeName",
                     },
                 ],
+                ReadCapture = new()
+                {
+                    Entries =
+                    [
+                        new()
+                        {
+                            ID = "id",
+                            Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            BucketKey = "bucketKey",
+                            Key = "key",
+                            KindName = "kindName",
+                            KindVersionNum = 0,
+                            File = new()
+                            {
+                                InputType = MemoryEntryFileType.Pdf,
+                                DownloadUrl = "https://example.com",
+                                Name = "name",
+                            },
+                            ProducingCallID = "producingCallID",
+                        },
+                    ],
+                    Selectors = ["string"],
+                },
             },
         };
 
@@ -96,6 +120,29 @@ public class CallRetrieveTraceResponseTest : TestBase
                     WorkflowNodeName = "workflowNodeName",
                 },
             ],
+            ReadCapture = new()
+            {
+                Entries =
+                [
+                    new()
+                    {
+                        ID = "id",
+                        Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        BucketKey = "bucketKey",
+                        Key = "key",
+                        KindName = "kindName",
+                        KindVersionNum = 0,
+                        File = new()
+                        {
+                            InputType = MemoryEntryFileType.Pdf,
+                            DownloadUrl = "https://example.com",
+                            Name = "name",
+                        },
+                        ProducingCallID = "producingCallID",
+                    },
+                ],
+                Selectors = ["string"],
+            },
         };
 
         Assert.Equal(expectedError, model.Error);
@@ -146,6 +193,29 @@ public class CallRetrieveTraceResponseTest : TestBase
                         WorkflowNodeName = "workflowNodeName",
                     },
                 ],
+                ReadCapture = new()
+                {
+                    Entries =
+                    [
+                        new()
+                        {
+                            ID = "id",
+                            Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            BucketKey = "bucketKey",
+                            Key = "key",
+                            KindName = "kindName",
+                            KindVersionNum = 0,
+                            File = new()
+                            {
+                                InputType = MemoryEntryFileType.Pdf,
+                                DownloadUrl = "https://example.com",
+                                Name = "name",
+                            },
+                            ProducingCallID = "producingCallID",
+                        },
+                    ],
+                    Selectors = ["string"],
+                },
             },
         };
 
@@ -202,6 +272,29 @@ public class CallRetrieveTraceResponseTest : TestBase
                         WorkflowNodeName = "workflowNodeName",
                     },
                 ],
+                ReadCapture = new()
+                {
+                    Entries =
+                    [
+                        new()
+                        {
+                            ID = "id",
+                            Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            BucketKey = "bucketKey",
+                            Key = "key",
+                            KindName = "kindName",
+                            KindVersionNum = 0,
+                            File = new()
+                            {
+                                InputType = MemoryEntryFileType.Pdf,
+                                DownloadUrl = "https://example.com",
+                                Name = "name",
+                            },
+                            ProducingCallID = "producingCallID",
+                        },
+                    ],
+                    Selectors = ["string"],
+                },
             },
         };
 
@@ -251,6 +344,29 @@ public class CallRetrieveTraceResponseTest : TestBase
                     WorkflowNodeName = "workflowNodeName",
                 },
             ],
+            ReadCapture = new()
+            {
+                Entries =
+                [
+                    new()
+                    {
+                        ID = "id",
+                        Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        BucketKey = "bucketKey",
+                        Key = "key",
+                        KindName = "kindName",
+                        KindVersionNum = 0,
+                        File = new()
+                        {
+                            InputType = MemoryEntryFileType.Pdf,
+                            DownloadUrl = "https://example.com",
+                            Name = "name",
+                        },
+                        ProducingCallID = "producingCallID",
+                    },
+                ],
+                Selectors = ["string"],
+            },
         };
 
         Assert.Equal(expectedError, deserialized.Error);
@@ -301,6 +417,29 @@ public class CallRetrieveTraceResponseTest : TestBase
                         WorkflowNodeName = "workflowNodeName",
                     },
                 ],
+                ReadCapture = new()
+                {
+                    Entries =
+                    [
+                        new()
+                        {
+                            ID = "id",
+                            Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            BucketKey = "bucketKey",
+                            Key = "key",
+                            KindName = "kindName",
+                            KindVersionNum = 0,
+                            File = new()
+                            {
+                                InputType = MemoryEntryFileType.Pdf,
+                                DownloadUrl = "https://example.com",
+                                Name = "name",
+                            },
+                            ProducingCallID = "producingCallID",
+                        },
+                    ],
+                    Selectors = ["string"],
+                },
             },
         };
 
@@ -399,6 +538,29 @@ public class CallRetrieveTraceResponseTest : TestBase
                         WorkflowNodeName = "workflowNodeName",
                     },
                 ],
+                ReadCapture = new()
+                {
+                    Entries =
+                    [
+                        new()
+                        {
+                            ID = "id",
+                            Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                            BucketKey = "bucketKey",
+                            Key = "key",
+                            KindName = "kindName",
+                            KindVersionNum = 0,
+                            File = new()
+                            {
+                                InputType = MemoryEntryFileType.Pdf,
+                                DownloadUrl = "https://example.com",
+                                Name = "name",
+                            },
+                            ProducingCallID = "producingCallID",
+                        },
+                    ],
+                    Selectors = ["string"],
+                },
             },
         };
 
@@ -451,6 +613,29 @@ public class TraceTest : TestBase
                     WorkflowNodeName = "workflowNodeName",
                 },
             ],
+            ReadCapture = new()
+            {
+                Entries =
+                [
+                    new()
+                    {
+                        ID = "id",
+                        Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        BucketKey = "bucketKey",
+                        Key = "key",
+                        KindName = "kindName",
+                        KindVersionNum = 0,
+                        File = new()
+                        {
+                            InputType = MemoryEntryFileType.Pdf,
+                            DownloadUrl = "https://example.com",
+                            Name = "name",
+                        },
+                        ProducingCallID = "producingCallID",
+                    },
+                ],
+                Selectors = ["string"],
+            },
         };
 
         List<JsonElement> expectedEvents = [JsonSerializer.Deserialize<JsonElement>("{}")];
@@ -486,6 +671,29 @@ public class TraceTest : TestBase
                 WorkflowNodeName = "workflowNodeName",
             },
         ];
+        CallReadCapture expectedReadCapture = new()
+        {
+            Entries =
+            [
+                new()
+                {
+                    ID = "id",
+                    Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    BucketKey = "bucketKey",
+                    Key = "key",
+                    KindName = "kindName",
+                    KindVersionNum = 0,
+                    File = new()
+                    {
+                        InputType = MemoryEntryFileType.Pdf,
+                        DownloadUrl = "https://example.com",
+                        Name = "name",
+                    },
+                    ProducingCallID = "producingCallID",
+                },
+            ],
+            Selectors = ["string"],
+        };
 
         Assert.Equal(expectedEvents.Count, model.Events.Count);
         for (int i = 0; i < expectedEvents.Count; i++)
@@ -497,6 +705,7 @@ public class TraceTest : TestBase
         {
             Assert.Equal(expectedFunctionCalls[i], model.FunctionCalls[i]);
         }
+        Assert.Equal(expectedReadCapture, model.ReadCapture);
     }
 
     [Fact]
@@ -540,6 +749,29 @@ public class TraceTest : TestBase
                     WorkflowNodeName = "workflowNodeName",
                 },
             ],
+            ReadCapture = new()
+            {
+                Entries =
+                [
+                    new()
+                    {
+                        ID = "id",
+                        Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        BucketKey = "bucketKey",
+                        Key = "key",
+                        KindName = "kindName",
+                        KindVersionNum = 0,
+                        File = new()
+                        {
+                            InputType = MemoryEntryFileType.Pdf,
+                            DownloadUrl = "https://example.com",
+                            Name = "name",
+                        },
+                        ProducingCallID = "producingCallID",
+                    },
+                ],
+                Selectors = ["string"],
+            },
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -589,6 +821,29 @@ public class TraceTest : TestBase
                     WorkflowNodeName = "workflowNodeName",
                 },
             ],
+            ReadCapture = new()
+            {
+                Entries =
+                [
+                    new()
+                    {
+                        ID = "id",
+                        Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        BucketKey = "bucketKey",
+                        Key = "key",
+                        KindName = "kindName",
+                        KindVersionNum = 0,
+                        File = new()
+                        {
+                            InputType = MemoryEntryFileType.Pdf,
+                            DownloadUrl = "https://example.com",
+                            Name = "name",
+                        },
+                        ProducingCallID = "producingCallID",
+                    },
+                ],
+                Selectors = ["string"],
+            },
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -628,6 +883,29 @@ public class TraceTest : TestBase
                 WorkflowNodeName = "workflowNodeName",
             },
         ];
+        CallReadCapture expectedReadCapture = new()
+        {
+            Entries =
+            [
+                new()
+                {
+                    ID = "id",
+                    Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                    BucketKey = "bucketKey",
+                    Key = "key",
+                    KindName = "kindName",
+                    KindVersionNum = 0,
+                    File = new()
+                    {
+                        InputType = MemoryEntryFileType.Pdf,
+                        DownloadUrl = "https://example.com",
+                        Name = "name",
+                    },
+                    ProducingCallID = "producingCallID",
+                },
+            ],
+            Selectors = ["string"],
+        };
 
         Assert.Equal(expectedEvents.Count, deserialized.Events.Count);
         for (int i = 0; i < expectedEvents.Count; i++)
@@ -639,6 +917,7 @@ public class TraceTest : TestBase
         {
             Assert.Equal(expectedFunctionCalls[i], deserialized.FunctionCalls[i]);
         }
+        Assert.Equal(expectedReadCapture, deserialized.ReadCapture);
     }
 
     [Fact]
@@ -682,6 +961,221 @@ public class TraceTest : TestBase
                     WorkflowNodeName = "workflowNodeName",
                 },
             ],
+            ReadCapture = new()
+            {
+                Entries =
+                [
+                    new()
+                    {
+                        ID = "id",
+                        Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        BucketKey = "bucketKey",
+                        Key = "key",
+                        KindName = "kindName",
+                        KindVersionNum = 0,
+                        File = new()
+                        {
+                            InputType = MemoryEntryFileType.Pdf,
+                            DownloadUrl = "https://example.com",
+                            Name = "name",
+                        },
+                        ProducingCallID = "producingCallID",
+                    },
+                ],
+                Selectors = ["string"],
+            },
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Trace
+        {
+            Events = [JsonSerializer.Deserialize<JsonElement>("{}")],
+            FunctionCalls =
+            [
+                new()
+                {
+                    FunctionCallID = "functionCallID",
+                    FunctionID = "functionID",
+                    FunctionName = "functionName",
+                    ReferenceID = "referenceID",
+                    StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Status = FunctionCallStatus.Pending,
+                    Type = FunctionType.Transform,
+                    Activity =
+                    [
+                        new() { DisplayName = "displayName", Status = ActivityStatus.Pending },
+                    ],
+                    FinishedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    FunctionVersionNum = 0,
+                    IncomingDestinationName = "incomingDestinationName",
+                    Inputs =
+                    [
+                        new()
+                        {
+                            InputType = "inputType",
+                            ItemReferenceID = "itemReferenceID",
+                            S3Url = "s3URL",
+                        },
+                    ],
+                    InputType = "inputType",
+                    S3Url = "s3URL",
+                    SourceEventID = "sourceEventID",
+                    SourceFunctionCallID = "sourceFunctionCallID",
+                    WorkflowCallID = "workflowCallID",
+                    WorkflowNodeName = "workflowNodeName",
+                },
+            ],
+        };
+
+        Assert.Null(model.ReadCapture);
+        Assert.False(model.RawData.ContainsKey("readCapture"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new Trace
+        {
+            Events = [JsonSerializer.Deserialize<JsonElement>("{}")],
+            FunctionCalls =
+            [
+                new()
+                {
+                    FunctionCallID = "functionCallID",
+                    FunctionID = "functionID",
+                    FunctionName = "functionName",
+                    ReferenceID = "referenceID",
+                    StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Status = FunctionCallStatus.Pending,
+                    Type = FunctionType.Transform,
+                    Activity =
+                    [
+                        new() { DisplayName = "displayName", Status = ActivityStatus.Pending },
+                    ],
+                    FinishedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    FunctionVersionNum = 0,
+                    IncomingDestinationName = "incomingDestinationName",
+                    Inputs =
+                    [
+                        new()
+                        {
+                            InputType = "inputType",
+                            ItemReferenceID = "itemReferenceID",
+                            S3Url = "s3URL",
+                        },
+                    ],
+                    InputType = "inputType",
+                    S3Url = "s3URL",
+                    SourceEventID = "sourceEventID",
+                    SourceFunctionCallID = "sourceFunctionCallID",
+                    WorkflowCallID = "workflowCallID",
+                    WorkflowNodeName = "workflowNodeName",
+                },
+            ],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new Trace
+        {
+            Events = [JsonSerializer.Deserialize<JsonElement>("{}")],
+            FunctionCalls =
+            [
+                new()
+                {
+                    FunctionCallID = "functionCallID",
+                    FunctionID = "functionID",
+                    FunctionName = "functionName",
+                    ReferenceID = "referenceID",
+                    StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Status = FunctionCallStatus.Pending,
+                    Type = FunctionType.Transform,
+                    Activity =
+                    [
+                        new() { DisplayName = "displayName", Status = ActivityStatus.Pending },
+                    ],
+                    FinishedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    FunctionVersionNum = 0,
+                    IncomingDestinationName = "incomingDestinationName",
+                    Inputs =
+                    [
+                        new()
+                        {
+                            InputType = "inputType",
+                            ItemReferenceID = "itemReferenceID",
+                            S3Url = "s3URL",
+                        },
+                    ],
+                    InputType = "inputType",
+                    S3Url = "s3URL",
+                    SourceEventID = "sourceEventID",
+                    SourceFunctionCallID = "sourceFunctionCallID",
+                    WorkflowCallID = "workflowCallID",
+                    WorkflowNodeName = "workflowNodeName",
+                },
+            ],
+
+            // Null should be interpreted as omitted for these properties
+            ReadCapture = null,
+        };
+
+        Assert.Null(model.ReadCapture);
+        Assert.False(model.RawData.ContainsKey("readCapture"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Trace
+        {
+            Events = [JsonSerializer.Deserialize<JsonElement>("{}")],
+            FunctionCalls =
+            [
+                new()
+                {
+                    FunctionCallID = "functionCallID",
+                    FunctionID = "functionID",
+                    FunctionName = "functionName",
+                    ReferenceID = "referenceID",
+                    StartedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Status = FunctionCallStatus.Pending,
+                    Type = FunctionType.Transform,
+                    Activity =
+                    [
+                        new() { DisplayName = "displayName", Status = ActivityStatus.Pending },
+                    ],
+                    FinishedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    FunctionVersionNum = 0,
+                    IncomingDestinationName = "incomingDestinationName",
+                    Inputs =
+                    [
+                        new()
+                        {
+                            InputType = "inputType",
+                            ItemReferenceID = "itemReferenceID",
+                            S3Url = "s3URL",
+                        },
+                    ],
+                    InputType = "inputType",
+                    S3Url = "s3URL",
+                    SourceEventID = "sourceEventID",
+                    SourceFunctionCallID = "sourceFunctionCallID",
+                    WorkflowCallID = "workflowCallID",
+                    WorkflowNodeName = "workflowNodeName",
+                },
+            ],
+
+            // Null should be interpreted as omitted for these properties
+            ReadCapture = null,
         };
 
         model.Validate();
@@ -728,6 +1222,29 @@ public class TraceTest : TestBase
                     WorkflowNodeName = "workflowNodeName",
                 },
             ],
+            ReadCapture = new()
+            {
+                Entries =
+                [
+                    new()
+                    {
+                        ID = "id",
+                        Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                        BucketKey = "bucketKey",
+                        Key = "key",
+                        KindName = "kindName",
+                        KindVersionNum = 0,
+                        File = new()
+                        {
+                            InputType = MemoryEntryFileType.Pdf,
+                            DownloadUrl = "https://example.com",
+                            Name = "name",
+                        },
+                        ProducingCallID = "producingCallID",
+                    },
+                ],
+                Selectors = ["string"],
+            },
         };
 
         Trace copied = new(model);

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Bem.Core;
+using Bem.Models.StructuredMemory;
 using Bem.Models.Webhooks;
 using Errors = Bem.Models.Errors;
 using Functions = Bem.Models.Functions;
@@ -407,6 +408,52 @@ public class UnwrapWebhookEventTest : TestBase
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
             S3Output = new() { BucketName = "bucketName", Key = "key" },
             WebhookOutput = new() { HttpResponseBody = "httpResponseBody", HttpStatusCode = 0 },
+            WorkflowID = "workflowID",
+            WorkflowName = "workflowName",
+            WorkflowVersionNum = 0,
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void WriteMemoryValidationWorks()
+    {
+        UnwrapWebhookEvent value = new WriteMemoryWebhookEvent()
+        {
+            Entry = new()
+            {
+                ID = "id",
+                Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                BucketKey = "bucketKey",
+                Key = "key",
+                KindName = "kindName",
+                KindVersionNum = 0,
+                File = new()
+                {
+                    InputType = MemoryEntryFileType.Pdf,
+                    DownloadUrl = "https://example.com",
+                    Name = "name",
+                },
+                ProducingCallID = "producingCallID",
+            },
+            EventID = "eventID",
+            FunctionID = "functionID",
+            FunctionName = "functionName",
+            ReferenceID = "referenceID",
+            CallID = "callID",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EventType = WriteMemoryWebhookEventEventType.WriteMemory,
+            FunctionCallID = "functionCallID",
+            FunctionCallTryNumber = 0,
+            FunctionVersionNum = 0,
+            InboundEmail = new()
+            {
+                From = "from",
+                Subject = "subject",
+                To = "to",
+                DeliveredTo = "deliveredTo",
+            },
+            Metadata = new() { DurationFunctionToEventSeconds = 0 },
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
             WorkflowVersionNum = 0,
@@ -954,6 +1001,58 @@ public class UnwrapWebhookEventTest : TestBase
             Metadata = new() { DurationFunctionToEventSeconds = 0 },
             S3Output = new() { BucketName = "bucketName", Key = "key" },
             WebhookOutput = new() { HttpResponseBody = "httpResponseBody", HttpStatusCode = 0 },
+            WorkflowID = "workflowID",
+            WorkflowName = "workflowName",
+            WorkflowVersionNum = 0,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<UnwrapWebhookEvent>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void WriteMemorySerializationRoundtripWorks()
+    {
+        UnwrapWebhookEvent value = new WriteMemoryWebhookEvent()
+        {
+            Entry = new()
+            {
+                ID = "id",
+                Attributes = JsonSerializer.Deserialize<JsonElement>("{}"),
+                BucketKey = "bucketKey",
+                Key = "key",
+                KindName = "kindName",
+                KindVersionNum = 0,
+                File = new()
+                {
+                    InputType = MemoryEntryFileType.Pdf,
+                    DownloadUrl = "https://example.com",
+                    Name = "name",
+                },
+                ProducingCallID = "producingCallID",
+            },
+            EventID = "eventID",
+            FunctionID = "functionID",
+            FunctionName = "functionName",
+            ReferenceID = "referenceID",
+            CallID = "callID",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EventType = WriteMemoryWebhookEventEventType.WriteMemory,
+            FunctionCallID = "functionCallID",
+            FunctionCallTryNumber = 0,
+            FunctionVersionNum = 0,
+            InboundEmail = new()
+            {
+                From = "from",
+                Subject = "subject",
+                To = "to",
+                DeliveredTo = "deliveredTo",
+            },
+            Metadata = new() { DurationFunctionToEventSeconds = 0 },
             WorkflowID = "workflowID",
             WorkflowName = "workflowName",
             WorkflowVersionNum = 0,
