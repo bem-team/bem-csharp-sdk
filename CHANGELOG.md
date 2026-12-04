@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.15.0](https://github.com/bem-team/bem-csharp-sdk/compare/v0.14.1...v0.15.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* **functions:** remove preCount
+
+### Features
+
+* a super extract toggle on extract functions ([beab145](https://github.com/bem-team/bem-csharp-sdk/commit/beab145dd36764d6d62156f091d557fd9f8e86c6))
+* **classify:** add support for Typesafe's Jev ([766baa6](https://github.com/bem-team/bem-csharp-sdk/commit/766baa6d67f66623389b9c6e12eb9b45bce6850a))
+* **classify:** classify PDFs and images on Jev natively, without OCR ([a6d44bb](https://github.com/bem-team/bem-csharp-sdk/commit/a6d44bb1056b21955b54cc017506f1fcd83d94e1))
+* **eval:** collapse evaluation to the 0.2.0 grader ([d871120](https://github.com/bem-team/bem-csharp-sdk/commit/d871120811a71c8436800e6e385684e07bced8eb))
+* **functions:** remove preCount ([df0e9c2](https://github.com/bem-team/bem-csharp-sdk/commit/df0e9c2c56f5dd042aa99cb6cf7d6d7604a28145))
+* **split:** split PDFs on Jev, with confidence and probabilities per item ([fbbcf90](https://github.com/bem-team/bem-csharp-sdk/commit/fbbcf908834d0497beb55abc55e46ae8a282bbee))
+
+
+### Bug Fixes
+
+* **sdk:** send the memory entry create as JSON in every SDK ([6d8317b](https://github.com/bem-team/bem-csharp-sdk/commit/6d8317bc3f7958ec9df67940e34cb6775a5c37e5))
+
 ## [0.14.1](https://github.com/bem-team/bem-csharp-sdk/compare/v0.14.0...v0.14.1) (2026-08-27)
 
 
