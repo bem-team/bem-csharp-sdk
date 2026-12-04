@@ -55,8 +55,8 @@ public interface IEntryService
     /// entry holds a file.
     ///
     /// <para>Send the body as JSON, with the file base64-encoded in
-    /// `file.inputContent`, or as multipart form data, with the file in the `file`
-    /// part. An entry is write-once: no request changes it after it is saved.</para>
+    /// `file.inputContent`. An entry is write-once: no request changes it after it is
+    /// saved.</para>
     /// </summary>
     Task<MemoryEntry> Create(
         EntryCreateParams parameters,

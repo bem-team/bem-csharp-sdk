@@ -3,6 +3,7 @@ using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Bem.Core;
@@ -14,9 +15,8 @@ namespace Bem.Models.StructuredMemory.Entries;
 /// version named in the body, and the kind version's file rule decides whether the
 /// entry holds a file.
 ///
-/// <para>Send the body as JSON, with the file base64-encoded in `file.inputContent`,
-/// or as multipart form data, with the file in the `file` part. An entry is write-once:
-/// no request changes it after it is saved.</para>
+/// <para>Send the body as JSON, with the file base64-encoded in `file.inputContent`.
+/// An entry is write-once: no request changes it after it is saved.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -24,8 +24,8 @@ namespace Bem.Models.StructuredMemory.Entries;
 /// </summary>
 public record class EntryCreateParams : ParamsBase
 {
-    readonly MultipartJsonDictionary _rawBodyData = new();
-    public IReadOnlyDictionary<string, MultipartJsonElement> RawBodyData
+    readonly JsonDictionary _rawBodyData = new();
+    public IReadOnlyDictionary<string, JsonElement> RawBodyData
     {
         get { return this._rawBodyData.Freeze(); }
     }
@@ -126,7 +126,7 @@ public record class EntryCreateParams : ParamsBase
     public EntryCreateParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
-        IReadOnlyDictionary<string, MultipartJsonElement> rawBodyData
+        IReadOnlyDictionary<string, JsonElement> rawBodyData
     )
     {
         this._rawHeaderData = new(rawHeaderData);
@@ -139,7 +139,7 @@ public record class EntryCreateParams : ParamsBase
     EntryCreateParams(
         FrozenDictionary<string, JsonElement> rawHeaderData,
         FrozenDictionary<string, JsonElement> rawQueryData,
-        FrozenDictionary<string, MultipartJsonElement> rawBodyData,
+        FrozenDictionary<string, JsonElement> rawBodyData,
         string bucketKey
     )
     {
@@ -154,7 +154,7 @@ public record class EntryCreateParams : ParamsBase
     public static EntryCreateParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,
-        IReadOnlyDictionary<string, MultipartJsonElement> rawBodyData,
+        IReadOnlyDictionary<string, JsonElement> rawBodyData,
         string bucketKey
     )
     {
@@ -169,7 +169,7 @@ public record class EntryCreateParams : ParamsBase
     public override string ToString() =>
         JsonSerializer.Serialize(
             FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, MultipartJsonElement>()
+                new Dictionary<string, JsonElement>()
                 {
                     ["BucketKey"] = JsonSerializer.SerializeToElement(this.BucketKey),
                     ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
@@ -209,7 +209,11 @@ public record class EntryCreateParams : ParamsBase
 
     internal override HttpContent? BodyContent()
     {
-        return MultipartJsonSerializer.Serialize(RawBodyData);
+        return new StringContent(
+            JsonSerializer.Serialize(this.RawBodyData, ModelBase.SerializerOptions),
+            Encoding.UTF8,
+            "application/json"
+        );
     }
 
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
