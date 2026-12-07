@@ -22,7 +22,28 @@ public record class EntryListParams : ParamsBase
     public string? KindName { get; init; }
 
     /// <summary>
-    /// Maximum number of entries to return: 1 to 200. Default 50.
+    /// Cursor: return entries whose `key` sorts before this entry key.
+    /// </summary>
+    public string? EndingBefore
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<string>("endingBefore");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawQueryData.Set("endingBefore", value);
+        }
+    }
+
+    /// <summary>
+    /// Maximum number of entries to return: 1 to 100. Default 50.
     /// </summary>
     public int? Limit
     {

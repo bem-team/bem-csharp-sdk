@@ -18,7 +18,28 @@ namespace Bem.Models.StructuredMemory.Kinds;
 public record class KindListParams : ParamsBase
 {
     /// <summary>
-    /// Maximum number of kinds to return: 1 to 200. Default 50.
+    /// Cursor: return kinds whose `name` sorts before this kind name.
+    /// </summary>
+    public string? EndingBefore
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<string>("endingBefore");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawQueryData.Set("endingBefore", value);
+        }
+    }
+
+    /// <summary>
+    /// Maximum number of kinds to return: 1 to 100. Default 50.
     /// </summary>
     public int? Limit
     {

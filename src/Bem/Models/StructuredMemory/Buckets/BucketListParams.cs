@@ -39,7 +39,7 @@ public record class BucketListParams : ParamsBase
     }
 
     /// <summary>
-    /// Maximum number of buckets to return: 1 to 200. Default 50.
+    /// Maximum number of buckets to return: 1 to 100. Default 50.
     /// </summary>
     public int? Limit
     {

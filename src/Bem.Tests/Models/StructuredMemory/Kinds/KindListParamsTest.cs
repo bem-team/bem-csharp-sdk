@@ -8,11 +8,18 @@ public class KindListParamsTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var parameters = new KindListParams { Limit = 0, StartingAfter = "startingAfter" };
+        var parameters = new KindListParams
+        {
+            EndingBefore = "endingBefore",
+            Limit = 0,
+            StartingAfter = "startingAfter",
+        };
 
+        string expectedEndingBefore = "endingBefore";
         int expectedLimit = 0;
         string expectedStartingAfter = "startingAfter";
 
+        Assert.Equal(expectedEndingBefore, parameters.EndingBefore);
         Assert.Equal(expectedLimit, parameters.Limit);
         Assert.Equal(expectedStartingAfter, parameters.StartingAfter);
     }
@@ -22,6 +29,8 @@ public class KindListParamsTest : TestBase
     {
         var parameters = new KindListParams { };
 
+        Assert.Null(parameters.EndingBefore);
+        Assert.False(parameters.RawQueryData.ContainsKey("endingBefore"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
         Assert.Null(parameters.StartingAfter);
@@ -34,10 +43,13 @@ public class KindListParamsTest : TestBase
         var parameters = new KindListParams
         {
             // Null should be interpreted as omitted for these properties
+            EndingBefore = null,
             Limit = null,
             StartingAfter = null,
         };
 
+        Assert.Null(parameters.EndingBefore);
+        Assert.False(parameters.RawQueryData.ContainsKey("endingBefore"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
         Assert.Null(parameters.StartingAfter);
@@ -47,14 +59,19 @@ public class KindListParamsTest : TestBase
     [Fact]
     public void Url_Works()
     {
-        KindListParams parameters = new() { Limit = 0, StartingAfter = "startingAfter" };
+        KindListParams parameters = new()
+        {
+            EndingBefore = "endingBefore",
+            Limit = 0,
+            StartingAfter = "startingAfter",
+        };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
 
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.bem.ai/v3/structured-memory/kinds?limit=0&startingAfter=startingAfter"
+                    "https://api.bem.ai/v3/structured-memory/kinds?endingBefore=endingBefore&limit=0&startingAfter=startingAfter"
                 ),
                 url
             )
@@ -64,7 +81,12 @@ public class KindListParamsTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var parameters = new KindListParams { Limit = 0, StartingAfter = "startingAfter" };
+        var parameters = new KindListParams
+        {
+            EndingBefore = "endingBefore",
+            Limit = 0,
+            StartingAfter = "startingAfter",
+        };
 
         KindListParams copied = new(parameters);
 

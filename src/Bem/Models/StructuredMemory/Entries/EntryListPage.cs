@@ -41,12 +41,24 @@ public sealed class EntryListPage(
         {
             throw new InvalidOperationException("Cannot request next page");
         }
-        var lastItem = this.Items[this.Items.Count - 1];
-        var nextCursor = lastItem.Key;
-        using var nextResponse = await service
-            .List(parameters with { StartingAfter = nextCursor }, cancellationToken)
-            .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
+        if (parameters.EndingBefore != null)
+        {
+            var firstItem = this.Items[0];
+            var previousCursor = firstItem.Key;
+            using var nextResponse = await service
+                .List(parameters with { EndingBefore = previousCursor }, cancellationToken)
+                .ConfigureAwait(false);
+            return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
+        }
+        else
+        {
+            var lastItem = this.Items[this.Items.Count - 1];
+            var nextCursor = lastItem.Key;
+            using var nextResponse = await service
+                .List(parameters with { StartingAfter = nextCursor }, cancellationToken)
+                .ConfigureAwait(false);
+            return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
+        }
     }
 
     /// <inheritdoc/>
