@@ -661,9 +661,10 @@ class BatchFilesInputFromRaw : IFromRawJson<BatchFilesInput>
 public sealed record class Memory : JsonModel
 {
     /// <summary>
-    /// 1 to 10 selectors. Together they must resolve to at most 20 entries, or the
-    /// call returns `400` with `MEMORY_READ_LIMIT_EXCEEDED`. Every bucket and kind
-    /// they name must exist.
+    /// 1 to 10 selectors. Together they must resolve to at most 20 entries, and
+    /// the files of those entries must total at most 100 MB, or the call returns
+    /// `400` with `MEMORY_READ_LIMIT_EXCEEDED`. Every bucket and kind they name
+    /// must exist.
     ///
     /// <para>A call with a Read Memory node refuses video and `xlsx` input. When
     /// a selected entry holds a file, the call input must be one PDF or one image.</para>
