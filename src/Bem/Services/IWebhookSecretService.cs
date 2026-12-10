@@ -97,6 +97,9 @@ public interface IWebhookSecretService
     /// <para>After rotation all newly delivered webhooks will be signed with the new
     /// secret. Update your verification logic before calling this endpoint if you need
     /// zero-downtime rotation.</para>
+    ///
+    /// <para>Requires an API key with the `admin` role; other roles get `403
+    /// Forbidden`.</para>
     /// </summary>
     Task<WebhookSecretWebhookSecret> Create(
         WebhookSecretCreateParams? parameters = null,
@@ -115,6 +118,9 @@ public interface IWebhookSecretService
     /// `{timestamp}.{raw request body}`. 3. Compute HMAC-SHA256 of that string using
     /// the secret. 4. Compare the hex digest against `v1`. 5. Reject requests where the
     /// timestamp is more than a few minutes old.</para>
+    ///
+    /// <para>Requires an API key with the `admin` role; other roles get `403
+    /// Forbidden`.</para>
     /// </summary>
     Task<WebhookSecretWebhookSecret> Retrieve(
         WebhookSecretRetrieveParams? parameters = null,
@@ -126,6 +132,9 @@ public interface IWebhookSecretService
     ///
     /// <para>Deletes the active signing secret. Webhook deliveries will continue but
     /// will no longer include a `bem-signature` header until a new secret is generated.</para>
+    ///
+    /// <para>Requires an API key with the `admin` role; other roles get `403
+    /// Forbidden`.</para>
     /// </summary>
     Task Revoke(
         WebhookSecretRevokeParams? parameters = null,

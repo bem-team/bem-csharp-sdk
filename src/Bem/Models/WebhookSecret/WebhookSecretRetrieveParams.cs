@@ -21,6 +21,8 @@ namespace Bem.Models.WebhookSecret;
 /// the hex digest against `v1`. 5. Reject requests where the timestamp is more than
 /// a few minutes old.</para>
 ///
+/// <para>Requires an API key with the `admin` role; other roles get `403 Forbidden`.</para>
+///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
 /// cause existing derived classes to break.</para>

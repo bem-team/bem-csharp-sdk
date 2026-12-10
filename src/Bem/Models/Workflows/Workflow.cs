@@ -128,9 +128,10 @@ public sealed record class Workflow : JsonModel
     /// <summary>
     /// Whether this workflow is hidden from other members of the account in the bem
     /// web app. When true, only account owners and admins and explicitly granted
-    /// users see the workflow and its calls, outputs, and errors in the app. This
-    /// is a UI-visibility control: API keys are not scoped to workflows, so an environment
-    /// API key still reads a restricted workflow and its data.
+    /// users see the workflow and its calls, outputs, and errors in the app. On
+    /// the API, an API key with the `admin` role still reads a restricted workflow
+    /// and its data. For a key with any other role, lists of workflows, calls, outputs
+    /// and errors leave it out, and requests for it by ID return `404`.
     /// </summary>
     public required bool Restricted
     {
