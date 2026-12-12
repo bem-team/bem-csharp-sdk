@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.16.0](https://github.com/bem-team/bem-csharp-sdk/compare/v0.15.0...v0.16.0) (2026-12-12)
+
+
+### Features
+
+* **memory:** limit the entry files of one call to 100 MB ([2cd8b06](https://github.com/bem-team/bem-csharp-sdk/commit/2cd8b0684c2e1b3007f455d8af6eccba08a56a00))
+* multiple API key management and permission enforcement ([3d7d9a6](https://github.com/bem-team/bem-csharp-sdk/commit/3d7d9a6e231acf40a787ba644461ad830483145e))
+
 ## [0.15.0](https://github.com/bem-team/bem-csharp-sdk/compare/v0.14.1...v0.15.0) (2026-12-04)
 
 
